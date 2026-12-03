@@ -5,7 +5,7 @@
    pages uses, and the tracking IDs, kept for reference.
 
    >>> GOOGLE TAG MANAGER <<<
-   The container, GTM-WGHV76PH, is installed by Google's snippet at the
+   The container, GTM-K7LFC2L8, is installed by Google's snippet at the
    top of every page's <head>, with its noscript fallback after <body>.
    Nothing reads GTM_ID below, so changing it does not change the
    container: edit the snippet on each page instead. GA4 and Google Ads
@@ -16,7 +16,7 @@
 window.ADV_LP_CONFIG = {
 
     /* ---- tracking ---- */
-    GTM_ID: 'GTM-WGHV76PH',         /* Google Tag Manager container      */
+    GTM_ID: 'GTM-K7LFC2L8',         /* Google Tag Manager container      */
     GA4_ID: 'G-XXXXXXXXXX',         /* GA4 measurement ID                */
     ADS_ID: 'AW-XXXXXXXXXX',        /* Google Ads conversion ID          */
     ADS_LEAD_LABEL: 'XXXXXXXXXXXXXXXXXX',  /* conversion label for a lead */
