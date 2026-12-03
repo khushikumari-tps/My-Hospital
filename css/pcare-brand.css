@@ -33,7 +33,7 @@
 /* Below the drawer breakpoint the bar is logo + language pill + ERP pill
    + hamburger, so the mark gives back width in the same steps the rest of
    the header does in erp-nav.css. */
-@media (max-width: 1360px) {
+@media (max-width: 1200px) {
 
     .logo-pcare img,
     .navbar.scrolled .logo-pcare img {
@@ -126,7 +126,7 @@
 
 /* The drawer keeps its own size (1.1rem) and its own vertical rhythm from
    style.css; it only picks up the tracking so the two states match. */
-@media (max-width: 1360px) {
+@media (max-width: 1200px) {
 
     .nav-links.open > a,
     .nav-links.open .dropbtn {

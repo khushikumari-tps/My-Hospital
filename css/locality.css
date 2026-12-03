@@ -1,0 +1,2310 @@
+/* ===================================================================
+   locality.css — shared by the locality landing pages
+   (locations/hospital-in-<locality>.html).
+
+   The pages keep the site's header, footer, floating contact bar and the
+   hospital page's appointment form; everything between is styled here,
+   on the brand tokens in brand.css (crimson, ember, blush, Outfit and
+   Inter), so every locality page shares one stylesheet and no copied CSS.
+   Every selector is .alp- prefixed so nothing here reaches another page.
+   =================================================================== */
+
+/* ------------------------------------------------------------------
+   shared pieces
+   ------------------------------------------------------------------ */
+.alp-page {
+    --alp-ink: var(--adv-ink);
+    --alp-body: var(--adv-ink-body);
+    --alp-muted: var(--adv-ink-muted);
+    --alp-brand: var(--adv-crimson-700);
+    --alp-deep: var(--adv-crimson-900);
+    --alp-ember: var(--adv-ember-500);
+    --alp-line: var(--adv-line);
+    --alp-blush: var(--adv-blush);
+    --alp-radius: 22px;
+    --alp-sec: clamp(64px, 7vw, 104px);
+}
+
+.alp-page main section[id] {
+    scroll-margin-top: 150px;
+}
+
+.alp-sec {
+    position: relative;
+    padding: var(--alp-sec) 0;
+}
+
+.alp-sec--blush {
+    background: linear-gradient(180deg, var(--adv-blush) 0%, #fff 100%);
+    border-top: 1px solid var(--adv-line-soft);
+}
+
+.alp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--alp-brand);
+}
+
+.alp-eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--adv-grad-brand);
+}
+
+.alp-eyebrow--light {
+    color: #F6C9B5;
+}
+
+.alp-eyebrow--light::before {
+    background: linear-gradient(90deg, #F6C9B5, rgba(246, 201, 181, .3));
+}
+
+.alp-h2 {
+    font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    color: var(--alp-ink);
+}
+
+.alp-sub {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: var(--alp-muted);
+}
+
+.alp-sub a,
+.alp-about-copy p a,
+.alp-loc-net a {
+    color: var(--alp-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.alp-head {
+    margin-bottom: clamp(34px, 4vw, 52px);
+}
+
+.alp-head--center {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.alp-head--center .alp-h2 {
+    margin-bottom: 12px;
+}
+
+.alp-head--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: end;
+    gap: 18px 56px;
+}
+
+.alp-head--split .alp-sub {
+    margin: 0;
+}
+
+.alp-textlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--adv-font-head);
+    font-weight: 600;
+    color: var(--alp-brand);
+}
+
+.alp-textlink i {
+    font-size: .78rem;
+    transition: transform .35s var(--adv-ease);
+}
+
+.alp-textlink:hover i {
+    transform: translateX(4px);
+}
+
+/* buttons */
+.alp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: var(--adv-font-head);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: transform .3s var(--adv-ease), box-shadow .3s var(--adv-ease), background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.alp-btn:hover {
+    transform: translateY(-2px);
+}
+
+.alp-btn--primary {
+    background: var(--adv-crimson-700);
+    color: #fff;
+    box-shadow: 0 12px 24px -14px rgba(142, 27, 46, .8);
+}
+
+.alp-btn--primary:hover {
+    background: var(--adv-crimson-800);
+    color: #fff;
+    box-shadow: 0 18px 36px -14px rgba(142, 27, 46, .75);
+}
+
+.alp-btn--line {
+    background: transparent;
+    border: 1.5px solid var(--alp-brand);
+    color: var(--alp-brand);
+}
+
+.alp-btn--line:hover {
+    background: var(--alp-brand);
+    color: #fff;
+}
+
+/* ------------------------------------------------------------------
+   1. hero: copy on the left, the hospital photo on the right, on a
+   plain near-white background
+   ------------------------------------------------------------------ */
+.alp-hero {
+    position: relative;
+    padding: 226px 0 128px;
+    background: linear-gradient(180deg, #FFF6F4 0%, #FFFBFA 55%, #FFFFFF 100%);
+}
+
+.alp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(36px, 5vw, 64px);
+}
+
+.alp-pill {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(142, 27, 46, .09);
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--alp-deep);
+}
+
+.alp-h1 {
+    margin-bottom: 20px;
+    font-size: clamp(2.1rem, 3.6vw, 2.85rem);
+    line-height: 1.16;
+    letter-spacing: -.025em;
+    color: var(--alp-ink);
+}
+
+.alp-h1 span {
+    display: block;
+    color: var(--alp-brand);
+}
+
+.alp-lede {
+    max-width: 540px;
+    margin-bottom: 32px;
+    font-size: 1.06rem;
+    line-height: 1.75;
+    color: var(--alp-body);
+}
+
+.alp-lede b {
+    color: var(--alp-ink);
+}
+
+.alp-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+/* squarer buttons in the hero, as in the rest of the reference layout */
+.alp-cta .alp-btn {
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 10px;
+}
+
+.alp-cta .alp-btn--primary {
+    background: var(--adv-crimson-700);
+    box-shadow: 0 12px 24px -14px rgba(142, 27, 46, .8);
+}
+
+.alp-cta .alp-btn--primary:hover {
+    background: var(--adv-crimson-800);
+}
+
+.alp-cta .alp-btn--line {
+    background: transparent;
+    border: 1.5px solid var(--alp-brand);
+    color: var(--alp-brand);
+}
+
+.alp-cta .alp-btn--line:hover {
+    background: var(--alp-brand);
+    color: #fff;
+}
+
+.alp-cta .alp-btn--line i {
+    font-size: .85rem;
+    transition: transform .25s var(--adv-ease);
+}
+
+.alp-cta .alp-btn--line:hover i {
+    transform: translateX(3px);
+}
+
+/* three key facts */
+.alp-proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px 44px;
+}
+
+.alp-proof b {
+    display: block;
+    font-family: var(--adv-font-head);
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--alp-ink);
+    white-space: nowrap;
+}
+
+.alp-proof span {
+    display: block;
+    margin-top: 4px;
+    font-size: .84rem;
+    color: var(--alp-muted);
+}
+
+/* the photo: large, rounded, nothing laid over it */
+.alp-hero-photo {
+    margin: 0;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    border-radius: 22px;
+    background: var(--adv-blush-deep);
+    box-shadow: 0 30px 60px -30px rgba(74, 10, 20, .35);
+}
+
+.alp-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+}
+
+/* under the photo: a button to Dr. Deeksha Kapoor's full profile, in the
+   hero's own button style (.alp-btn--primary, squared like .alp-cta) */
+.alp-hero-side {
+    position: relative;
+}
+
+.alp-hero-doc {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 50px;
+    margin: 22px auto 0;
+    padding: 0 24px;
+    border-radius: 10px;
+    background: var(--adv-crimson-700);
+    box-shadow: 0 12px 24px -14px rgba(142, 27, 46, .8);
+    font-size: .95rem;
+    text-align: center;
+}
+
+.alp-hero-doc:hover {
+    background: var(--adv-crimson-800);
+}
+
+.alp-hero-doc i {
+    font-size: .8rem;
+    transition: transform .3s var(--adv-ease);
+}
+
+.alp-hero-doc:hover i {
+    transform: translateX(3px);
+}
+
+.alp-hero-doc:focus-visible {
+    outline: 3px solid var(--adv-ember-500);
+    outline-offset: 3px;
+}
+
+/* entrance */
+.alp-hero-copy > *,
+.alp-hero-photo,
+.alp-hero-doc {
+    animation: alpRise .8s var(--adv-ease) both;
+}
+
+.alp-hero-copy > :nth-child(2) { animation-delay: .06s; }
+.alp-hero-copy > :nth-child(3) { animation-delay: .12s; }
+.alp-hero-copy > :nth-child(4) { animation-delay: .18s; }
+.alp-hero-copy > :nth-child(5) { animation-delay: .24s; }
+/* the hospital photo, once it has risen in: it floats gently, and the
+   picture drifts in a slow zoom inside its frame */
+.alp-hero-photo {
+    animation: alpRise .8s var(--adv-ease) .2s both, alpFloat 7s ease-in-out 1.1s infinite;
+}
+
+.alp-hero-photo img {
+    animation: alpDrift 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes alpFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes alpDrift {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+.alp-hero-doc { animation-delay: .34s; }
+
+@keyframes alpRise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------
+   contact dock
+   ------------------------------------------------------------------ */
+.alp-dock-wrap {
+    position: relative;
+    z-index: 3;
+    margin-top: -62px;
+}
+
+.alp-dock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+    border-radius: var(--alp-radius);
+    background: #fff;
+    border: 1px solid var(--alp-line);
+    box-shadow: var(--adv-lift-3);
+}
+
+.alp-dock a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 24px;
+    transition: background .3s ease;
+}
+
+.alp-dock a + a {
+    border-left: 1px solid var(--adv-line-soft);
+}
+
+.alp-dock a:hover {
+    background: var(--alp-blush);
+}
+
+.alp-dock small {
+    display: block;
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--alp-muted);
+}
+
+.alp-dock b {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--adv-font-head);
+    font-size: 1.06rem;
+    color: var(--alp-ink);
+    white-space: nowrap;
+}
+
+.alp-dock-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--adv-blush-deep);
+    color: var(--alp-brand);
+    font-size: 1.05rem;
+}
+
+.alp-dock .is-emg .alp-dock-ic {
+    background: #E0392B;
+    color: #fff;
+    box-shadow: 0 8px 18px -8px rgba(224, 57, 43, .8);
+}
+
+.alp-dock .is-emg b {
+    color: #C62D22;
+}
+
+.alp-dock .is-wa .alp-dock-ic {
+    background: var(--adv-wa-wash);
+    color: var(--adv-wa-deep);
+}
+
+/* ------------------------------------------------------------------
+   2. introduction
+   ------------------------------------------------------------------ */
+.alp-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.alp-about-copy .alp-h2 {
+    margin-bottom: 22px;
+}
+
+.alp-about-copy p {
+    margin-bottom: 16px;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--alp-body);
+}
+
+.alp-about-copy .alp-about-lead {
+    font-size: 1.14rem;
+    color: var(--alp-ink);
+}
+
+.alp-about-copy .alp-textlink {
+    margin-top: 8px;
+}
+
+.alp-facts {
+    position: relative;
+    padding: 30px 28px;
+    border-radius: var(--alp-radius);
+    background: #fff;
+    border: 1px solid var(--alp-line);
+    box-shadow: var(--adv-lift-2);
+}
+
+.alp-facts::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 28px;
+    right: 28px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--adv-grad-brand);
+}
+
+.alp-facts h3 {
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+    color: var(--alp-ink);
+}
+
+.alp-facts li {
+    display: flex;
+    gap: 14px;
+    padding: 13px 0;
+    border-top: 1px solid var(--adv-line-soft);
+}
+
+.alp-facts li:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.alp-fi {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: var(--alp-blush);
+    color: var(--alp-brand);
+    font-size: .9rem;
+}
+
+.alp-facts .is-emg .alp-fi {
+    background: #FDECEA;
+    color: #C62D22;
+}
+
+.alp-fk {
+    display: block;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--alp-muted);
+}
+
+.alp-fv {
+    display: block;
+    margin-top: 2px;
+    font-size: .95rem;
+    line-height: 1.55;
+    color: var(--alp-ink);
+}
+
+.alp-fv a {
+    font-weight: 600;
+    color: var(--alp-brand);
+}
+
+/* ------------------------------------------------------------------
+   3. departments
+   ------------------------------------------------------------------ */
+.alp-dept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.alp-dept {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 28px 26px 24px;
+    border-radius: var(--alp-radius);
+    background: #fff;
+    border: 1px solid var(--alp-line);
+    box-shadow: var(--adv-lift-1);
+    transition: transform .4s var(--adv-ease), box-shadow .4s var(--adv-ease), border-color .4s ease;
+}
+
+.alp-dept::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--adv-grad-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s var(--adv-ease);
+}
+
+.alp-dept:hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: var(--adv-lift-3);
+}
+
+.alp-dept:hover::before {
+    transform: scaleX(1);
+}
+
+.alp-dept-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.alp-dept-ic {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--adv-grad-brand);
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 12px 24px -12px rgba(142, 27, 46, .7);
+}
+
+.alp-dept-no {
+    font-family: var(--adv-font-head);
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(142, 27, 46, .22);
+}
+
+.alp-dept h3 {
+    margin-bottom: 8px;
+    font-size: 1.22rem;
+    color: var(--alp-ink);
+}
+
+.alp-dept h3 a:hover {
+    color: var(--alp-brand);
+}
+
+.alp-dept > p {
+    margin-bottom: 16px;
+    font-size: .95rem;
+    line-height: 1.65;
+    color: var(--alp-body);
+}
+
+.alp-dept-tx {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.alp-dept-tx a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--alp-blush);
+    border: 1px solid var(--adv-line-soft);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--alp-deep);
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.alp-dept-tx a:hover {
+    background: #fff;
+    border-color: var(--alp-brand);
+    color: var(--alp-brand);
+}
+
+.alp-dept .alp-dept-doc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: auto 0 0;
+    padding-top: 16px;
+    border-top: 1px dashed var(--alp-line);
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--alp-ink);
+}
+
+.alp-dept-doc i {
+    color: var(--alp-ember);
+}
+
+.alp-dept-doc a {
+    color: var(--alp-brand);
+}
+
+.alp-dept-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-family: var(--adv-font-head);
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--alp-brand);
+}
+
+.alp-dept-cta i {
+    font-size: .78rem;
+    transition: transform .35s var(--adv-ease);
+}
+
+.alp-dept-cta:hover i {
+    transform: translateX(4px);
+}
+
+.alp-also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 28px;
+    padding: 20px 26px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid var(--alp-line);
+}
+
+.alp-also h3 {
+    font-size: 1rem;
+    color: var(--alp-deep);
+}
+
+.alp-also ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.alp-also li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--alp-blush);
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--alp-ink);
+}
+
+.alp-also i {
+    color: var(--alp-brand);
+}
+
+/* ------------------------------------------------------------------
+   4. facilities: the one deep crimson band on the page
+   ------------------------------------------------------------------ */
+.alp-care {
+    overflow: hidden;
+    background: var(--adv-grad-deep);
+    color: #fff;
+}
+
+.alp-care::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(560px 360px at 92% 0%, rgba(240, 144, 96, .28), transparent 70%),
+        radial-gradient(480px 340px at 0% 100%, rgba(185, 45, 60, .35), transparent 70%);
+}
+
+.alp-care .container {
+    position: relative;
+}
+
+.alp-care .alp-h2 {
+    color: #fff;
+}
+
+.alp-care .alp-sub {
+    color: rgba(255, 255, 255, .72);
+}
+
+.alp-care-key {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.alp-key {
+    padding: 26px 24px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    transition: background .35s ease, transform .4s var(--adv-ease);
+}
+
+.alp-key:hover {
+    background: rgba(255, 255, 255, .11);
+    transform: translateY(-4px);
+}
+
+.alp-key-ic {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #F09060 0%, #D9694F 100%);
+    color: #fff;
+    font-size: 1.15rem;
+    box-shadow: 0 12px 24px -12px rgba(240, 144, 96, .8);
+}
+
+.alp-key h3 {
+    margin-bottom: 6px;
+    font-size: 1.14rem;
+    color: #fff;
+}
+
+.alp-key p {
+    font-size: .92rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .72);
+}
+
+.alp-care-lists {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 22px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .14);
+}
+
+.alp-care-lists > div {
+    padding: 24px 26px;
+}
+
+.alp-care-lists > div + div {
+    border-left: 1px solid rgba(255, 255, 255, .14);
+}
+
+.alp-care-lists h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 1.02rem;
+    color: #fff;
+}
+
+.alp-care-lists h3 i {
+    color: #F6C9B5;
+}
+
+.alp-care-lists li {
+    position: relative;
+    padding: 5px 0 5px 20px;
+    font-size: .94rem;
+    color: rgba(255, 255, 255, .82);
+}
+
+.alp-care-lists li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 13px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #F09060;
+}
+
+.alp-care-note {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    font-size: .9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .72);
+}
+
+.alp-care-note i {
+    margin-top: 4px;
+    color: #F6C9B5;
+}
+
+.alp-care-note b {
+    color: #fff;
+}
+
+/* ------------------------------------------------------------------
+   5. why choose
+   ------------------------------------------------------------------ */
+.alp-why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: clamp(36px, 6vw, 88px);
+    align-items: start;
+}
+
+.alp-why-aside {
+    position: sticky;
+    top: 200px;
+}
+
+.alp-why-aside .alp-h2 {
+    margin-bottom: 16px;
+}
+
+.alp-motto {
+    margin: 28px 0;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--alp-ember);
+    font-family: var(--adv-font-head);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--alp-deep);
+}
+
+.alp-why-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.alp-reasons {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--alp-line);
+}
+
+.alp-reasons li {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 20px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--alp-line);
+}
+
+.alp-rn {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(142, 27, 46, .25);
+    font-family: var(--adv-font-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--alp-brand);
+    transition: background .35s ease, color .35s ease, border-color .35s ease;
+}
+
+.alp-reasons li:hover .alp-rn {
+    background: var(--adv-grad-brand);
+    border-color: transparent;
+    color: #fff;
+}
+
+.alp-reasons h3 {
+    margin-bottom: 6px;
+    font-size: 1.18rem;
+    color: var(--alp-ink);
+}
+
+.alp-reasons p {
+    font-size: .98rem;
+    line-height: 1.7;
+    color: var(--alp-body);
+}
+
+.alp-reasons a {
+    font-weight: 600;
+    color: var(--alp-brand);
+}
+
+/* ------------------------------------------------------------------
+   6. doctors
+   ------------------------------------------------------------------ */
+/* the consultants as portrait cards in one row, everyone else folded
+   into one bar underneath */
+.alp-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.alp-doc-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.alp-doc {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--alp-line);
+    border-radius: 20px;
+    box-shadow: var(--adv-lift-1);
+    transition: transform .4s var(--adv-ease), box-shadow .4s var(--adv-ease), border-color .4s ease;
+}
+
+.alp-doc:hover {
+    transform: translateY(-6px);
+    border-color: transparent;
+    box-shadow: 0 30px 50px -28px rgba(74, 10, 20, .45);
+}
+
+/* the photo: head and shoulders on a blush backdrop. The profile crops
+   (images/locality/dr-*-profile.webp) are shot on white, so multiply lets
+   the backdrop show through; a crimson-to-ember line closes the photo */
+.alp-doc-photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 5.4;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(120% 90% at 50% 0%, #FFF7F5 0%, rgba(255, 247, 245, 0) 60%),
+        linear-gradient(170deg, #FBE9E4 0%, #F1CFC6 100%);
+}
+
+.alp-doc-photo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--adv-crimson-700), var(--adv-ember-500));
+}
+
+.alp-doc-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    mix-blend-mode: multiply;
+    transition: transform .6s var(--adv-ease);
+}
+
+.alp-doc:hover .alp-doc-photo img {
+    transform: scale(1.05);
+}
+
+.alp-doc-id {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 16px 16px 0;
+    text-align: center;
+}
+
+.alp-doc h3 {
+    margin-bottom: 4px;
+    font-size: 1.02rem;
+    line-height: 1.3;
+    color: var(--alp-ink);
+    transition: color .2s ease;
+}
+
+.alp-doc:hover h3 {
+    color: var(--alp-brand);
+}
+
+.alp-doc-spec {
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--alp-brand);
+}
+
+.alp-doc-q {
+    margin-top: 6px;
+    font-size: .78rem;
+    line-height: 1.45;
+    color: var(--alp-muted);
+}
+
+.alp-doc-acts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px 16px;
+}
+
+.alp-doc-book {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: var(--adv-crimson-700);
+    font-family: var(--adv-font-head);
+    font-size: .86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    transition: background .25s ease;
+}
+
+.alp-doc-book:hover {
+    background: var(--adv-crimson-800);
+    color: #fff;
+}
+
+.alp-doc-link {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--alp-line);
+    font-size: .8rem;
+    color: var(--alp-brand);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.alp-doc-link:hover {
+    background: var(--alp-brand);
+    border-color: var(--alp-brand);
+    color: #fff;
+}
+
+/* everyone else, folded */
+.alp-more {
+    background: #fff;
+    border: 1px solid var(--alp-line);
+    border-radius: 18px;
+    box-shadow: var(--adv-lift-1);
+}
+
+.alp-more summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.alp-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.alp-more-n {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--adv-grad-deep);
+    font-family: var(--adv-font-head);
+    font-weight: 700;
+    color: #fff;
+}
+
+.alp-more-t {
+    min-width: 0;
+}
+
+.alp-more-t b {
+    display: block;
+    font-family: var(--adv-font-head);
+    font-size: .98rem;
+    color: var(--alp-ink);
+}
+
+.alp-more-t small {
+    display: block;
+    margin-top: 2px;
+    font-size: .8rem;
+    color: var(--alp-muted);
+}
+
+.alp-more-ic {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--adv-blush);
+    border: 1px solid var(--alp-line);
+}
+
+.alp-more-ic::before,
+.alp-more-ic::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    background: var(--alp-brand);
+    transition: transform .3s var(--adv-ease), opacity .3s ease;
+}
+
+.alp-more-ic::after {
+    transform: rotate(90deg);
+}
+
+.alp-more[open] .alp-more-ic::after {
+    transform: rotate(0);
+    opacity: 0;
+}
+
+.alp-more-body {
+    padding: 4px 18px 18px;
+    border-top: 1px solid var(--adv-line-soft);
+}
+
+.alp-more-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-bottom: 14px;
+}
+
+.alp-more-list li {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--adv-line-soft);
+}
+
+.alp-more-sp {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--alp-brand);
+}
+
+.alp-more-sp i {
+    width: 16px;
+    text-align: center;
+    color: var(--alp-ember);
+}
+
+.alp-more-names {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.alp-more-names a {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--adv-blush);
+    border: 1px solid var(--alp-line);
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--alp-ink);
+    transition: border-color .2s ease, color .2s ease;
+}
+
+.alp-more-names a:hover {
+    border-color: var(--alp-brand);
+    color: var(--alp-brand);
+}
+
+/* ------------------------------------------------------------------
+   7. location
+   ------------------------------------------------------------------ */
+.alp-loc-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    border: 1px solid var(--alp-line);
+    box-shadow: var(--adv-lift-3);
+    background: #fff;
+}
+
+.alp-loc-map {
+    height: 560px;
+    background: var(--adv-blush-deep);
+}
+
+.alp-loc-map iframe {
+    display: block;
+}
+
+.alp-loc-card {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    bottom: 28px;
+    width: min(390px, calc(100% - 56px));
+    display: flex;
+    flex-direction: column;
+    padding: 28px 26px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: var(--adv-lift-3);
+}
+
+.alp-loc-badge {
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--adv-grad-brand);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.alp-loc-card h3 {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+    color: var(--alp-deep);
+}
+
+.alp-loc-card li {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: .95rem;
+    line-height: 1.55;
+    color: var(--alp-body);
+}
+
+.alp-loc-card li i {
+    width: 16px;
+    margin-top: 4px;
+    text-align: center;
+    color: var(--alp-brand);
+}
+
+.alp-loc-card li a {
+    font-weight: 600;
+    color: var(--alp-brand);
+}
+
+.alp-loc-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.alp-loc-acts .alp-btn {
+    min-height: 48px;
+    padding: 0 22px;
+}
+
+.alp-loc-net {
+    margin-top: 22px;
+    text-align: center;
+    font-size: .95rem;
+    color: var(--alp-muted);
+}
+
+/* ------------------------------------------------------------------
+   8. FAQs
+   ------------------------------------------------------------------ */
+.alp-faq {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.alp-faq-aside {
+    position: sticky;
+    top: 200px;
+}
+
+.alp-faq-aside .alp-h2 {
+    margin-bottom: 14px;
+}
+
+.alp-help {
+    margin: 26px 0 22px;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--adv-grad-deep);
+    color: #fff;
+    box-shadow: var(--adv-lift-3);
+}
+
+.alp-help h3 {
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.alp-help p {
+    margin: 4px 0 16px;
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .75);
+}
+
+.alp-help-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .16);
+    font-weight: 600;
+    color: #fff;
+    transition: background .3s ease;
+}
+
+.alp-help-line + .alp-help-line {
+    margin-top: 10px;
+}
+
+.alp-help-line:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .16);
+}
+
+.alp-help-line.is-wa i {
+    color: #5BE38F;
+}
+
+.alp-links {
+    display: grid;
+    gap: 2px;
+}
+
+.alp-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--alp-line);
+    font-weight: 600;
+    color: var(--alp-ink);
+}
+
+.alp-links a i {
+    font-size: .78rem;
+    color: var(--alp-brand);
+    transition: transform .35s var(--adv-ease);
+}
+
+.alp-links a:hover {
+    color: var(--alp-brand);
+}
+
+.alp-links a:hover i {
+    transform: translateX(4px);
+}
+
+.alp-qs {
+    display: grid;
+    gap: 12px;
+}
+
+.alp-q {
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid var(--alp-line);
+    transition: box-shadow .35s ease, border-color .35s ease;
+}
+
+.alp-q[open] {
+    border-color: rgba(142, 27, 46, .25);
+    box-shadow: var(--adv-lift-2);
+}
+
+.alp-q summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.alp-q summary::-webkit-details-marker {
+    display: none;
+}
+
+.alp-q summary h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--alp-ink);
+}
+
+.alp-q-ic {
+    position: relative;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--alp-blush);
+    transition: background .3s ease, transform .35s var(--adv-ease);
+}
+
+.alp-q-ic::before,
+.alp-q-ic::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    background: var(--alp-brand);
+    transition: transform .35s var(--adv-ease), background .3s ease;
+}
+
+.alp-q-ic::after {
+    transform: rotate(90deg);
+}
+
+.alp-q[open] .alp-q-ic {
+    background: var(--adv-grad-brand);
+    transform: rotate(180deg);
+}
+
+.alp-q[open] .alp-q-ic::before,
+.alp-q[open] .alp-q-ic::after {
+    background: #fff;
+}
+
+.alp-q[open] .alp-q-ic::after {
+    transform: rotate(0deg);
+}
+
+.alp-q > p {
+    padding: 0 22px 22px;
+    font-size: .98rem;
+    line-height: 1.75;
+    color: var(--alp-body);
+}
+
+.alp-q > p a {
+    font-weight: 600;
+    color: var(--alp-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   9. appointment
+   ------------------------------------------------------------------ */
+.alp-enquiry {
+    max-width: 860px;
+    margin: 44px auto 0;
+}
+
+/* brand accent on the card, and the page's own crimson on the button */
+.alp-enquiry {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -36px rgba(74, 10, 20, .35);
+}
+
+.alp-enquiry::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--adv-crimson-800), var(--adv-ember-500));
+}
+
+.alp-enquiry .btn-gradient {
+    min-height: 52px;
+    border-radius: 10px;
+    background: var(--adv-crimson-700);
+    box-shadow: 0 12px 24px -14px rgba(142, 27, 46, .8);
+}
+
+.alp-enquiry .btn-gradient:hover {
+    background: var(--adv-crimson-800);
+}
+
+.alp-enquiry textarea {
+    min-height: 110px;
+}
+
+/* shown when a doctor's "Book" button filled the form in */
+.alp-form-doc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--adv-blush);
+    border: 1px solid var(--alp-line);
+    font-size: .92rem;
+    color: var(--alp-body);
+}
+
+.alp-form-doc[hidden] {
+    display: none;
+}
+
+.alp-form-doc i {
+    color: var(--alp-brand);
+}
+
+.alp-form-doc b {
+    color: var(--alp-deep);
+}
+
+/* ------------------------------------------------------------------
+   locations/index.html: every locality as a card (.co-card, corporate.css)
+   ------------------------------------------------------------------ */
+/* hero: the light split hero, a little shorter, with jump links to the
+   two groups along its foot */
+.alp-hub-page .alp-hero {
+    padding-bottom: 56px;
+}
+
+/* the photo: a crimson-to-ember panel set off behind it, a soft glow, and
+   two small labels pinned to its corners */
+.alp-hub-page .alp-hero-side {
+    position: relative;
+    isolation: isolate;
+    padding: 0 22px 22px 0;
+}
+
+.alp-hub-page .alp-hero-side::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 22px;
+    left: 22px;
+    right: 0;
+    bottom: 0;
+    border-radius: 26px;
+    background: linear-gradient(150deg, var(--adv-crimson-700) 0%, var(--adv-ember-500) 100%);
+}
+
+.alp-hub-page .alp-hero-side::after {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: -12% -10% -8% -6%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(240, 144, 96, .28), transparent);
+    filter: blur(8px);
+}
+
+.alp-hub-page .alp-hero-photo {
+    aspect-ratio: 5 / 4.9;
+    border: 6px solid #fff;
+    border-radius: 26px;
+    box-shadow: 0 34px 60px -30px rgba(74, 10, 20, .55);
+}
+
+.alp-hub-page .alp-hero-photo img {
+    object-position: 50% 36%;
+}
+
+.alp-hub-tag {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 20px 40px -18px rgba(74, 10, 20, .45);
+    font-size: .8rem;
+    line-height: 1.35;
+    color: var(--alp-muted);
+}
+
+.alp-hub-tag i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--adv-grad-brand);
+    font-size: .95rem;
+    color: #fff;
+}
+
+.alp-hub-tag b {
+    display: block;
+    font-family: var(--adv-font-head);
+    font-size: .95rem;
+    color: var(--alp-ink);
+}
+
+.alp-hub-tag--top {
+    top: 26px;
+    left: -26px;
+}
+
+.alp-hub-tag--foot {
+    right: -4px;
+    bottom: -4px;
+}
+
+@media (max-width: 640px) {
+    .alp-hub-page .alp-hero-side { padding: 0 14px 14px 0; }
+    .alp-hub-page .alp-hero-side::before { top: 14px; left: 14px; }
+    .alp-hub-tag { padding: 9px 12px; }
+    .alp-hub-tag--top { top: 14px; left: -8px; }
+    .alp-hub-tag--foot { right: 0; bottom: 0; }
+}
+
+.alp-hub-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 48px;
+    padding-top: 26px;
+    border-top: 1px solid var(--alp-line);
+}
+
+.alp-hub-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--alp-line);
+    background: #fff;
+    box-shadow: var(--adv-lift-1);
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--alp-ink);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.alp-hub-jump a b {
+    font-family: var(--adv-font-head);
+    font-size: 1.05rem;
+    color: var(--alp-brand);
+}
+
+.alp-hub-jump a i {
+    font-size: .75rem;
+    color: var(--alp-brand);
+}
+
+.alp-hub-jump a:hover {
+    background: var(--adv-crimson-700);
+    border-color: var(--adv-crimson-700);
+    color: #fff;
+}
+
+.alp-hub-jump a:hover b,
+.alp-hub-jump a:hover i {
+    color: #fff;
+}
+
+.alp-hub h2 {
+    scroll-margin-top: 170px;
+}
+
+.alp-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+}
+
+.alp-hub .co-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 22px 20px;
+}
+
+.alp-hub .co-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 44px -26px rgba(74, 10, 20, .4);
+}
+
+.alp-hub .co-tag {
+    align-self: flex-start;
+}
+
+.alp-hub .co-card h3 {
+    margin-top: 12px;
+}
+
+.alp-hub .co-card p {
+    flex: 1 1 auto;
+    font-size: .88rem;
+}
+
+.alp-hub .co-card .hv-textlink {
+    margin-top: 14px;
+}
+
+/* the whole card opens the page */
+.alp-hub .co-card .hv-textlink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* ------------------------------------------------------------------
+   responsive
+   ------------------------------------------------------------------ */
+@media (max-width: 1200px) {
+    .alp-hero {
+        padding-top: 206px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .alp-dock a {
+        padding: 18px;
+    }
+
+    .alp-dock b {
+        font-size: .98rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .alp-doc {
+        flex: 0 1 calc((100% - 40px) / 3);
+    }
+
+    .alp-hero-grid,
+    .alp-about-grid,
+    .alp-why-grid,
+    .alp-faq {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .alp-hero-side {
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .alp-hero-photo {
+        aspect-ratio: 1 / 1;
+    }
+
+    .alp-hero-photo img {
+        object-position: 50% 40%;
+    }
+
+    .alp-why-aside,
+    .alp-faq-aside {
+        position: static;
+    }
+
+    .alp-dock {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .alp-dock a:nth-child(3) {
+        border-left: 0;
+    }
+
+    .alp-dock a:nth-child(n + 3) {
+        border-top: 1px solid var(--adv-line-soft);
+    }
+
+    .alp-dept-grid,
+    .alp-care-key {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .alp-head--split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* tablet: the lead card turns sideways above the consultant list */
+}
+
+@media (max-width: 860px) {
+    .alp-loc-map {
+        height: 380px;
+    }
+
+    .alp-loc-card {
+        position: static;
+        width: auto;
+        border-radius: 0;
+        box-shadow: none;
+        border-top: 1px solid var(--alp-line);
+    }
+
+    .alp-care-lists {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .alp-care-lists > div + div {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, .14);
+    }
+}
+
+@media (max-width: 768px) {
+    .alp-proof {
+        gap: 16px 30px;
+    }
+
+    .alp-proof b {
+        font-size: 1.35rem;
+    }
+
+    .alp-hero-photo {
+        aspect-ratio: 5 / 6;
+        border-radius: 18px;
+    }
+
+    .alp-hero {
+        padding: 104px 0 92px;
+    }
+
+    .alp-lede {
+        font-size: 1.02rem;
+    }
+
+    .alp-cta .alp-btn {
+        flex: 1 1 100%;
+    }
+
+    .alp-dock-wrap {
+        margin-top: -48px;
+    }
+
+    .alp-dock a {
+        padding: 16px 14px;
+        gap: 10px;
+    }
+
+    .alp-dock-ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .alp-dock b {
+        font-size: .9rem;
+        white-space: normal;
+    }
+
+    .alp-dock small {
+        font-size: .68rem;
+    }
+
+    .alp-reasons li {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 16px;
+        padding: 22px 0;
+    }
+
+    .alp-rn {
+        width: 46px;
+        height: 46px;
+        font-size: .95rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .alp-dept-grid,
+    .alp-care-key {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* phone: swipe through the cards, the next one peeking in */
+    .alp-doc-list {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 14px;
+        margin: 0 -20px;
+        padding: 4px 20px 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+
+    .alp-doc-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .alp-doc {
+        flex: 0 0 68%;
+        scroll-snap-align: center;
+    }
+
+    .alp-more-t small {
+        display: none;
+    }
+
+    .alp-more-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+
+    .alp-also {
+        padding: 18px;
+    }
+
+    .alp-loc-acts .alp-btn {
+        flex: 1 1 auto;
+    }
+
+    .alp-q summary {
+        padding: 18px;
+    }
+
+    .alp-q > p {
+        padding: 0 18px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .alp-proof {
+        display: grid;
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .alp-proof b {
+        font-size: 1.15rem;
+    }
+
+    .alp-proof span {
+        font-size: .72rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .alp-dock {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .alp-dock a + a {
+        border-left: 0;
+        border-top: 1px solid var(--adv-line-soft);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alp-hero-copy > *,
+    .alp-hero-photo,
+    .alp-hero-photo img,
+    .alp-hero-doc {
+        animation: none;
+    }
+}
+
+/* ===================================================================
+   design variants — set as classes on <body> by
+   tools/build-locality-pages.py, so each locality page has its own
+   combination of layouts. The Subuddhipur page carries none of them.
+   hero: alp-hA (photo left) alp-hB (centred, wide photo) alp-hC (crimson)
+   about: alp-aA | departments: alp-dA alp-dB | facilities: alp-fA (light)
+   why: alp-wA alp-wB | doctors: alp-cA (rows) | faq: alp-qA
+   tone of the tinted sections: alp-tA (sand) alp-tB (cool)
+   =================================================================== */
+
+/* ---- tone ---- */
+.alp-tA .alp-sec--blush { background: linear-gradient(180deg, #F8F3EA 0%, #fff 100%); }
+.alp-tA .alp-hero { background: linear-gradient(180deg, #FBF6EE 0%, #FFFDFA 55%, #fff 100%); }
+.alp-tB .alp-sec--blush { background: linear-gradient(180deg, #F4F2F6 0%, #fff 100%); }
+.alp-tB .alp-hero { background: linear-gradient(180deg, #F7F4F8 0%, #FDFCFD 55%, #fff 100%); }
+
+/* ---- hero C: crimson ---- */
+.alp-hC .alp-hero { background: var(--adv-grad-deep); }
+.alp-hC .alp-pill { background: rgba(255, 255, 255, .12); color: #fff; }
+.alp-hC .alp-h1 { color: #fff; }
+.alp-hC .alp-h1 span { color: #F6C9B5; }
+.alp-hC .alp-lede { color: rgba(255, 255, 255, .8); }
+.alp-hC .alp-lede b { color: #fff; }
+.alp-hC .alp-proof b { color: #fff; }
+.alp-hC .alp-proof span { color: rgba(255, 255, 255, .7); }
+.alp-hC .alp-proof li + li { border-color: rgba(255, 255, 255, .2); }
+.alp-hC .alp-cta .alp-btn--primary,
+.alp-hC .alp-hero-doc { background: #fff; color: var(--adv-crimson-800); }
+.alp-hC .alp-cta .alp-btn--primary:hover,
+.alp-hC .alp-hero-doc:hover { background: #FBEDEA; color: var(--adv-crimson-800); }
+.alp-hC .alp-cta .alp-btn--line { border-color: rgba(255, 255, 255, .6); color: #fff; }
+.alp-hC .alp-cta .alp-btn--line:hover { background: #fff; color: var(--adv-crimson-800); }
+.alp-hC .alp-hero-photo { box-shadow: 0 0 0 6px rgba(255, 255, 255, .14), 0 30px 60px -30px rgba(0, 0, 0, .6); }
+
+@media (min-width: 1025px) {
+    /* ---- hero A: photo on the left ---- */
+    .alp-hA .alp-hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+    .alp-hA .alp-hero-side { order: -1; }
+
+    /* ---- hero B: centred copy over a wide photo ---- */
+    .alp-hB .alp-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .alp-hB .alp-hero-copy { max-width: 800px; margin: 0 auto; text-align: center; }
+    .alp-hB .alp-lede { margin-left: auto; margin-right: auto; }
+    .alp-hB .alp-cta,
+    .alp-hB .alp-proof { justify-content: center; }
+    .alp-hB .alp-hero-side { width: 100%; max-width: 1040px; margin: 0 auto; }
+    .alp-hB .alp-hero-photo { aspect-ratio: 16 / 7; }
+    .alp-hB .alp-hero-photo img { object-position: 50% 30%; }
+
+    /* ---- about A: facts card on the left ---- */
+    .alp-aA .alp-about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .alp-aA .alp-about-copy { order: 2; }
+
+    /* ---- departments A: two wide cards a row ---- */
+    .alp-dA .alp-dept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* ---- why A: list on the left ---- */
+    .alp-wA .alp-why-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+    .alp-wA .alp-why-aside { order: 2; }
+
+    /* ---- faq A: questions on the left ---- */
+    .alp-qA .alp-faq { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+    .alp-qA .alp-faq-aside { order: 2; }
+}
+
+/* ---- departments B: tinted cards with a crimson top edge ---- */
+.alp-dB .alp-dept {
+    border: 0;
+    border-top: 4px solid var(--adv-crimson-700);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #FDF3F0 0%, #fff 46%);
+}
+.alp-dB .alp-dept-ic { border-radius: 50%; }
+
+/* ---- facilities A: light ---- */
+.alp-fA .alp-care { background: #fff; color: var(--alp-body); }
+.alp-fA .alp-care.alp-sec--blush { background: linear-gradient(180deg, var(--adv-blush) 0%, #fff 100%); }
+.alp-tA.alp-fA .alp-care.alp-sec--blush { background: linear-gradient(180deg, #F8F3EA 0%, #fff 100%); }
+.alp-tB.alp-fA .alp-care.alp-sec--blush { background: linear-gradient(180deg, #F4F2F6 0%, #fff 100%); }
+.alp-fA .alp-care::before { display: none; }
+.alp-fA .alp-care .alp-h2 { color: var(--alp-ink); }
+.alp-fA .alp-care .alp-sub { color: var(--alp-muted); }
+.alp-fA .alp-care .alp-eyebrow--light { color: var(--alp-brand); }
+.alp-fA .alp-care .alp-eyebrow--light::before { background: var(--adv-grad-brand); }
+.alp-fA .alp-key { background: #fff; border-color: var(--alp-line); box-shadow: var(--adv-lift-1); }
+.alp-fA .alp-key:hover { background: #fff; box-shadow: 0 26px 44px -26px rgba(74, 10, 20, .4); }
+.alp-fA .alp-key h3 { color: var(--alp-ink); }
+.alp-fA .alp-key p { color: var(--alp-muted); }
+.alp-fA .alp-care-lists { background: #fff; border-color: var(--alp-line); }
+.alp-fA .alp-care-lists > div + div { border-color: var(--alp-line); }
+.alp-fA .alp-care-lists h3 { color: var(--alp-ink); }
+.alp-fA .alp-care-lists h3 i,
+.alp-fA .alp-care-note i { color: var(--alp-brand); }
+.alp-fA .alp-care-lists li { color: var(--alp-body); }
+.alp-fA .alp-care-note { color: var(--alp-muted); }
+.alp-fA .alp-care-note b { color: var(--alp-ink); }
+
+/* ---- why B: heading on top, the points as cards ---- */
+.alp-wB .alp-why-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.alp-wB .alp-why-aside { position: static; max-width: 760px; margin: 0 auto; text-align: center; }
+.alp-wB .alp-why-aside .alp-eyebrow { justify-content: center; }
+.alp-wB .alp-motto { display: inline-block; text-align: left; }
+.alp-wB .alp-why-acts { justify-content: center; }
+.alp-wB .alp-reasons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    border: 0;
+}
+.alp-wB .alp-reasons li {
+    display: block;
+    padding: 26px 24px;
+    border: 1px solid var(--alp-line);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: var(--adv-lift-1);
+}
+.alp-wB .alp-rn { margin-bottom: 16px; }
+
+@media (max-width: 1024px) {
+    .alp-wB .alp-reasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .alp-wB .alp-reasons { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- doctors A: compact rows, two to a line ---- */
+@media (min-width: 641px) {
+    .alp-cA .alp-doc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .alp-cA .alp-doc { flex: none; flex-direction: row; align-items: center; }
+    .alp-cA .alp-doc-photo { flex: 0 0 104px; align-self: stretch; aspect-ratio: auto; min-height: 124px; }
+    .alp-cA .alp-doc-photo::after { top: 0; left: auto; width: 3px; height: auto;
+        background: linear-gradient(180deg, var(--adv-crimson-700), var(--adv-ember-500)); }
+    .alp-cA .alp-doc-id { padding: 14px 0 14px 18px; text-align: left; }
+    .alp-cA .alp-doc-acts { flex-direction: column; padding: 14px 16px 14px 12px; }
+    .alp-cA .alp-doc-book { flex: 0 0 auto; }
+}
+
+/* ---- hero D: the "doctor" hero (Puratan Bazar). A tilted tagline, a very
+   large headline, a pill button beside a plain link, and the doctor's
+   cut-out portrait on a soft tinted panel ---- */
+.alp-hD .alp-hero {
+    background: linear-gradient(180deg, #FBE4DE 0%, #FDF1EE 55%, #FFFFFF 100%);
+}
+
+.alp-hD .alp-pill {
+    margin-bottom: 26px;
+    padding: 9px 20px;
+    background: #fff;
+    box-shadow: 0 10px 24px -12px rgba(74, 10, 20, .35);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--alp-ink);
+    transform: rotate(-3deg);
+    transform-origin: 0 50%;
+}
+
+.alp-hD .alp-h1 {
+    margin-bottom: 34px;
+    font-size: clamp(2.5rem, 5vw, 4.3rem);
+    line-height: 1.06;
+    letter-spacing: -.02em;
+}
+
+.alp-hD .alp-cta {
+    align-items: center;
+    gap: 14px 30px;
+}
+
+.alp-hD .alp-cta .alp-btn--primary {
+    min-height: 56px;
+    padding: 0 34px;
+    border-radius: 999px;
+}
+
+.alp-btn--text {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    color: var(--alp-ink);
+}
+
+.alp-btn--text:hover {
+    color: var(--alp-brand);
+    transform: none;
+}
+
+.alp-hD .alp-hero-photo {
+    aspect-ratio: 1 / 1.06;
+    background: linear-gradient(180deg, #F3CFC6 0%, #FBE6E1 100%);
+    box-shadow: none;
+}
+
+.alp-hD .alp-hero-photo img {
+    object-position: 50% 0;
+    animation: none;
+}
+
+@media (max-width: 1024px) {
+    .alp-hD .alp-hero-photo { aspect-ratio: 1 / 1.06; }
+    .alp-hD .alp-hero-photo img { object-position: 50% 0; }
+}
+
+@media (max-width: 768px) {
+    .alp-hD .alp-cta .alp-btn { flex: 0 0 auto; }
+    .alp-hD .alp-pill { padding: 8px 16px; font-size: .84rem; white-space: nowrap; transform: rotate(-2deg); }
+}

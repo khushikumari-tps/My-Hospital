@@ -2416,7 +2416,7 @@ body.hv-light .swiper-pagination-bullet-active {
    containing block on these pages, where it is `position: static`; every
    other page's header is already `position: fixed` and positions the drawer
    itself. */
-@media (max-width: 1360px) {
+@media (max-width: 1200px) {
     body.hv-light .navbar {
         position: relative;
     }

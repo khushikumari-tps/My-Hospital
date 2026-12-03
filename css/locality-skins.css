@@ -1,0 +1,217 @@
+/* ===================================================================
+   locality-skins.css — loaded after css/station-road.css by the locality
+   pages that tools/build-locality-pages.py builds on the "sr" layout
+   (body.sr-gen). station-road.css is the base; this file only re-skins
+   it, through classes on <body>:
+
+     palette   sr-p2 … sr-p8        (the base palette is navy + blue)
+     shape     sr-s1 (soft) sr-s2 (pill)          (the base is square)
+     hero      sr-hx1 (photo left) sr-hx2 (light, framed photo)
+     layouts   sr-sp1 (department cards) sr-fc1 (light facilities)
+               sr-dc1 (doctor cards) sr-ld1 (lead photo right)
+               sr-wy1 (light "why", two columns) sr-bk1 (form left)
+
+   Everything is scoped to .sr-gen, so the hand-built Station Road page,
+   which loads only station-road.css, is not affected.
+   =================================================================== */
+
+/* ---- colours follow the palette instead of fixed navy/blue ---- */
+.sr-gen .sr-hero-photo::after {
+    background:
+        linear-gradient(90deg, var(--sr-navy) 0%, color-mix(in srgb, var(--sr-navy) 55%, transparent) 22%, transparent 55%),
+        linear-gradient(0deg, color-mix(in srgb, var(--sr-navy) 70%, transparent) 0%, transparent 34%);
+}
+
+.sr-gen .sr-fac > div:hover {
+    background: color-mix(in srgb, var(--sr-blue) 16%, transparent);
+}
+
+.sr-gen .sr-book {
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--sr-navy) 45%, transparent);
+}
+
+.sr-gen .sr-book-form .hosp-form input:focus,
+.sr-gen .sr-book-form .hosp-form select:focus,
+.sr-gen .sr-book-form .hosp-form textarea:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--sr-blue) 18%, transparent);
+}
+
+.sr-gen .sr-w + .sr-w {
+    padding-top: 0;
+}
+
+@media (max-width: 1024px) {
+    .sr-gen .sr-hero-photo::after {
+        background: linear-gradient(0deg, var(--sr-navy) 0%, transparent 60%);
+    }
+}
+
+/* ---- palettes ---- */
+.sr-page.sr-p2 {            /* crimson editorial, serif headings */
+    --sr-navy: #4A0A14; --sr-navy-2: #631220; --sr-char: #2A0B10; --sr-blue: #B4372C; --sr-blue-soft: #F6C9B5;
+    --sr-ink: #26161A; --sr-body: #5A4A4D; --sr-line: #EADDD9; --sr-mist: #FBF4F1;
+    --sr-head: Georgia, 'Times New Roman', serif;
+}
+.sr-page.sr-p3 {            /* teal */
+    --sr-navy: #0C2F3B; --sr-navy-2: #12414F; --sr-char: #122329; --sr-blue: #0C8F9B; --sr-blue-soft: #86E0E6;
+    --sr-ink: #0D2229; --sr-body: #47595E; --sr-line: #D7E5E8; --sr-mist: #F1F7F8;
+}
+.sr-page.sr-p4 {            /* midnight and electric teal */
+    --sr-navy: #0B1022; --sr-navy-2: #141B36; --sr-char: #161A2C; --sr-blue: #0FAE9A; --sr-blue-soft: #74EDDB;
+    --sr-ink: #0D1224; --sr-body: #4A5068; --sr-line: #DEE1EC; --sr-mist: #F3F4F9;
+}
+.sr-page.sr-p5 {            /* forest */
+    --sr-navy: #12352B; --sr-navy-2: #1A4739; --sr-char: #1B2420; --sr-blue: #23875A; --sr-blue-soft: #A4E2C2;
+    --sr-ink: #13261F; --sr-body: #4B5A53; --sr-line: #DBE7DF; --sr-mist: #F3F7F3;
+}
+.sr-page.sr-p6 {            /* plum and gold, serif headings */
+    --sr-navy: #2C1739; --sr-navy-2: #3C2150; --sr-char: #1F1626; --sr-blue: #A06A12; --sr-blue-soft: #F0D08C;
+    --sr-ink: #22152B; --sr-body: #564B5C; --sr-line: #E6DFEA; --sr-mist: #F8F4EF;
+    --sr-head: Georgia, 'Times New Roman', serif;
+}
+.sr-page.sr-p7 {            /* slate and orange */
+    --sr-navy: #1F2933; --sr-navy-2: #2B3743; --sr-char: #12171D; --sr-blue: #D9540F; --sr-blue-soft: #FFB58C;
+    --sr-ink: #161D25; --sr-body: #4E5661; --sr-line: #E1E3E6; --sr-mist: #F5F5F3;
+}
+.sr-page.sr-p8 {            /* indigo */
+    --sr-navy: #1E1B4B; --sr-navy-2: #2A2668; --sr-char: #17153A; --sr-blue: #5457E0; --sr-blue-soft: #C7D2FE;
+    --sr-ink: #16143A; --sr-body: #4D4E6B; --sr-line: #E0E0F0; --sr-mist: #F4F4FB;
+}
+
+.sr-p2 .sr-h1, .sr-p2 .sr-h2,
+.sr-p6 .sr-h1, .sr-p6 .sr-h2 {
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+/* ---- shapes ---- */
+.sr-s1 { --sr-r: 14px; --sr-r-lg: 20px; }
+.sr-s2 { --sr-r: 999px; --sr-r-lg: 30px; }
+
+.sr-gen .sr-btn,
+.sr-gen .sr-spec-tx a,
+.sr-gen .sr-spec-go,
+.sr-gen .sr-book-form .btn-gradient {
+    border-radius: var(--sr-r, 0);
+}
+
+.sr-gen .sr-intro-photo,
+.sr-gen .sr-book,
+.sr-gen .sr-fac,
+.sr-gen .sr-map iframe {
+    border-radius: var(--sr-r-lg, 0);
+}
+
+.sr-gen .sr-fac {
+    overflow: hidden;
+}
+
+.sr-gen .sr-book-form .hosp-form input,
+.sr-gen .sr-book-form .hosp-form select,
+.sr-gen .sr-book-form .hosp-form textarea {
+    border-radius: min(var(--sr-r, 0px), 12px);
+}
+
+/* ---- hero 2: light, the photo in a frame ---- */
+.sr-hx2 .sr-hero { background: var(--sr-mist); color: var(--sr-body); }
+.sr-hx2 .sr-h1 { color: var(--sr-ink); }
+.sr-hx2 .sr-h1 em,
+.sr-hx2 .sr-hero .sr-kicker,
+.sr-hx2 .sr-hero-facts small { color: var(--sr-blue); }
+.sr-hx2 .sr-hero-lede { color: var(--sr-body); }
+.sr-hx2 .sr-hero-lede b { color: var(--sr-ink); }
+.sr-hx2 .sr-hero .sr-btn--light { border-color: var(--sr-ink); color: var(--sr-ink); }
+.sr-hx2 .sr-hero .sr-btn--light:hover,
+.sr-hx2 .sr-hero .sr-btn--blue:hover { border-color: var(--sr-ink); background: var(--sr-ink); color: #fff; }
+.sr-hx2 .sr-hero-facts,
+.sr-hx2 .sr-hero-facts > * + * { border-color: var(--sr-line); }
+.sr-hx2 .sr-hero-facts a,
+.sr-hx2 .sr-hero-facts div { color: var(--sr-ink); }
+.sr-hx2 .sr-hero-facts a:hover b { color: var(--sr-blue); }
+.sr-hx2 .sr-hero-photo::after { display: none; }
+
+@media (min-width: 1025px) {
+    .sr-hx2 .sr-hero-photo {
+        top: 196px;
+        right: max(24px, calc((100% - 1240px) / 2));
+        bottom: 150px;
+        width: min(38%, 500px);
+        overflow: hidden;
+        border-radius: var(--sr-r-lg, 0);
+        box-shadow: 0 40px 70px -40px color-mix(in srgb, var(--sr-navy) 60%, transparent);
+    }
+
+    /* ---- hero 1: photo on the left ---- */
+    .sr-hx1 .sr-hero-photo { left: 0; right: auto; }
+    .sr-hx1 .sr-hero-photo::after { transform: scaleX(-1); }
+    .sr-hx1 .sr-hero-copy { max-width: 560px; margin-left: auto; }
+
+    /* ---- department cards ---- */
+    .sr-sp1 .sr-spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border: 0; }
+    .sr-sp1 .sr-spec > li {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 28px 26px;
+        border: 1px solid var(--sr-line);
+        border-radius: var(--sr-r-lg, 0);
+    }
+    .sr-sp1 .sr-spec-n { padding: 0; }
+    .sr-sp1 .sr-spec-go { margin: auto 0 0; }
+
+    /* ---- doctor cards ---- */
+    .sr-dc1 .sr-docs { gap: 16px; border: 0; }
+    .sr-dc1 .sr-doc,
+    .sr-dc1 .sr-doc + .sr-doc {
+        padding: 24px 20px;
+        border: 0;
+        border-radius: var(--sr-r-lg, 0);
+        background: var(--sr-mist);
+    }
+    .sr-dc1 .sr-doc-ph { background: #fff; }
+
+    /* ---- lead surgeon photo on the right ---- */
+    .sr-ld1 .sr-lead-band { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+    .sr-ld1 .sr-lead-band figure { order: 2; }
+
+    /* ---- booking: the form on the left ---- */
+    .sr-bk1 .sr-book { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); }
+    .sr-bk1 .sr-book-side { order: 2; }
+    .sr-bk1 .sr-book-form { border-left: 1px solid var(--sr-line); border-right: 0; }
+}
+
+/* ---- light facilities ---- */
+.sr-fc1 .sr-char { background: var(--sr-mist); color: var(--sr-body); }
+.sr-fc1 .sr-char .sr-h2 { color: var(--sr-ink); }
+.sr-fc1 .sr-char .sr-kicker,
+.sr-fc1 .sr-fac i,
+.sr-fc1 .sr-fac-more h3 { color: var(--sr-blue); }
+.sr-fc1 .sr-fac,
+.sr-fc1 .sr-fac > div { border-color: var(--sr-line); }
+.sr-fc1 .sr-fac > div { background: #fff; }
+.sr-fc1 .sr-fac h3,
+.sr-fc1 .sr-note b { color: var(--sr-ink); }
+.sr-fc1 .sr-fac-more li { border-color: var(--sr-line); color: var(--sr-ink); }
+
+/* ---- light "why", the points in two columns ---- */
+.sr-wy1 .sr-dark { background: #fff; color: var(--sr-body); }
+.sr-wy1 .sr-dark .sr-h2,
+.sr-wy1 .sr-why-list h3 { color: var(--sr-ink); }
+.sr-wy1 .sr-dark .sr-kicker,
+.sr-wy1 .sr-why-list a { color: var(--sr-blue); }
+.sr-wy1 .sr-why { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.sr-wy1 .sr-why-list li { border-color: var(--sr-line); }
+.sr-wy1 .sr-why-list li::before { -webkit-text-stroke-color: var(--sr-blue); }
+.sr-wy1 .sr-dark .sr-btn--light { border-color: var(--sr-ink); color: var(--sr-ink); }
+.sr-wy1 .sr-dark .sr-btn--light:hover { background: var(--sr-ink); color: #fff; }
+
+@media (min-width: 769px) {
+    .sr-wy1 .sr-why-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+}
+
+/* generated headlines run longer than the Station Road page's */
+.sr-gen .sr-h1 {
+    font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+    line-height: 1.03;
+}

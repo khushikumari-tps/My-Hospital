@@ -97,7 +97,12 @@
         }
 
         var dept = form.querySelector('[name="department"]');
-        var doctor = form.querySelector('[name="doctor"]');
+        /* The hospital page lists its doctors in a drop-down. A shorter form
+           (the locality pages) carries the doctor in a hidden field instead,
+           filled by the doctors' "Book" buttons and shown in #bpDocNote. */
+        var doctorField = form.querySelector('[name="doctor"]');
+        var doctor = doctorField && doctorField.tagName === 'SELECT' ? doctorField : null;
+        var docNote = document.getElementById('bpDocNote');
         var date = form.querySelector('[name="date"]');
         var file = form.querySelector('[name="report"]');
         var hint = document.getElementById('bpDocHint');
@@ -138,11 +143,21 @@
             if (first) setSelect(dept, first);
         }
 
+        function noteDoctor(name) {
+            if (!doctorField || doctor) return;
+            doctorField.value = name || '';
+            if (!docNote) return;
+            var b = docNote.querySelector('b');
+            if (b) b.textContent = name || '';
+            docNote.hidden = !name;
+        }
+
         function prefill(p, scroll) {
             if (p.dept) setSelect(dept, p.dept);
             filterDoctors();
             if (p.doctor && setSelect(doctor, p.doctor)) deptFromDoctor();
             filterDoctors();
+            noteDoctor(p.doctor);
             if (p.date && date && p.date >= iso) date.value = p.date;
             if (scroll) {
                 var target = document.getElementById('appointment');

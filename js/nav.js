@@ -24,11 +24,11 @@
         }
 
         // Wide enough for the bar, or narrow enough that the menu is a drawer.
-        // 1360 is where style.css hides .nav-links and shows the hamburger;
-        // at 992 this said "desktop" for the whole 993-1360 band, so inside
+        // 1200 is where style.css hides .nav-links and shows the hamburger;
+        // at 992 this said "desktop" for the whole 993-1200 band, so inside
         // the drawer a tap on Related Disease followed its href instead of
         // opening the panel, and the diseases under it needed a hover.
-        var isDrawer = function () { return window.matchMedia('(max-width: 1360px)').matches; };
+        var isDrawer = function () { return window.matchMedia('(max-width: 1200px)').matches; };
 
         // Dropdowns + mega menu
         document.querySelectorAll('.dropdown > .dropbtn').forEach(function (btn) {

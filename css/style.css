@@ -308,9 +308,9 @@ img {
     height: 92px;
 }
 
-/* Below 1360px the bar drops back to its previous size; the phone sizes
+/* Below 1200px the bar drops back to its previous size; the phone sizes
    in erp-nav.css take over from there. */
-@media (max-width: 1360px) {
+@media (max-width: 1200px) {
     .nav-container {
         height: 96px;
     }
@@ -1897,7 +1897,7 @@ img {
 /* Second step — below that the menu itself tightens. Measured: with the pill
    already gone and the logo on its padding edge, the row runs out of room just
    under 1470px of viewport. */
-@media (min-width: 1361px) and (max-width: 1480px) {
+@media (min-width: 1201px) and (max-width: 1480px) {
     .location-btn {
         display: none;
     }
@@ -1914,10 +1914,10 @@ img {
 }
 
 /* Mobile navbar drawer (kept last so it wins over the earlier duplicate media blocks).
-   Breakpoint is 1360px, not 768px: eleven menu items, both action buttons and
+   Breakpoint is 1200px, not 768px: eleven menu items, both action buttons and
    the language selector stop fitting inside the bar below that even at the
    tightened size, and the last of them was being pushed off the right edge. */
-@media (max-width: 1360px) {
+@media (max-width: 1200px) {
     .nav-links {
         display: none;
     }
