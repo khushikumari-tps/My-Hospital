@@ -133,7 +133,6 @@
 
 .sr-gen .sr-btn,
 .sr-gen .sr-spec-tx a,
-.sr-gen .sr-spec-go,
 .sr-gen .sr-book-form .btn-gradient {
     border-radius: var(--sr-r, 0);
 }
@@ -185,7 +184,6 @@
         border-radius: var(--sr-r-lg, 0);
     }
     .sr-sp1 .sr-spec-n { padding: 0; }
-    .sr-sp1 .sr-spec-go { margin: auto 0 0; }
 
     /* ---- doctor cards ---- */
     .sr-dc1 .sr-docs { gap: 16px; border: 0; }
@@ -199,7 +197,7 @@
     .sr-dc1 .sr-doc-ph { background: #fff; }
 
     /* ---- lead surgeon photo on the right ---- */
-    .sr-ld1 .sr-lead-band { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+    .sr-ld1 .sr-lead-band { grid-template-columns: minmax(0, 1fr) minmax(260px, 420px); }
     .sr-ld1 .sr-lead-band figure { order: 2; }
 
     /* ---- booking: the form on the left ---- */

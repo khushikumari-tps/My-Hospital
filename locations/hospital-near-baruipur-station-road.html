@@ -49,8 +49,8 @@
     <!-- shared by every locality page; every selector is .alp- prefixed and
          built on the brand tokens above -->
     <link rel="stylesheet" href="../css/locality.css?v=67">
-    <link rel="stylesheet" href="../css/station-road.css?v=12">
-    <link rel="stylesheet" href="../css/locality-skins.css?v=7">
+    <link rel="stylesheet" href="../css/station-road.css?v=14">
+    <link rel="stylesheet" href="../css/locality-skins.css?v=8">
     <!-- async, and ahead of the third-party bundles: the header must not
          wait on a CDN to get its language selector wired up -->
     <script src="../js/lang-select.js?v=5" async></script>
@@ -424,8 +424,8 @@
                     <span class="sr-kicker">Specialities</span>
                     <h2 class="sr-h2" id="sr-spec-title">Six departments,<br>confirmed and open</h2>
                 </div>
-                <p>Each department below sees patients at the hospital. Tap the arrow to book that department, or
-                    see <a href="../departments.html">all departments and treatments</a>.</p>
+                <p>Each department below sees patients at the hospital. See
+                    <a href="../departments.html">all departments and treatments</a>, or <a href="#appointment">book an appointment</a>.</p>
             </div>
             <ol class="sr-spec">
                 <li id="sp-gastro" data-aos="fade-up">
@@ -438,8 +438,6 @@
                         <p>Surgical care for conditions of the digestive system.</p>
                         <div class="sr-spec-tx"><a href="../treatment-gallbladder-surgery.html">Gallbladder surgery</a><a href="../treatment-appendix-surgery.html">Appendix surgery</a><a href="../treatment-piles-fistula-care.html">Piles and fistula care</a></div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="Surgical Gastroenterology" aria-label="Book Surgical Gastroenterology"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
                 <li id="sp-liver" data-aos="fade-up">
                     <span class="sr-spec-n" aria-hidden="true">02</span>
@@ -451,8 +449,6 @@
                         <p>Surgery of the liver, pancreas and gallbladder.</p>
                         <div class="sr-spec-tx"><a href="../treatment-pancreatic-liver-surgery.html">Pancreatic and liver surgery</a><a href="../treatment-gallbladder-surgery.html">Gallbladder surgery</a></div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="GI, Liver and Pancreatic Surgery" aria-label="Book GI, Liver and Pancreatic Surgery"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
                 <li id="sp-cancer" data-aos="fade-up">
                     <span class="sr-spec-n" aria-hidden="true">03</span>
@@ -464,8 +460,6 @@
                         <p>Surgery for cancers of the digestive system, planned after staging and a review of your reports.</p>
                         <div class="sr-spec-tx"><a href="../treatment-gi-cancer-surgery.html">GI cancer surgery</a></div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="GI Cancer Surgery" aria-label="Book GI Cancer Surgery"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
                 <li id="sp-keyhole" data-aos="fade-up">
                     <span class="sr-spec-n" aria-hidden="true">04</span>
@@ -477,8 +471,6 @@
                         <p>Common surgical conditions, treated by keyhole (laparoscopic) surgery where it is suitable.</p>
                         <div class="sr-spec-tx"><a href="../treatment-hernia-surgery.html">Hernia surgery</a><a href="../treatment-gallbladder-surgery.html">Gallbladder surgery</a><a href="../treatment-appendix-surgery.html">Appendix surgery</a><a href="../treatment-piles-fistula-care.html">Piles and fistula care</a></div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="General and Laparoscopic Surgery" aria-label="Book General and Laparoscopic Surgery"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
                 <li id="sp-urology" data-aos="fade-up">
                     <span class="sr-spec-n" aria-hidden="true">05</span>
@@ -490,8 +482,6 @@
                         <p>Care for urinary tract conditions and men&rsquo;s health.</p>
                         <div class="sr-spec-tx"><a href="../treatment-urological-treatment.html">Urological treatment</a></div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="Urology and Andrology" aria-label="Book Urology and Andrology"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
                 <li id="sp-trauma" data-aos="fade-up">
                     <span class="sr-spec-n" aria-hidden="true">06</span>
@@ -503,8 +493,6 @@
                         <p>Surgical care for injuries and emergencies, with critical care support.</p>
                         <div class="sr-spec-tx"><a href="../treatment-trauma-care.html">Trauma care</a></div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="Trauma Surgery and Critical Care" aria-label="Book Trauma Surgery and Critical Care"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
             </ol>
             <p class="sr-also" data-aos="fade-up"><b>Also at the hospital:</b> Gynaecology &middot; Orthopaedics

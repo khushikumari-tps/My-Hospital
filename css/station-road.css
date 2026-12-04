@@ -447,7 +447,7 @@ html:has(.sr-page) {
 
 .sr-spec > li {
     display: grid;
-    grid-template-columns: 76px minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+    grid-template-columns: 76px minmax(0, 1.1fr) minmax(0, 1.2fr);
     gap: 24px 36px;
     align-items: start;
     padding: 34px 0;
@@ -508,23 +508,6 @@ html:has(.sr-page) {
 .sr-spec-tx a:hover {
     border-color: var(--sr-blue);
     color: var(--sr-blue);
-}
-
-.sr-spec-go {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    margin-right: 12px;
-    border: 2px solid var(--sr-blue);
-    color: var(--sr-blue);
-    transition: background .3s ease, color .3s ease, border-color .3s ease;
-}
-
-.sr-spec-go:hover {
-    border-color: var(--sr-blue);
-    background: var(--sr-blue);
-    color: #fff;
 }
 
 .sr-also {
@@ -633,17 +616,25 @@ html:has(.sr-page) {
    ------------------------------------------------------------------ */
 .sr-lead-band {
     display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    /* a portrait-width photo column, so the lead surgeon's photo reads as
+       a portrait instead of a full-width close-up */
+    grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
     background: var(--sr-mist);
 }
 
+/* The lead portrait is a tall 1023 x 1537 photo. Taken out of the flow it
+   fills the band the copy sets, instead of stretching the band to the
+   photo's own height (it rendered about 960px tall at full width). */
 .sr-lead-band figure {
+    position: relative;
     margin: 0;
-    min-height: 520px;
+    min-height: 460px;
     overflow: hidden;
 }
 
 .sr-lead-band img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1048,12 +1039,12 @@ html:has(.sr-page) {
     .sr-why,
     .sr-book,
     .sr-map { grid-template-columns: minmax(0, 1fr); }
-    .sr-lead-band figure { min-height: 0; aspect-ratio: 4 / 3.4; }
+    .sr-lead-band figure { min-height: 0; height: clamp(280px, 60vw, 420px); }
     .sr-fac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sr-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .sr-doc:nth-child(4) { padding-left: 0; border-left: 0; }
     .sr-doc:nth-child(n+4) { border-top: 1px solid var(--sr-line); }
-    .sr-spec > li { grid-template-columns: 56px minmax(0, 1fr) auto; }
+    .sr-spec > li { grid-template-columns: 56px minmax(0, 1fr); }
     .sr-spec > li > div:nth-of-type(2) { grid-column: 2 / -1; }
     .sr-book-form { border-left: 1px solid var(--sr-line); border-top: 0; }
     .sr-faq { grid-template-columns: minmax(0, 1fr); }
@@ -1088,7 +1079,6 @@ html:has(.sr-page) {
     .sr-spec > li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px 14px; }
     .sr-spec-n { padding-left: 0; }
     .sr-spec > li > div:nth-of-type(2) { grid-column: 2; }
-    .sr-spec-go { grid-column: 2; margin: 0; }
     .sr-q p { padding-right: 0; }
 }
 

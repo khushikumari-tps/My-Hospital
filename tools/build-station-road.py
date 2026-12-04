@@ -217,8 +217,6 @@ def main_html(form, doctor_ids):
                         <p>{text}</p>
                         <div class="sr-spec-tx">{links}</div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="{html.escape(dept)}" aria-label="Book {html.escape(n)}"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>''')
     a(f'''
     <section class="sr-sec" id="specialities" aria-labelledby="sr-spec-title" style="padding-top:0">
@@ -228,8 +226,8 @@ def main_html(form, doctor_ids):
                     <span class="sr-kicker">Specialities</span>
                     <h2 class="sr-h2" id="sr-spec-title">Six departments,<br>confirmed and open</h2>
                 </div>
-                <p>Each department below sees patients at the hospital. Tap the arrow to book that department, or
-                    see <a href="../departments.html">all departments and treatments</a>.</p>
+                <p>Each department below sees patients at the hospital. See
+                    <a href="../departments.html">all departments and treatments</a>, or <a href="#appointment">book an appointment</a>.</p>
             </div>
             <ol class="sr-spec">{"".join(rows)}
             </ol>
@@ -434,8 +432,8 @@ def main():
     if not link:
         sys.exit("template changed: stylesheet link not found")
     # the light skin the other "sr" pages use: a light hero and light bands
-    head = (head[:link.end()] + '\n    <link rel="stylesheet" href="../css/station-road.css?v=12">'
-            '\n    <link rel="stylesheet" href="../css/locality-skins.css?v=7">' + head[link.end():])
+    head = (head[:link.end()] + '\n    <link rel="stylesheet" href="../css/station-road.css?v=14">'
+            '\n    <link rel="stylesheet" href="../css/locality-skins.css?v=8">' + head[link.end():])
     head = rep1('<body class="hv-light alp-page has-mbar">', '<body class="hv-light sr-page sr-gen sr-fc1 sr-wy1 has-mbar">', head, "body")
 
     # the template's appointment section, pointed at this page

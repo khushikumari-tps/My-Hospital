@@ -751,8 +751,8 @@ def sr_page(t, c):
     link = re.search(r'<link rel="stylesheet" href="\.\./css/locality\.css\?v=\d+">', head)
     if not link:
         sys.exit("template changed: stylesheet link not found")
-    head = (head[:link.end()] + '\n    <link rel="stylesheet" href="../css/station-road.css?v=12">'
-            '\n    <link rel="stylesheet" href="../css/locality-skins.css?v=7">' + head[link.end():])
+    head = (head[:link.end()] + '\n    <link rel="stylesheet" href="../css/station-road.css?v=14">'
+            '\n    <link rel="stylesheet" href="../css/locality-skins.css?v=8">' + head[link.end():])
     classes = " ".join(v for k, v in d.items() if k not in ("engine", "order") and v)
     head = rep1('<body class="hv-light alp-page has-mbar">',
                 f'<body class="hv-light sr-page sr-gen{" " + classes if classes else ""} has-mbar">', head, "body tag")
@@ -806,8 +806,6 @@ def sr_page(t, c):
                         <p>{text}</p>
                         <div class="sr-spec-tx">{links}</div>
                     </div>
-                    <a class="sr-spec-go" href="#appointment" data-dept="{html.escape(name)}" aria-label="Book {html.escape(name)}"><i
-                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </li>""")
     sec["specialities"] = f"""
     <section class="sr-sec sr-w" id="specialities" aria-labelledby="sr-spec-title">
@@ -817,8 +815,8 @@ def sr_page(t, c):
                     <span class="sr-kicker">Specialities</span>
                     <h2 class="sr-h2" id="sr-spec-title">{c["dept_h2"]}</h2>
                 </div>
-                <p>Each department below sees patients at the hospital. Tap the arrow to book that department, or
-                    see <a href="../departments.html">all departments and treatments</a>.</p>
+                <p>Each department below sees patients at the hospital. See
+                    <a href="../departments.html">all departments and treatments</a>, or <a href="#appointment">book an appointment</a>.</p>
             </div>
             <ol class="sr-spec">{"".join(rows)}
             </ol>
