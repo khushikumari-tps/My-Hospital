@@ -48,7 +48,7 @@
     <link rel="stylesheet" href="../css/corporate.css?v=18">
     <!-- shared by every locality page; every selector is .alp- prefixed and
          built on the brand tokens above -->
-    <link rel="stylesheet" href="../css/locality.css?v=40">
+    <link rel="stylesheet" href="../css/locality.css?v=68">
     <!-- async, and ahead of the third-party bundles: the header must not
          wait on a CDN to get its language selector wired up -->
     <script src="../js/lang-select.js?v=5" async></script>
@@ -399,7 +399,7 @@
     </script>
 <!-- last stylesheet on purpose: mobile fixes must win over the
      CDN sheets above, never fight them for the cascade -->
-<link rel="stylesheet" href="../css/responsive.css?v=37">
+<link rel="stylesheet" href="../css/responsive.css?v=40">
 </head>
 
 <body class="hv-light alp-page has-mbar alp-hub-page">
@@ -536,44 +536,16 @@
 
     <main id="main">
 
-    <section class="alp-hero" aria-labelledby="alp-title">
-        <div class="container alp-hero-grid">
-            <div class="alp-hero-copy">
-                <p class="alp-pill">Advitya Hospital Baruipur &middot; Kulpi Road</p>
-                <h1 class="alp-h1" id="alp-title">Available in <span>your location</span></h1>
-                <p class="alp-lede"><b>Advitya Hospital Baruipur</b> is on Kulpi Road at Puratan Bazar, in
-                    Subuddhipur, and welcomes patients from all 50 of these localities. Choose your
-                    area to open its page.</p>
-                <div class="alp-cta">
-                    <a class="alp-btn alp-btn--primary" href="hospital-in-subuddhipur.html#appointment">
-                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book Appointment</a>
-                    <a class="alp-btn alp-btn--line" href="tel:+919211221552">
-                        <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9211221552</a>
-                </div>
-                <ul class="alp-proof">
-                    <li><b>50</b><span>Localities served</span></li>
-                    <li><b>24&times;7</b><span>Emergency line</span></li>
-                    <li><b>ICU + NICU</b><span>Ventilator support</span></li>
-                </ul>
-            </div>
-            <div class="alp-hero-side">
-                <figure class="alp-hero-photo">
-                    <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
-                        alt="Advitya Hospital Baruipur building on Kulpi Road, Puratan Bazar, Subuddhipur"
-                        fetchpriority="high">
-                </figure>
-                <p class="alp-hub-tag alp-hub-tag--top"><i class="fa-solid fa-truck-medical"
-                        aria-hidden="true"></i><span><b>24&times;7</b> Emergency line</span></p>
-                <p class="alp-hub-tag alp-hub-tag--foot"><i class="fa-solid fa-location-dot"
-                        aria-hidden="true"></i><span><b>Kulpi Road, Puratan Bazar</b>
-                        Subuddhipur, Baruipur &ndash; 700144</span></p>
-            </div>
-        </div>
+    <section class="alp-hub-top" aria-labelledby="alp-title">
         <div class="container">
-            <nav class="alp-hub-jump" aria-label="Jump to an area">
-                    <a href="#alp-hub-0"><b>25</b> Main Areas in Baruipur <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                    <a href="#alp-hub-1"><b>25</b> Nearby Localities and Residential Areas <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-            </nav>
+            <h1 class="alp-h2" id="alp-title">Available in <span>your location</span></h1>
+            <form class="alp-hub-search" role="search" onsubmit="return false">
+                <label class="visually-hidden" for="alpHubQ">Search your area</label>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="alpHubQ" placeholder="Search your area, e.g. Puratan Bazar"
+                    autocomplete="off">
+            </form>
+            <p class="alp-hub-count" id="alpHubCount" aria-live="polite"></p>
         </div>
     </section>
 
@@ -584,180 +556,180 @@
                 <h2 class="alp-h2" id="alp-hub-0">Main Areas in Baruipur</h2>
             </div>
             <div class="alp-hub-grid">
-                <article class="co-card is-owned" data-aos="fade-up">
+                <article class="co-card is-owned is-home" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">The hospital is here</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Subuddhipur</h3>
                     <p>On Kulpi Road at Puratan Bazar: 24&times;7 emergency, ICU with ventilator support, GI and laparoscopic surgery.</p>
-                    <a href="hospital-in-subuddhipur.html" class="hv-textlink">Hospital in Subuddhipur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-subuddhipur.html" class="hv-textlink">Hospital in Subuddhipur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Puratan Bazar</h3>
                     <p>For patients from Puratan Bazar: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-puratan-bazar.html" class="hv-textlink">Hospital in Puratan Bazar
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-puratan-bazar.html" class="hv-textlink">Hospital in Puratan Bazar</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Kachari Bazar</h3>
                     <p>For patients from Kachari Bazar: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-kachari-bazar.html" class="hv-textlink">Hospital for Kachari Bazar
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-kachari-bazar.html" class="hv-textlink">Hospital for Kachari Bazar</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Six specialities</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Khodar Bazar</h3>
                     <p>For families in Khodar Bazar: six specialities, ICU and NICU, and a 24&times;7 emergency line.</p>
-                    <a href="hospital-near-khodar-bazar.html" class="hv-textlink">Hospital near Khodar Bazar
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-near-khodar-bazar.html" class="hv-textlink">Hospital near Khodar Bazar</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Madhya Kalyanpur</h3>
                     <p>For patients from Madhya Kalyanpur: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-madhya-kalyanpur.html" class="hv-textlink">Hospital for Madhya Kalyanpur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-madhya-kalyanpur.html" class="hv-textlink">Hospital for Madhya Kalyanpur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; ICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Baruipur Station Road</h3>
                     <p>For Baruipur Station Road: a 24&times;7 emergency line, ICU and NICU, and six surgical specialities.</p>
-                    <a href="hospital-near-baruipur-station-road.html" class="hv-textlink">Hospital near Baruipur Station Road
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-near-baruipur-station-road.html" class="hv-textlink">Hospital near Baruipur Station Road</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Beharapara</h3>
                     <p>For patients from Beharapara: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-beharapara.html" class="hv-textlink">Hospital for Beharapara
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-beharapara.html" class="hv-textlink">Hospital for Beharapara</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Rabindranagar</h3>
                     <p>For patients from Rabindranagar: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-rabindranagar.html" class="hv-textlink">Hospital for Rabindranagar
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-rabindranagar.html" class="hv-textlink">Hospital for Rabindranagar</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Madarat</h3>
                     <p>For patients from Madarat: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-madarat.html" class="hv-textlink">Hospital for Madarat
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-madarat.html" class="hv-textlink">Hospital for Madarat</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Dey Para</h3>
                     <p>For patients from Dey Para: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-dey-para.html" class="hv-textlink">Hospital for Dey Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-dey-para.html" class="hv-textlink">Hospital for Dey Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Keyhole surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Naskar Para</h3>
                     <p>For patients from Naskar Para: keyhole surgery for hernia, gallbladder, appendix and piles, with ICU back-up.</p>
-                    <a href="hospital-in-naskar-para.html" class="hv-textlink">Hospital for Naskar Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-naskar-para.html" class="hv-textlink">Hospital for Naskar Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Sardar Para</h3>
                     <p>For patients from Sardar Para: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-sardar-para.html" class="hv-textlink">Hospital for Sardar Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-sardar-para.html" class="hv-textlink">Hospital for Sardar Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">ICU &amp; NICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Mondal Para</h3>
                     <p>For patients from Mondal Para: ICU with ventilator support, Neonatal ICU, 24&times;7 emergency doctor.</p>
-                    <a href="hospital-in-mondal-para.html" class="hv-textlink">Hospital for Mondal Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-mondal-para.html" class="hv-textlink">Hospital for Mondal Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Kayal Para</h3>
                     <p>For patients from Kayal Para: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-kayal-para.html" class="hv-textlink">Hospital for Kayal Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-kayal-para.html" class="hv-textlink">Hospital for Kayal Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Pal Para</h3>
                     <p>For patients from Pal Para: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-pal-para.html" class="hv-textlink">Hospital for Pal Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-pal-para.html" class="hv-textlink">Hospital for Pal Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Muchi Para</h3>
                     <p>For patients from Muchi Para: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-muchi-para.html" class="hv-textlink">Hospital for Muchi Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-muchi-para.html" class="hv-textlink">Hospital for Muchi Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Doltala</h3>
                     <p>For patients from Doltala: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-doltala.html" class="hv-textlink">Hospital for Doltala
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-doltala.html" class="hv-textlink">Hospital for Doltala</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Keyhole surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Segun Bagan</h3>
                     <p>For patients from Segun Bagan: keyhole surgery for hernia, gallbladder, appendix and piles, with ICU back-up.</p>
-                    <a href="hospital-in-segun-bagan.html" class="hv-textlink">Hospital for Segun Bagan
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-segun-bagan.html" class="hv-textlink">Hospital for Segun Bagan</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Basudev Pally</h3>
                     <p>For patients from Basudev Pally: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-basudev-pally.html" class="hv-textlink">Hospital for Basudev Pally
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-basudev-pally.html" class="hv-textlink">Hospital for Basudev Pally</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">ICU &amp; NICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Biswas Para</h3>
                     <p>For patients from Biswas Para: ICU with ventilator support, Neonatal ICU, 24&times;7 emergency doctor.</p>
-                    <a href="hospital-in-biswas-para.html" class="hv-textlink">Hospital for Biswas Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-biswas-para.html" class="hv-textlink">Hospital for Biswas Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Sahapara Colony</h3>
                     <p>For patients from Sahapara Colony: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-sahapara-colony.html" class="hv-textlink">Hospital for Sahapara Colony
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-sahapara-colony.html" class="hv-textlink">Hospital for Sahapara Colony</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Gaji Para</h3>
                     <p>For patients from Gaji Para: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-gaji-para.html" class="hv-textlink">Hospital for Gaji Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-gaji-para.html" class="hv-textlink">Hospital for Gaji Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Dhoba Para</h3>
                     <p>For patients from Dhoba Para: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-dhoba-para.html" class="hv-textlink">Hospital for Dhoba Para
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-dhoba-para.html" class="hv-textlink">Hospital for Dhoba Para</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Golpukur</h3>
                     <p>For patients from Golpukur: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-golpukur.html" class="hv-textlink">Hospital for Golpukur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-golpukur.html" class="hv-textlink">Hospital for Golpukur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Keyhole surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Khudiram Pally</h3>
                     <p>For patients from Khudiram Pally: keyhole surgery for hernia, gallbladder, appendix and piles, with ICU back-up.</p>
-                    <a href="hospital-in-khudiram-pally.html" class="hv-textlink">Hospital for Khudiram Pally
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-khudiram-pally.html" class="hv-textlink">Hospital for Khudiram Pally</a>
                 </article>
             </div>
         </div>
@@ -772,178 +744,178 @@
             <div class="alp-hub-grid">
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Mallikpur</h3>
                     <p>For patients from Mallikpur: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-mallikpur.html" class="hv-textlink">Hospital for Mallikpur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-mallikpur.html" class="hv-textlink">Hospital for Mallikpur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">ICU &amp; NICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Hariharpur</h3>
                     <p>For patients from Hariharpur: ICU with ventilator support, Neonatal ICU, 24&times;7 emergency doctor.</p>
-                    <a href="hospital-in-hariharpur.html" class="hv-textlink">Hospital for Hariharpur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-hariharpur.html" class="hv-textlink">Hospital for Hariharpur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Champahati</h3>
                     <p>For patients from Champahati: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-champahati.html" class="hv-textlink">Hospital for Champahati
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-champahati.html" class="hv-textlink">Hospital for Champahati</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Solgohalia</h3>
                     <p>For patients from Solgohalia: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-solgohalia.html" class="hv-textlink">Hospital for Solgohalia
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-solgohalia.html" class="hv-textlink">Hospital for Solgohalia</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Naridana</h3>
                     <p>For patients from Naridana: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-naridana.html" class="hv-textlink">Hospital for Naridana
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-naridana.html" class="hv-textlink">Hospital for Naridana</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Panchghara</h3>
                     <p>For patients from Panchghara: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-panchghara.html" class="hv-textlink">Hospital for Panchghara
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-panchghara.html" class="hv-textlink">Hospital for Panchghara</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Keyhole surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Garia</h3>
                     <p>For patients from Garia: keyhole surgery for hernia, gallbladder, appendix and piles, with ICU back-up.</p>
-                    <a href="hospital-in-garia.html" class="hv-textlink">Hospital for Garia
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-garia.html" class="hv-textlink">Hospital for Garia</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Petua</h3>
                     <p>For patients from Petua: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-petua.html" class="hv-textlink">Hospital for Petua
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-petua.html" class="hv-textlink">Hospital for Petua</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">ICU &amp; NICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Atghara</h3>
                     <p>For patients from Atghara: ICU with ventilator support, Neonatal ICU, 24&times;7 emergency doctor.</p>
-                    <a href="hospital-in-atghara.html" class="hv-textlink">Hospital for Atghara
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-atghara.html" class="hv-textlink">Hospital for Atghara</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Begampur</h3>
                     <p>For patients from Begampur: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-begampur.html" class="hv-textlink">Hospital for Begampur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-begampur.html" class="hv-textlink">Hospital for Begampur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Beliaghata</h3>
                     <p>For patients from Beliaghata: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-beliaghata.html" class="hv-textlink">Hospital for Beliaghata
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-beliaghata.html" class="hv-textlink">Hospital for Beliaghata</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Sasan</h3>
                     <p>For patients from Sasan: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-sasan.html" class="hv-textlink">Hospital for Sasan
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-sasan.html" class="hv-textlink">Hospital for Sasan</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Salipur</h3>
                     <p>For patients from Salipur: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-salipur.html" class="hv-textlink">Hospital for Salipur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-salipur.html" class="hv-textlink">Hospital for Salipur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Keyhole surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Baikunthapur</h3>
                     <p>For patients from Baikunthapur: keyhole surgery for hernia, gallbladder, appendix and piles, with ICU back-up.</p>
-                    <a href="hospital-in-baikunthapur.html" class="hv-textlink">Hospital for Baikunthapur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-baikunthapur.html" class="hv-textlink">Hospital for Baikunthapur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Khasmallik</h3>
                     <p>For patients from Khasmallik: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-khasmallik.html" class="hv-textlink">Hospital for Khasmallik
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-khasmallik.html" class="hv-textlink">Hospital for Khasmallik</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">ICU &amp; NICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Kalikapur</h3>
                     <p>For patients from Kalikapur: ICU with ventilator support, Neonatal ICU, 24&times;7 emergency doctor.</p>
-                    <a href="hospital-in-kalikapur.html" class="hv-textlink">Hospital for Kalikapur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-kalikapur.html" class="hv-textlink">Hospital for Kalikapur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Maheshpur</h3>
                     <p>For patients from Maheshpur: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-maheshpur.html" class="hv-textlink">Hospital for Maheshpur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-maheshpur.html" class="hv-textlink">Hospital for Maheshpur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Chandipur</h3>
                     <p>For patients from Chandipur: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-chandipur.html" class="hv-textlink">Hospital for Chandipur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-chandipur.html" class="hv-textlink">Hospital for Chandipur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Emergency &amp; trauma</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Faridpur</h3>
                     <p>For patients from Faridpur: 24&times;7 emergency line, trauma surgery and an ICU with ventilator support.</p>
-                    <a href="hospital-in-faridpur.html" class="hv-textlink">Hospital for Faridpur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-faridpur.html" class="hv-textlink">Hospital for Faridpur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI &amp; liver surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Mirpur</h3>
                     <p>For patients from Mirpur: surgical gastroenterology, liver and pancreatic surgery, 24&times;7 emergency.</p>
-                    <a href="hospital-in-mirpur.html" class="hv-textlink">Hospital for Mirpur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-mirpur.html" class="hv-textlink">Hospital for Mirpur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Keyhole surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Alampur</h3>
                     <p>For patients from Alampur: keyhole surgery for hernia, gallbladder, appendix and piles, with ICU back-up.</p>
-                    <a href="hospital-in-alampur.html" class="hv-textlink">Hospital for Alampur
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-alampur.html" class="hv-textlink">Hospital for Alampur</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Urology</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Komarhat</h3>
                     <p>For patients from Komarhat: urology and andrology, laparoscopic surgery, 24&times;7 emergency and ICU.</p>
-                    <a href="hospital-in-komarhat.html" class="hv-textlink">Hospital for Komarhat
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-komarhat.html" class="hv-textlink">Hospital for Komarhat</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">ICU &amp; NICU</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Shikharbali</h3>
                     <p>For patients from Shikharbali: ICU with ventilator support, Neonatal ICU, 24&times;7 emergency doctor.</p>
-                    <a href="hospital-in-shikharbali.html" class="hv-textlink">Hospital for Shikharbali
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-shikharbali.html" class="hv-textlink">Hospital for Shikharbali</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">GI cancer surgery</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Betberia</h3>
                     <p>For patients from Betberia: GI cancer surgery planned after staging, with ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-betberia.html" class="hv-textlink">Hospital for Betberia
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-betberia.html" class="hv-textlink">Hospital for Betberia</a>
                 </article>
                 <article class="co-card is-owned" data-aos="fade-up">
                     <span class="co-tag co-tag-owned">Tests &amp; specialists</span>
+                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
                     <h3>Belgachhi</h3>
                     <p>For patients from Belgachhi: six specialities, endoscopy, labs, X-ray and ECG, ICU and 24&times;7 emergency.</p>
-                    <a href="hospital-in-belgachhi.html" class="hv-textlink">Hospital for Belgachhi
-                        <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="hospital-in-belgachhi.html" class="hv-textlink">Hospital for Belgachhi</a>
                 </article>
             </div>
         </div>
@@ -1063,7 +1035,7 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="../js/nav.js?v=11"></script>
     <script src="../js/mail-link.js?v=2"></script>
-    <script src="../js/locality.js?v=3"></script>
+    <script src="../js/locality.js?v=4"></script>
 </body>
 
 </html>

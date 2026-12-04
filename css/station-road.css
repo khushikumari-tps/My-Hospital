@@ -7,15 +7,18 @@
    styles; the footer is only re-toned to the page's navy.
    =================================================================== */
 .sr-page {
-    --sr-navy: #0A1A33;
-    --sr-navy-2: #10264A;
-    --sr-char: #171B22;
-    --sr-blue: #2F7BFF;
-    --sr-blue-soft: #8DB8FF;
-    --sr-ink: #0E1726;
-    --sr-body: #44506A;
-    --sr-line: #DDE3EE;
-    --sr-mist: #F3F6FB;
+    /* the logo's colours (css/brand.css). The names are historical:
+       --sr-navy is the deep crimson ground, --sr-blue the crimson accent,
+       --sr-blue-soft the warm ray orange used on dark grounds. */
+    --sr-navy: #780C0C;
+    --sr-navy-2: #8E1B2E;
+    --sr-char: #6E0B0E;
+    --sr-blue: #B92D3C;
+    --sr-blue-soft: #F09060;
+    --sr-ink: #241A1B;
+    --sr-body: #55494A;
+    --sr-line: #ECDFDC;
+    --sr-mist: #FBF5F3;
     --sr-head: 'Outfit', system-ui, sans-serif;
     --sr-ease: cubic-bezier(.22, .61, .36, 1);
     background: #fff;
@@ -94,7 +97,7 @@ html:has(.sr-page) {
     padding: clamp(72px, 9vw, 128px) 0;
 }
 
-/* outlined buttons */
+/* outlined buttons: the logo's crimson, never black */
 .sr-btn {
     display: inline-flex;
     align-items: center;
@@ -102,19 +105,19 @@ html:has(.sr-page) {
     gap: 12px;
     min-height: 54px;
     padding: 0 28px;
-    border: 2px solid var(--sr-ink);
+    border: 2px solid var(--sr-blue);
     border-radius: 0;
     background: transparent;
     font-family: var(--sr-head);
     font-size: .98rem;
     font-weight: 700;
     letter-spacing: .01em;
-    color: var(--sr-ink);
+    color: var(--sr-blue);
     transition: background .3s var(--sr-ease), color .3s var(--sr-ease), border-color .3s var(--sr-ease);
 }
 
 .sr-btn:hover {
-    background: var(--sr-ink);
+    background: var(--sr-blue);
     color: #fff;
 }
 
@@ -165,7 +168,9 @@ html:has(.sr-page) {
     top: 0;
     right: 0;
     bottom: 0;
-    width: 46%;
+    /* the photo is 720px wide: capped, it stays sharp and shows most of the
+       building instead of an enlarged slice of the sign on wide screens */
+    width: min(46%, 600px);
     margin: 0;
 }
 
@@ -173,7 +178,24 @@ html:has(.sr-page) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 38%;
+    /* anchored to the top of the building, so the "Advitya Hospital
+       Baruipur" sign always shows */
+    object-position: 50% 6%;
+}
+
+/* the photo starts below the fixed site header (196px tall above 1200px,
+   166px below), so the header never covers the sign */
+@media (min-width: 1025px) {
+    .sr-hero-photo { top: 196px; }
+}
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .sr-hero-photo { top: 166px; }
+}
+
+/* small laptops: the copy stays clear of the photo (which takes 46%) */
+@media (min-width: 1025px) and (max-width: 1280px) {
+    .sr-hero .sr-hero-copy { max-width: calc(54vw - 80px); }
 }
 
 .sr-hero-photo::after {
@@ -181,8 +203,8 @@ html:has(.sr-page) {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(90deg, var(--sr-navy) 0%, rgba(10, 26, 51, .55) 22%, rgba(10, 26, 51, 0) 55%),
-        linear-gradient(0deg, rgba(10, 26, 51, .7) 0%, rgba(10, 26, 51, 0) 34%);
+        linear-gradient(90deg, var(--sr-navy) 0%, rgba(94, 16, 25, .55) 22%, rgba(94, 16, 25, 0) 55%),
+        linear-gradient(0deg, rgba(94, 16, 25, .7) 0%, rgba(94, 16, 25, 0) 34%);
 }
 
 .sr-hero-in {
@@ -494,8 +516,8 @@ html:has(.sr-page) {
     width: 52px;
     height: 52px;
     margin-right: 12px;
-    border: 2px solid var(--sr-ink);
-    color: var(--sr-ink);
+    border: 2px solid var(--sr-blue);
+    color: var(--sr-blue);
     transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
 
@@ -547,7 +569,7 @@ html:has(.sr-page) {
 }
 
 .sr-fac > div:hover {
-    background: rgba(47, 123, 255, .14);
+    background: rgba(185, 45, 60, .14);
 }
 
 .sr-fac i {
@@ -791,7 +813,7 @@ html:has(.sr-page) {
 .sr-book {
     display: grid;
     grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-    box-shadow: 0 40px 80px -40px rgba(10, 26, 51, .45);
+    box-shadow: 0 40px 80px -40px rgba(94, 16, 25, .45);
 }
 
 .sr-book-side {
@@ -869,7 +891,7 @@ html:has(.sr-page) {
 .sr-book-form .hosp-form select:focus,
 .sr-book-form .hosp-form textarea:focus {
     border-color: var(--sr-blue);
-    box-shadow: 0 0 0 3px rgba(47, 123, 255, .16);
+    box-shadow: 0 0 0 3px rgba(185, 45, 60, .16);
 }
 
 .sr-book-form textarea {
@@ -1015,7 +1037,7 @@ html:has(.sr-page) {
 
 @media (max-width: 1024px) {
     .sr-hero-photo { position: relative; width: 100%; height: 360px; }
-    .sr-hero-photo::after { background: linear-gradient(0deg, var(--sr-navy) 0%, rgba(10, 26, 51, 0) 60%); }
+    .sr-hero-photo::after { background: linear-gradient(0deg, var(--sr-navy) 0%, rgba(120, 12, 12, 0) 60%); }
     .sr-hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sr-hero-facts > :nth-child(3) { padding-left: 0; border-left: 0; }
     .sr-hero-facts > :nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .16); }
@@ -1072,4 +1094,26 @@ html:has(.sr-page) {
 
 @media (prefers-reduced-motion: reduce) {
     html:has(.sr-page) { scroll-behavior: auto; }
+}
+
+/* the hero's phone strip: the items after the first keep their space from
+   the divider ("a" and "div" in the rule above outrank "> * + *") */
+.sr-hero .sr-hero-facts > * + * {
+    padding-left: 24px;
+}
+
+/* the specialities bar fits on one line on desktop, with no item cut off;
+   on small laptops it wraps to two centred lines; it scrolls sideways only
+   on tablets and phones */
+@media (min-width: 1271px) {
+    .sr-tabs ul { justify-content: space-between; overflow: visible; }
+    .sr-tabs a { padding: 18px 6px; font-size: .84rem; }
+    .sr-tabs li:first-child a { padding-left: 0; }
+    .sr-tabs li:last-child a { padding-right: 0; }
+}
+
+@media (min-width: 1025px) and (max-width: 1270px) {
+    .sr-tabs ul { flex-wrap: wrap; justify-content: center; gap: 0 6px; overflow: visible; }
+    .sr-tabs a,
+    .sr-tabs li:first-child a { padding: 12px 8px; font-size: .8rem; }
 }

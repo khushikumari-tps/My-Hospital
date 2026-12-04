@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><title>Design 25 &middot; Mirrored Layout &middot; Advitya header preview</title><style>
+:root{--navy:#0B2545;--navy2:#13315C;--teal:#0E9AA7;--teal2:#0B7C86;--sky:#E6F3FB;--sky2:#CFE8F6;--line:#E1E8F0;--body:#4A5A6E;--emg:#C0392B}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:#fff}
+body.sky,body.whitehead{background:var(--sky)}a{color:inherit;text-decoration:none}
+.d{position:relative;background:#fff;z-index:2}.wrap{max-width:1240px;margin:0 auto;padding:0 32px}.sp{flex:1}
+.lg{display:inline-flex;align-items:center;flex:0 0 auto}.lg img{height:54px;width:auto;display:block}
+.lg.chip{background:#fff;border-radius:14px;padding:6px 12px}
+.nv{display:flex;align-items:center;gap:28px;font:600 .93rem Outfit,sans-serif;white-space:nowrap}
+.nv a{position:relative;color:var(--navy);transition:color .2s,background .2s}.nv a:hover{color:var(--teal)}
+.nv a[aria-current]{color:var(--teal)}
+.nv.white a{color:#fff}.nv.white a:hover,.nv.white a[aria-current]{color:#9FE3E8}
+.nv.ul a{padding:28px 0}.nv.ul a::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:3px;border-radius:3px;background:var(--teal);transform:scaleX(0);transition:transform .25s}
+.nv.ul a:hover::after,.nv.ul a[aria-current]::after{transform:scaleX(1)}
+.nv.dots a+a::before{content:"";position:absolute;left:-16px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--sky2)}
+.nv.pills{gap:4px;padding:5px;background:var(--sky);border-radius:999px}.nv.pills a{padding:9px 18px;border-radius:999px}.nv.pills a:hover,.nv.pills a[aria-current]{background:#fff;color:var(--navy)}
+.nv.seg{gap:0;padding:4px;border:1.5px solid var(--line);border-radius:999px}.nv.seg a{padding:9px 18px;border-radius:999px}
+.nv.seg a[aria-current]{background:var(--navy);color:#fff}.nv.seg a:hover{background:var(--sky);color:var(--navy)}
+.nv.icons a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 12px;border-radius:12px;font-size:.8rem}.nv.icons a i{font-size:1.15rem;color:var(--teal)}
+.nv.icons a:hover{background:var(--sky)}
+.nv.chips a{padding:10px 18px;border-radius:999px;background:#fff;box-shadow:0 6px 16px -10px rgba(11,37,69,.35)}.nv.chips a[aria-current]{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px;border-radius:10px;background:var(--teal);color:#fff;font:700 .9rem Outfit,sans-serif;white-space:nowrap;border:2px solid transparent;transition:background .2s,transform .2s,color .2s}
+.btn:hover{background:var(--teal2);transform:translateY(-1px)}.btn.pill{border-radius:999px}.btn.sm{min-height:36px;padding:0 14px;font-size:.82rem;border-radius:8px}
+.btn.line{background:transparent;border-color:var(--teal);color:var(--teal)}.btn.line:hover{background:var(--teal);color:#fff}
+.btn.white{background:#fff;color:var(--navy)}.btn.white:hover{background:var(--sky)}.btn.navy{background:var(--navy)}.btn.full{justify-content:center}
+.tl,.wa,.em,.ml{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.wa i{color:#1FA855}.em{color:var(--emg)}
+.tl.lt,.ic.lt{color:#fff;border-color:rgba(255,255,255,.4)}
+.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);color:var(--navy);flex:0 0 auto;transition:border-color .2s,color .2s}
+.ic:hover{border-color:var(--teal);color:var(--teal)}.ic.w{color:#1FA855}
+.bk{display:flex;align-items:center;gap:10px;white-space:nowrap}.bk>i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--teal)}
+.bk small{display:block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#7A8899;font-weight:700}.bk b{font:700 .94rem Outfit,sans-serif}
+.bk-emg>i{background:#FDECEA;color:var(--emg)}.bk.dark{color:#fff}.bk.dark>i{background:rgba(255,255,255,.1);color:#7FD6DD}.bk.dark small{color:rgba(255,255,255,.6)}
+.bk.card{padding:10px 16px 10px 10px;border:1.5px solid var(--line);border-radius:14px}
+.lang{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;font:600 .8rem Inter,sans-serif;white-space:nowrap}
+.lang .fa-chevron-down{font-size:.6rem}.lang.dark{border-color:rgba(255,255,255,.3);color:#fff}
+.sr{display:flex;align-items:center;gap:10px;height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--body)}
+.sr input{flex:1;border:0;outline:0;font:500 .88rem Inter,sans-serif;background:transparent;min-width:0}.sr i{color:var(--teal)}
+.bg{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:var(--sky);color:var(--navy);font-size:1.1rem;cursor:pointer}
+.bg.lt{background:rgba(255,255,255,.15);color:#fff}
+.mb{display:none}
+.demo{height:200px;display:flex;align-items:center;justify-content:center;color:#94A3B4;font-size:.9rem;background:linear-gradient(180deg,#F4F7FA,#fff)}
+body.overlay .demo{height:340px}
+@media (max-width:1199px){
+ .dk{display:none!important}.mb{display:flex;align-items:center;gap:10px;padding:10px 16px}.mb .lg img{height:42px}.d{padding:0!important;border:0}
+ .mD,.mE,.mF,.mS{display:block;padding:0}.mD .r1,.mE .r1,.mF .r1,.mS .r1{display:flex;align-items:center;gap:10px;padding:10px 16px}
+ .mB{justify-content:space-between}.mD .r2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 16px 12px}
+ .mD .act{justify-content:center;min-height:40px;padding:0 8px;border:1.5px solid var(--line);border-radius:10px;font:700 .8rem Outfit,sans-serif;background:#fff}
+ .mD .btn.act{background:var(--teal);border-color:var(--teal);color:#fff}
+ .mE .r0{display:block;text-align:center;padding:7px 10px;background:var(--navy);color:#fff;font-size:.8rem}.mE .r0 i{color:#7FD6DD}
+ .mF .mnav{display:flex;gap:4px;padding:0 10px 10px;overflow-x:auto}.mF .mnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.66rem;padding:6px 4px}
+ .mF .mnav a i{color:var(--teal);font-size:1rem}
+ .mS .sr{margin:0 16px 12px;height:40px}.mG{background:var(--navy)}
+ body.overlay .mG{background:transparent}.demo{height:160px}body.overlay .demo{height:300px}
+}
+.dr{position:fixed;inset:0;z-index:50;display:none}.dr.open{display:block}.dr::before{content:"";position:absolute;inset:0;background:rgba(11,37,69,.45)}
+.dr-p{position:absolute;top:0;right:0;bottom:0;width:min(340px,86%);background:#fff;display:flex;flex-direction:column;padding:16px}
+.dr-h{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}.dr-h .lg img{height:40px}
+.dr .nv{flex-direction:column;align-items:stretch;gap:0;margin-top:8px}.dr .nv a{padding:12px 4px;border-bottom:1px solid var(--line)}
+.dr-f{margin-top:auto;display:grid;gap:10px}.dr-f .btn{justify-content:center}.dr-f small{text-align:center;color:var(--emg)}
+.dr-x{width:40px;height:40px;border:0;border-radius:50%;background:var(--sky);font-size:1.2rem;cursor:pointer}
+
+.d25 .r{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;height:90px}.d25 .lt{display:flex;align-items:center;gap:18px}
+.d25 .lg{justify-self:end}.d25 .nv{gap:24px}.d25 .tl{font:700 .88rem Outfit,sans-serif}.d25 .tl i{color:var(--teal)}.d25{border-bottom:1px solid var(--line)}</style></head><body class=""><header class="d d25"><div class="dk wrap r"><div class="lt"><a class="btn " href="#appointment"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>Book Appointment</span></a><a class="tl " href="tel:+919211221552"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+91 9211221552</span></a></div><nav class="nv " aria-label="Main"><a href="../../index.html" aria-current="page">Home</a><a href="../../advitya-healthcares.html">About Us</a><a href="../../departments.html#treatments">Treatments</a><a href="../../doctors.html">Doctors</a><a href="#facilities">Facilities</a><a href="../../contact.html">Contact Us</a></nav><a class="lg " href="../../index.html" aria-label="Advitya Healthcares home"><img src="../../images/advitya_logo_nav.png" alt="Advitya Healthcares"></a></div><div class="mb mB"><button class="bg js-menu " type="button" aria-label="Open menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button><a class="lg " href="../../index.html" aria-label="Advitya Healthcares home"><img src="../../images/advitya_logo_nav.png" alt="Advitya Healthcares"></a><a class="ic " href="tel:+919211221552" aria-label="Call +91 9211221552"><i class="fa-solid fa-phone" aria-hidden="true"></i></a></div></header><div class="demo">Page content (unchanged) starts here</div><div class="dr" id="dr" aria-hidden="true"><div class="dr-p"><div class="dr-h"><a class="lg " href="../../index.html" aria-label="Advitya Healthcares home"><img src="../../images/advitya_logo_nav.png" alt="Advitya Healthcares"></a><button class="dr-x js-close" type="button" aria-label="Close menu">&times;</button></div><nav class="nv " aria-label="Main"><a href="../../index.html" aria-current="page">Home</a><a href="../../advitya-healthcares.html">About Us</a><a href="../../departments.html#treatments">Treatments</a><a href="../../doctors.html">Doctors</a><a href="#facilities">Facilities</a><a href="../../contact.html">Contact Us</a></nav><div class="dr-f"><a class="btn " href="#appointment"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>Book Appointment</span></a><a class="tl " href="tel:+919211221552"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>+91 9211221552</span></a><a class="wa " href="https://wa.me/919211221551" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a><small>24&times;7 Emergency +91 9211221553</small></div></div></div><script>document.addEventListener('click',function(e){var d=document.getElementById('dr');if(e.target.closest('.js-menu')){d.classList.add('open');d.setAttribute('aria-hidden','false');}else if(e.target.closest('.js-close')||e.target===d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}});</script></body></html>

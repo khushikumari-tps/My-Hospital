@@ -48,8 +48,9 @@
     <link rel="stylesheet" href="../css/corporate.css?v=18">
     <!-- shared by every locality page; every selector is .alp- prefixed and
          built on the brand tokens above -->
-    <link rel="stylesheet" href="../css/station-road.css?v=2">
-    <link rel="stylesheet" href="../css/locality-skins.css?v=1">
+    <link rel="stylesheet" href="../css/locality.css?v=68">
+    <link rel="stylesheet" href="../css/station-road.css?v=12">
+    <link rel="stylesheet" href="../css/locality-skins.css?v=7">
     <!-- async, and ahead of the third-party bundles: the header must not
          wait on a CDN to get its language selector wired up -->
     <script src="../js/lang-select.js?v=5" async></script>
@@ -202,7 +203,7 @@
     </script>
 <!-- last stylesheet on purpose: mobile fixes must win over the
      CDN sheets above, never fight them for the cascade -->
-<link rel="stylesheet" href="../css/responsive.css?v=37">
+<link rel="stylesheet" href="../css/responsive.css?v=40">
 </head>
 
 <body class="hv-light sr-page sr-gen sr-p2 sr-s1 sr-hx2 sr-fc1 sr-dc1 sr-ld1 sr-wy1 sr-bk1 has-mbar">
@@ -344,6 +345,10 @@
             <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
                 alt="Front of Advitya Hospital Baruipur on Kulpi Road, Puratan Bazar" fetchpriority="high">
         </figure>
+        <div class="sr-hero-doc">
+            <a class="alp-btn alp-btn--primary alp-hero-doc" href="../dr-deeksha-kapoor.html">Explore Dr. Deeksha Kapoor&rsquo;s
+                profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
         <div class="sr-wrap">
             <div class="sr-hero-in">
                 <div class="sr-hero-copy">
@@ -670,21 +675,15 @@
         </div>
     </section>
 
-    <section class="sr-sec sr-w" id="appointment" aria-labelledby="sr-book-title">
-        <div class="sr-wrap">
-            <div class="sr-book" data-aos="fade-up">
-                <div class="sr-book-side">
-                    <span class="sr-kicker">Appointments and emergencies</span>
-                    <h2 class="sr-h2" id="sr-book-title">Appointment and Enquiry Form</h2>
-                    <p>Tell us what you need and the hospital team will call you to confirm the date and time.</p>
-                    <ul class="sr-lines">
-                        <li><small>Emergency, 24&times;7</small><a href="tel:+919211221553">+91 9211221553</a></li>
-                        <li><small>Appointments</small><a href="tel:+919211221552">+91 9211221552</a></li>
-                        <li><small>WhatsApp</small><a href="https://wa.me/919211221551" target="_blank"
-                                rel="noopener noreferrer">+91 9211221551</a></li>
-                    </ul>
-                </div>
-                <div class="sr-book-form">
+    <section class="alp-sec alp-appt" id="appointment" aria-labelledby="alp-book-title">
+        <div class="container">
+            <div class="alp-head alp-head--center" data-aos="fade-up">
+                <span class="alp-eyebrow">Book</span>
+                <h2 class="alp-h2" id="alp-book-title">Appointment and Enquiry Form</h2>
+                <p class="alp-sub">Outstation patients: send your scans and pathology before you travel, and a
+                    consultant will read them first.</p>
+            </div>
+
             <form class="hosp-form alp-enquiry" id="appointmentFormBaruipur" name="locality-appointment" method="POST"
                 action="hospital-in-chandipur.html?submitted=1#appointment" data-netlify="true"
                 netlify-honeypot="bot-field" data-aos="fade-up" data-aos-delay="80">
@@ -717,8 +716,8 @@
                     <div class="form-group">
                         <label class="form-label" for="bpCentre">Preferred centre</label>
                         <select id="bpCentre" name="centre" required>
-                            <option value="" disabled>Choose a centre</option>
-                            <option selected>Advitya Hospital Baruipur</option>
+                            <option value="" disabled selected>Choose a centre</option>
+                            <option>Advitya Hospital Baruipur</option>
                             <option>Advitya Kolkata OPD &mdash; Rajdanga Main Road</option>
                             <option>Rane Hospital &mdash; Khunti</option>
                         </select>
@@ -758,8 +757,6 @@
                     <a href="tel:+919211221553">+91 9211221553</a> now &mdash; the emergency line is answered
                     24&times;7.</p>
             </form>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -936,7 +933,7 @@
     <script src="../js/crm-config.js?v=1"></script>
     <script src="../js/crm-lead.js?v=1"></script>
     <script src="../js/appointment-form.js?v=3"></script>
-    <script src="../js/locality.js?v=3"></script>
+    <script src="../js/locality.js?v=4"></script>
 </body>
 
 </html>

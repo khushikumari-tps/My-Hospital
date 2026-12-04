@@ -1,25 +1,26 @@
 /* ===================================================================
    locality-khodar.css — locations/hospital-near-khodar-bazar.html only.
 
-   A magazine layout: ivory paper, a serif display face, hairline rules,
-   numbered features and no cards. The page keeps the site's header,
+   A magazine layout in the site's own theme: the brand tokens from
+   brand.css (crimson, ember, blush, Outfit and Inter), set as hairline
+   rules, numbered features and an index instead of cards. The page keeps the site's header,
    footer, floating contact bar and appointment form script; everything
    between is styled here. Every selector is .kbm- prefixed (or scoped
    under .kbm-page) so nothing reaches another page.
    =================================================================== */
 
 .kbm-page {
-    --kbm-paper: #FAF6EF;
-    --kbm-paper-2: #F3ECE0;
-    --kbm-ink: #1F1718;
-    --kbm-body: #4A3F3F;
-    --kbm-muted: #6B5F5C;
-    --kbm-rule: #D9CDB9;
-    --kbm-gold: #B08D57;          /* rules and ornaments only */
-    --kbm-gold-ink: #7E5F2B;      /* the same, legible as small text */
+    --kbm-paper: #fff;
+    --kbm-paper-2: var(--adv-blush);
+    --kbm-ink: var(--adv-ink);
+    --kbm-body: var(--adv-ink-body);
+    --kbm-muted: var(--adv-ink-muted);
+    --kbm-rule: var(--adv-line);
+    --kbm-gold: var(--adv-ember-500);        /* numbers and ornaments */
+    --kbm-gold-ink: var(--adv-warm-deep);    /* small labels, legible on white */
     --kbm-red: var(--adv-crimson-700);
     --kbm-red-deep: var(--adv-crimson-900);
-    --kbm-serif: 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --kbm-serif: var(--adv-font-head);       /* Outfit: the site's heading face */
     --kbm-sans: var(--adv-font-sans);
     --kbm-pad: clamp(64px, 8vw, 120px);
 }
@@ -51,13 +52,18 @@
 .kbm-page main h3 {
     font-family: var(--kbm-serif);
     color: var(--kbm-ink);
-    font-weight: 500;
-    letter-spacing: -.01em;
+    font-weight: 600;
+    letter-spacing: -.02em;
     margin: 0;
 }
 
+/* Outfit has no italic face: accents are colour, never a fake slant */
+.kbm-page main em,
+.kbm-page main i:not([class*="fa-"]) {
+    font-style: normal;
+}
+
 .kbm-page main em {
-    font-style: italic;
     color: var(--kbm-red);
 }
 
@@ -71,17 +77,16 @@
     font-weight: 600;
     letter-spacing: .26em;
     text-transform: uppercase;
-    color: var(--kbm-gold-ink);
+    color: var(--kbm-red);
 }
 
 .kbm-label b {
     font-family: var(--kbm-serif);
-    font-style: italic;
     font-weight: 500;
     font-size: 1.05rem;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--kbm-red);
+    color: var(--kbm-gold);
 }
 
 .kbm-label::after {
@@ -114,52 +119,42 @@
     border-top: 1px solid var(--kbm-rule);
 }
 
-/* ---- buttons: square, letterspaced ---- */
+/* ---- buttons: the site's own ---- */
 .kbm-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    min-height: 54px;
-    padding: 0 30px;
-    border: 1px solid var(--kbm-ink);
-    border-radius: 0;
-    background: var(--kbm-ink);
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 1.5px solid var(--kbm-red);
+    border-radius: 10px;
+    background: var(--kbm-red);
     color: #fff !important;
-    font-size: .76rem;
+    font-family: var(--adv-font-head);
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: .2em;
-    text-transform: uppercase;
     text-decoration: none;
-    transition: background .25s, color .25s, border-color .25s;
+    box-shadow: 0 12px 24px -14px rgba(142, 27, 46, .8);
+    transition: background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s var(--adv-ease);
 }
 
 .kbm-btn:hover {
-    background: var(--kbm-red);
-    border-color: var(--kbm-red);
+    background: var(--adv-crimson-800);
+    border-color: var(--adv-crimson-800);
+    box-shadow: 0 18px 36px -14px rgba(142, 27, 46, .75);
 }
 
 .kbm-btn--ghost {
     background: transparent;
-    color: var(--kbm-ink) !important;
+    color: var(--kbm-red) !important;
+    box-shadow: none;
 }
 
 .kbm-btn--ghost:hover {
-    background: var(--kbm-ink);
-    border-color: var(--kbm-ink);
+    background: var(--kbm-red);
+    border-color: var(--kbm-red);
     color: #fff !important;
-}
-
-.kbm-btn--light {
-    background: var(--kbm-paper);
-    border-color: var(--kbm-paper);
-    color: var(--kbm-ink) !important;
-}
-
-.kbm-btn--light:hover {
-    background: var(--kbm-gold);
-    border-color: var(--kbm-gold);
-    color: var(--kbm-ink) !important;
 }
 
 .kbm-more {
@@ -179,31 +174,9 @@
    1. cover
    =================================================================== */
 .kbm-cover {
+    background: linear-gradient(180deg, #FFF6F4 0%, #FFFBFA 55%, #FFFFFF 100%);
     /* the site header is fixed: clear it, as the other locality heroes do */
     padding: 205px 0 clamp(48px, 6vw, 88px);
-}
-
-.kbm-mast {
-    display: flex;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--kbm-ink);
-    font-size: .7rem;
-    font-weight: 600;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: var(--kbm-ink);
-}
-
-.kbm-mast span:nth-child(2) {
-    font-family: var(--kbm-serif);
-    font-style: italic;
-    font-weight: 500;
-    font-size: 1rem;
-    letter-spacing: .02em;
-    text-transform: none;
-    color: var(--kbm-red);
 }
 
 .kbm-cover-grid {
@@ -259,6 +232,7 @@
 
 .kbm-plate img {
     display: block;
+    border-radius: var(--adv-radius-lg);
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
@@ -270,7 +244,9 @@
     content: "";
     position: absolute;
     inset: 14px;
+    bottom: 50px;
     border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 14px;
     pointer-events: none;
 }
 
@@ -286,7 +262,6 @@
 
 .kbm-plate figcaption b {
     font-family: var(--kbm-serif);
-    font-style: italic;
     font-weight: 500;
     color: var(--kbm-ink);
 }
@@ -333,7 +308,7 @@
    contact strip + contents
    =================================================================== */
 .kbm-desk {
-    background: var(--kbm-ink);
+    background: var(--adv-grad-deep);
     color: #fff;
 }
 
@@ -355,7 +330,7 @@
 }
 
 .kbm-desk a:hover {
-    background: var(--kbm-red-deep);
+    background: rgba(255, 255, 255, .08);
 }
 
 .kbm-desk small {
@@ -364,7 +339,7 @@
     font-weight: 600;
     letter-spacing: .22em;
     text-transform: uppercase;
-    color: #D9BE8F;
+    color: var(--adv-warm-400);
 }
 
 .kbm-desk b {
@@ -389,7 +364,6 @@
 
 .kbm-toc h2 {
     font-size: clamp(1.8rem, 3.4vw, 2.8rem);
-    font-style: italic;
     line-height: 1.1;
 }
 
@@ -422,7 +396,6 @@
 
 .kbm-toc li i {
     font-family: var(--kbm-serif);
-    font-style: italic;
     color: var(--kbm-gold-ink);
 }
 
@@ -476,7 +449,6 @@
     border-top: 1px solid var(--kbm-ink);
     border-bottom: 1px solid var(--kbm-ink);
     font-family: var(--kbm-serif);
-    font-style: italic;
     font-size: clamp(1.6rem, 3.4vw, 2.7rem);
     line-height: 1.25;
     color: var(--kbm-ink);
@@ -498,12 +470,13 @@
 .kbm-facts {
     padding: 30px 28px;
     background: var(--kbm-paper-2);
-    border-top: 3px solid var(--kbm-ink);
+    border: 1px solid var(--adv-line-soft);
+    border-top: 3px solid var(--kbm-red);
+    border-radius: 0 0 var(--adv-radius) var(--adv-radius);
 }
 
 .kbm-facts h3 {
     font-size: 1.4rem;
-    font-style: italic;
 }
 
 .kbm-facts dl {
@@ -565,7 +538,6 @@
 
 .kbm-index-no {
     font-family: var(--kbm-serif);
-    font-style: italic;
     font-size: 2.2rem;
     line-height: 1;
     color: var(--kbm-gold);
@@ -650,13 +622,13 @@
    4. facilities: the dark spread
    =================================================================== */
 .kbm-spread {
-    background: var(--kbm-ink);
-    color: #D8CFC8;
+    background: var(--adv-grad-deep);
+    color: rgba(255, 255, 255, .82);
     border-top: 0;
 }
 
 .kbm-spread .kbm-label {
-    color: #D9BE8F;
+    color: var(--adv-warm-400);
 }
 
 .kbm-spread .kbm-label b {
@@ -673,11 +645,11 @@
 }
 
 .kbm-page main .kbm-spread em {
-    color: #E3C894;
+    color: var(--adv-warm-400);
 }
 
 .kbm-spread .kbm-deck {
-    color: #D8CFC8;
+    color: rgba(255, 255, 255, .82);
 }
 
 .kbm-rooms {
@@ -698,9 +670,8 @@
 
 .kbm-rooms i {
     font-family: var(--kbm-serif);
-    font-style: italic;
     font-size: 1rem;
-    color: #D9BE8F;
+    color: var(--adv-warm-400);
 }
 
 .kbm-rooms h3 {
@@ -729,7 +700,7 @@
     font-weight: 600 !important;
     letter-spacing: .24em !important;
     text-transform: uppercase;
-    color: #D9BE8F !important;
+    color: var(--adv-warm-400) !important;
 }
 
 .kbm-ledger ul {
@@ -751,8 +722,7 @@
     max-width: 78ch;
     font-size: .88rem;
     line-height: 1.65;
-    font-style: italic;
-    color: #BFB4AC;
+    color: rgba(255, 255, 255, .66);
 }
 
 /* ===================================================================
@@ -821,8 +791,10 @@
 
 .kbm-profile figure {
     margin: 0;
-    background: linear-gradient(180deg, #EADFCB, #DDCDB1);
-    border-bottom: 3px solid var(--kbm-ink);
+    background: linear-gradient(180deg, var(--adv-blush-deep), var(--adv-blush));
+    border-bottom: 3px solid var(--kbm-red);
+    border-radius: var(--adv-radius-lg) var(--adv-radius-lg) 0 0;
+    overflow: hidden;
 }
 
 .kbm-profile img {
@@ -866,7 +838,9 @@
 
 .kbm-cast figure {
     margin: 0 0 16px;
-    background: linear-gradient(180deg, #EADFCB, #DDCDB1);
+    border-radius: var(--adv-radius);
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--adv-blush-deep), var(--adv-blush));
 }
 
 .kbm-cast img {
@@ -993,17 +967,19 @@
 
 .kbm-map {
     min-height: 460px;
-    padding: 12px;
-    border: 1px solid var(--kbm-ink);
+    padding: 10px;
+    border: 1px solid var(--adv-line);
+    border-radius: var(--adv-radius-lg);
     background: #fff;
+    box-shadow: var(--adv-lift-2);
 }
 
 .kbm-map iframe {
     display: block;
+    border-radius: 14px;
     width: 100%;
     height: 100%;
     min-height: 434px;
-    filter: grayscale(.35) contrast(1.02);
 }
 
 .kbm-address {
@@ -1056,7 +1032,6 @@
 .kbm-net {
     margin: 28px 0 0;
     font-size: .92rem;
-    font-style: italic;
 }
 
 /* ===================================================================
@@ -1121,7 +1096,6 @@
 .kbm-q summary::before {
     content: "Q.";
     font-family: var(--kbm-serif);
-    font-style: italic;
     font-size: 1.3rem;
     color: var(--kbm-red);
 }
@@ -1199,9 +1173,10 @@
 .kbm-page .kbm-form {
     padding: clamp(26px, 4vw, 48px);
     background: #fff;
-    border: 1px solid var(--kbm-ink);
-    border-radius: 0;
-    box-shadow: 10px 10px 0 var(--kbm-rule);
+    border: 1px solid var(--adv-line);
+    border-top: 4px solid var(--kbm-red);
+    border-radius: var(--adv-radius-lg);
+    box-shadow: var(--adv-lift-3);
 }
 
 .kbm-page .kbm-form .form-label {
@@ -1218,11 +1193,11 @@
 .kbm-page .kbm-form textarea {
     padding: 10px 0;
     border: 0;
-    border-bottom: 1px solid var(--kbm-ink);
+    border-bottom: 1px solid var(--adv-line);
     border-radius: 0;
     background-color: transparent;
-    font-family: var(--kbm-serif);
-    font-size: 1.1rem;
+    font-family: var(--kbm-sans);
+    font-size: 1rem;
     color: var(--kbm-ink);
 }
 
@@ -1247,19 +1222,17 @@
 }
 
 .kbm-page .kbm-form .btn-gradient {
-    min-height: 56px;
-    border-radius: 0;
-    background: var(--kbm-ink);
-    box-shadow: none;
-    font-family: var(--kbm-sans);
-    font-size: .78rem;
+    min-height: 54px;
+    border-radius: 10px;
+    background: var(--kbm-red);
+    box-shadow: 0 12px 24px -14px rgba(142, 27, 46, .8);
+    font-family: var(--adv-font-head);
+    font-size: 1rem;
     font-weight: 600;
-    letter-spacing: .22em;
-    text-transform: uppercase;
 }
 
 .kbm-page .kbm-form .btn-gradient:hover {
-    background: var(--kbm-red);
+    background: var(--adv-crimson-800);
     transform: none;
 }
 
@@ -1269,7 +1242,6 @@
     border-top: 1px solid var(--kbm-rule);
     border-bottom: 1px solid var(--kbm-rule);
     font-family: var(--kbm-serif);
-    font-style: italic;
     color: var(--kbm-ink);
 }
 
@@ -1398,10 +1370,6 @@
     .kbm-others ul {
         grid-template-columns: 1fr 1fr;
     }
-
-    .kbm-mast span:last-child {
-        display: none;
-    }
 }
 
 @media (max-width: 768px) {
@@ -1415,10 +1383,6 @@
         width: min(1200px, 100% - 36px);
     }
 
-    .kbm-mast {
-        font-size: .62rem;
-        letter-spacing: .16em;
-    }
 
     .kbm-prose {
         columns: 1;
@@ -1517,11 +1481,24 @@
         padding: 0 0 22px 40px;
     }
 
-    .kbm-page .kbm-form {
-        box-shadow: 6px 6px 0 var(--kbm-rule);
-    }
-
     .kbm-page .kbm-form .form-row {
         gap: 0;
     }
+}
+
+/* the cover photo and, under it, the button to Dr. Deeksha Kapoor's profile
+   (.alp-hero-doc, in locality.css), as on the other locality pages */
+.kbm-plate-col {
+    min-width: 0;
+}
+
+@media (max-width: 860px) {
+    .kbm-plate-col { max-width: 520px; }
+}
+
+/* the page's link colour (crimson) must not reach the button's label */
+.kbm-page main .alp-hero-doc,
+.kbm-page main .alp-hero-doc:hover {
+    color: #fff;
+    text-decoration: none;
 }

@@ -1,0 +1,1223 @@
+/* ===================================================================
+   garia.css — locations/hospital-in-garia.html only (tools/build-garia.py).
+   "Bento" design: a warm sand page with rounded white and crimson tiles,
+   pill buttons, Advitya crimson and ember. Every selector is .gr-
+   prefixed (or scoped to .gr-page), so nothing here reaches another page.
+   The Appointment and Enquiry Form section is the shared one
+   (css/locality.css, .alp-appt).
+   =================================================================== */
+.gr-page {
+    --gr-ink: #1E1418;
+    --gr-body: #4F4347;
+    --gr-muted: #7A6E72;
+    --gr-sand: #F7F1EA;
+    --gr-sand-2: #EFE4D8;
+    --gr-deep: #780C0C;
+    --gr-crimson: var(--adv-crimson-700);
+    --gr-ember: var(--adv-ember-500);
+    --gr-line: #E8DCD0;
+    --gr-r: 26px;
+    --gr-head: var(--adv-font-head);
+    --gr-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+.gr-page main {
+    background: var(--gr-sand);
+    color: var(--gr-body);
+}
+
+.gr-page main section[id] {
+    scroll-margin-top: 170px;
+}
+
+.gr-wrap {
+    width: min(1240px, 100% - 48px);
+    margin: 0 auto;
+}
+
+.gr-sec {
+    padding: clamp(64px, 8vw, 110px) 0 0;
+}
+
+.gr-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--gr-r);
+    background: #fff;
+}
+
+.gr-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gr-crimson);
+}
+
+.gr-kicker::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gr-ember);
+    box-shadow: 0 0 0 4px rgba(240, 144, 96, .22);
+}
+
+.gr-h2 {
+    margin: 0 0 14px;
+    font-family: var(--gr-head);
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    color: var(--gr-ink);
+}
+
+.gr-lead {
+    max-width: 640px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.gr-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px 48px;
+    margin-bottom: 34px;
+}
+
+.gr-head .gr-h2 {
+    margin: 0;
+}
+
+.gr-head p {
+    max-width: 440px;
+    margin: 0;
+}
+
+.gr-head a,
+.gr-link {
+    font-weight: 700;
+    color: var(--gr-crimson);
+}
+
+/* pill buttons */
+.gr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-family: var(--gr-head);
+    font-size: .98rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .3s var(--gr-ease), color .3s var(--gr-ease), border-color .3s var(--gr-ease),
+        transform .3s var(--gr-ease);
+}
+
+.gr-btn:hover {
+    transform: translateY(-2px);
+}
+
+.gr-btn--solid {
+    background: var(--gr-crimson);
+    color: #fff;
+    box-shadow: 0 14px 28px -16px rgba(142, 27, 46, .8);
+}
+
+.gr-btn--solid:hover {
+    background: var(--adv-crimson-800);
+    color: #fff;
+}
+
+.gr-btn--ghost {
+    border-color: var(--gr-line);
+    background: #fff;
+    color: var(--gr-ink);
+}
+
+.gr-btn--ghost:hover {
+    border-color: var(--gr-crimson);
+    color: var(--gr-crimson);
+}
+
+.gr-btn--wa i {
+    color: #1FA855;
+}
+
+/* ------------------------------------------------------------------
+   1. hero: the copy open on the sand page; the photo on the right in a
+   layered frame (a blush block and a thin crimson outline behind it)
+   ------------------------------------------------------------------ */
+.gr-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 210px 0 30px;
+}
+
+.gr-hero::before {
+    content: "";
+    position: absolute;
+    top: 80px;
+    right: -180px;
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(240, 144, 96, .22), transparent);
+    pointer-events: none;
+}
+
+.gr-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(36px, 5vw, 80px);
+}
+
+.gr-copy {
+    max-width: 620px;
+}
+
+.gr-h1 {
+    margin: 0 0 22px;
+    font-family: var(--gr-head);
+    font-size: clamp(2.5rem, 4.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -.03em;
+    color: var(--gr-ink);
+}
+
+.gr-h1 em {
+    font-style: normal;
+    color: var(--gr-crimson);
+    background: linear-gradient(transparent 72%, rgba(240, 144, 96, .35) 72%, rgba(240, 144, 96, .35) 92%, transparent 92%);
+}
+
+.gr-lede {
+    max-width: 520px;
+    margin-bottom: 30px;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+.gr-lede b {
+    color: var(--gr-ink);
+}
+
+.gr-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gr-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px dashed var(--gr-line);
+    list-style: none;
+}
+
+.gr-chips a {
+    display: inline-block;
+    padding: 7px 14px;
+    border: 1px solid var(--gr-line);
+    border-radius: 999px;
+    background: #fff;
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--gr-ink);
+    transition: background .25s ease, color .25s ease;
+}
+
+.gr-chips a:hover {
+    background: var(--gr-crimson);
+    color: #fff;
+}
+
+.gr-arch {
+    position: relative;
+    justify-self: center;
+    width: min(600px, 100%);
+    padding: 34px 50px 26px;
+}
+
+/* layered frame: a thin crimson outline offset to the lower right */
+.gr-arch::before {
+    content: "";
+    position: absolute;
+    top: 58px;
+    left: 80px;
+    right: 30px;
+    bottom: 0;
+    border: 2px solid var(--gr-crimson);
+    border-radius: 30px;
+    opacity: .55;
+}
+
+.gr-arch::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 130px;
+    height: 130px;
+    background-image: radial-gradient(rgba(142, 27, 46, .3) 1.6px, transparent 1.6px);
+    background-size: 15px 15px;
+}
+
+.gr-arch-ph {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    aspect-ratio: 4 / 5.1;
+    overflow: hidden;
+    border: 8px solid #fff;
+    border-radius: 28px;
+    background: var(--gr-sand-2);
+    /* a soft blush block offset to the upper left, then the drop shadow */
+    box-shadow: -26px -26px 0 0 #F2D6CC, 0 40px 70px -36px rgba(74, 10, 20, .55);
+}
+
+.gr-arch-ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+}
+
+.gr-arch-ph figcaption {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .95);
+    font-size: .8rem;
+    line-height: 1.35;
+    color: var(--gr-body);
+}
+
+.gr-arch-ph figcaption i {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--gr-crimson);
+    color: #fff;
+}
+
+.gr-arch-ph figcaption b {
+    display: block;
+    color: var(--gr-ink);
+}
+
+
+/* ------------------------------------------------------------------
+   2. keyhole surgery: condition tiles and the two surgeons
+   ------------------------------------------------------------------ */
+.gr-conds {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gr-cond {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 24px;
+    transition: transform .35s var(--gr-ease), box-shadow .35s var(--gr-ease);
+}
+
+.gr-cond:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 46px -30px rgba(74, 10, 20, .45);
+}
+
+.gr-cond-ic {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    background: var(--gr-sand);
+    font-size: 1.2rem;
+    color: var(--gr-crimson);
+}
+
+.gr-cond h3 {
+    margin: 0;
+    font-family: var(--gr-head);
+    font-size: 1.24rem;
+    font-weight: 700;
+    color: var(--gr-ink);
+}
+
+.gr-cond p {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.gr-cond-acts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gr-line);
+}
+
+.gr-cond-acts a:first-child {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--gr-ink);
+}
+
+.gr-cond-acts a:first-child:hover {
+    color: var(--gr-crimson);
+}
+
+.gr-cond-acts a:last-child {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--gr-crimson);
+    font-size: .82rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.gr-surgeons {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px 28px;
+    padding: 26px 28px;
+    background: var(--gr-deep);
+    color: rgba(255, 255, 255, .78);
+}
+
+.gr-surgeons h3 {
+    margin: 0 0 6px;
+    font-family: var(--gr-head);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.gr-surgeons > div:first-child p {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.gr-surgeon {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .07);
+}
+
+.gr-surgeon img {
+    flex: 0 0 auto;
+    width: 74px;
+    height: 88px;
+    border-radius: 16px;
+    object-fit: cover;
+    background: #F3D9D1;
+}
+
+.gr-surgeon b {
+    display: block;
+    font-family: var(--gr-head);
+    font-size: 1.02rem;
+    color: #fff;
+}
+
+.gr-surgeon span {
+    display: block;
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+.gr-surgeon a {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #F6C9B5;
+}
+
+/* ------------------------------------------------------------------
+   3. how a visit works: a timeline on a deep tile
+   ------------------------------------------------------------------ */
+.gr-visit {
+    padding: clamp(34px, 5vw, 60px);
+    background: var(--gr-deep);
+    color: rgba(255, 255, 255, .78);
+}
+
+.gr-visit .gr-h2 {
+    color: #fff;
+}
+
+.gr-visit .gr-kicker {
+    color: #F6C9B5;
+}
+
+.gr-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: gr;
+}
+
+.gr-steps li {
+    position: relative;
+    padding-top: 64px;
+    counter-increment: gr;
+}
+
+.gr-steps li::before {
+    content: counter(gr);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gr-ember);
+    font-family: var(--gr-head);
+    font-weight: 800;
+    color: #fff;
+}
+
+.gr-steps li::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 56px;
+    right: -14px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 6px, transparent 6px 12px);
+}
+
+.gr-steps li:last-child::after {
+    display: none;
+}
+
+.gr-steps h3 {
+    margin: 0 0 6px;
+    font-family: var(--gr-head);
+    font-size: 1.12rem;
+    color: #fff;
+}
+
+.gr-steps p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.gr-steps a {
+    font-weight: 700;
+    color: #F6C9B5;
+}
+
+/* ------------------------------------------------------------------
+   4. departments: link tiles
+   ------------------------------------------------------------------ */
+.gr-depts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gr-dept {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 168px;
+    padding: 24px 24px 22px;
+    color: var(--gr-body);
+    transition: background .3s ease, color .3s ease, transform .35s var(--gr-ease);
+}
+
+.gr-dept small {
+    font-family: var(--gr-head);
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--gr-ember);
+}
+
+.gr-dept b {
+    font-family: var(--gr-head);
+    font-size: 1.18rem;
+    line-height: 1.25;
+    color: var(--gr-ink);
+}
+
+.gr-dept span {
+    font-size: .86rem;
+}
+
+.gr-dept i {
+    align-self: flex-end;
+    margin-top: auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gr-sand);
+    color: var(--gr-crimson);
+    transition: background .3s ease, color .3s ease;
+}
+
+.gr-dept:hover {
+    background: var(--gr-crimson);
+    color: rgba(255, 255, 255, .82);
+    transform: translateY(-3px);
+}
+
+.gr-dept:hover b,
+.gr-dept:hover small {
+    color: #fff;
+}
+
+.gr-dept:hover i {
+    background: #fff;
+    color: var(--gr-crimson);
+}
+
+.gr-also {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: .9rem;
+}
+
+.gr-also b {
+    margin-right: 6px;
+    color: var(--gr-ink);
+}
+
+.gr-also span {
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: #fff;
+}
+
+/* ------------------------------------------------------------------
+   5. facilities: a directory board, like a hospital lobby directory.
+   One white panel with a crimson top band; the facilities in four
+   columns by kind; a note on rooms at the foot
+   ------------------------------------------------------------------ */
+.gr-dir {
+    overflow: hidden;
+    border-radius: var(--gr-r);
+    background: #fff;
+    box-shadow: 0 30px 60px -40px rgba(74, 10, 20, .4);
+}
+
+.gr-dir-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px 48px;
+    padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px) 26px;
+    border-top: 8px solid var(--gr-crimson);
+    background: linear-gradient(180deg, #FDF6F2 0%, #fff 100%);
+}
+
+.gr-dir-head .gr-h2 {
+    margin: 0;
+}
+
+.gr-dir-head p {
+    max-width: 420px;
+    margin: 0;
+}
+
+.gr-dir-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--gr-line);
+}
+
+.gr-dir-col {
+    padding: 26px clamp(18px, 2.4vw, 28px) 28px;
+}
+
+.gr-dir-col + .gr-dir-col {
+    border-left: 1px dashed var(--gr-line);
+}
+
+.gr-dir-col h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--gr-crimson);
+    font-family: var(--gr-head);
+    font-size: 1.08rem;
+    color: var(--gr-ink);
+}
+
+.gr-dir-col h3 > i {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gr-crimson);
+    font-size: .9rem;
+    color: #fff;
+}
+
+.gr-dir-col h3 small {
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--gr-sand);
+    font-family: var(--adv-font-sans);
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--gr-crimson);
+}
+
+.gr-dir-col ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gr-dir-col li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 10px 8px;
+    border-radius: 12px;
+    transition: background .25s ease;
+}
+
+.gr-dir-col li:hover {
+    background: #FDF3EF;
+}
+
+.gr-dir-col li > i {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--gr-sand);
+    color: var(--gr-crimson);
+    font-size: .88rem;
+}
+
+.gr-dir-col li b {
+    display: block;
+    font-family: var(--gr-head);
+    font-size: .98rem;
+    color: var(--gr-ink);
+}
+
+.gr-dir-col li span {
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+.gr-dir-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 16px clamp(24px, 4vw, 48px);
+    background: var(--gr-sand);
+    font-size: .9rem;
+}
+
+.gr-dir-note i {
+    margin-top: 3px;
+    color: var(--gr-crimson);
+}
+
+.gr-dir-note b {
+    color: var(--gr-ink);
+}
+
+.gr-dir-note a {
+    font-weight: 700;
+    color: var(--gr-crimson);
+}
+
+/* ------------------------------------------------------------------
+   6. doctors
+   ------------------------------------------------------------------ */
+.gr-docs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gr-doc {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.gr-doc-ph {
+    width: 88px;
+    height: 104px;
+    margin-bottom: 16px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(165deg, #FFF4F1 0%, #F4D5CD 100%);
+}
+
+.gr-doc-ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    mix-blend-mode: multiply;
+}
+
+.gr-doc h3 {
+    margin: 0 0 4px;
+    font-family: var(--gr-head);
+    font-size: 1.06rem;
+    color: var(--gr-ink);
+}
+
+.gr-doc-role {
+    margin: 0 0 6px;
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--gr-crimson);
+}
+
+.gr-doc-q {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--gr-muted);
+}
+
+.gr-doc-acts {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.gr-doc-acts a:first-child {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--gr-crimson);
+    font-size: .84rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.gr-doc-acts a:last-child {
+    font-size: .84rem;
+    font-weight: 700;
+    color: var(--gr-ink);
+}
+
+.gr-doc--lead {
+    grid-column: span 2;
+    flex-direction: row;
+    gap: 22px;
+    background: var(--gr-deep);
+    color: rgba(255, 255, 255, .78);
+}
+
+.gr-doc--lead .gr-doc-ph {
+    flex: 0 0 auto;
+    width: 150px;
+    height: 100%;
+    min-height: 190px;
+    margin: 0;
+    background: #6E0B0E;
+}
+
+.gr-doc--lead .gr-doc-ph img {
+    mix-blend-mode: normal;
+}
+
+.gr-doc--lead h3 {
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.gr-doc--lead .gr-doc-role {
+    color: #F6C9B5;
+}
+
+.gr-doc--lead ul {
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gr-doc--lead li {
+    padding: 3px 0;
+    font-size: .86rem;
+}
+
+.gr-doc--lead .gr-doc-acts a:last-child {
+    color: #fff;
+}
+
+.gr-doc--lead > div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------------------------------------------------------
+   7. why consider
+   ------------------------------------------------------------------ */
+.gr-why {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 28px 56px;
+    padding: clamp(30px, 4.5vw, 56px);
+}
+
+.gr-why ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 30px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gr-why li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.gr-why li i {
+    margin-top: 3px;
+    font-size: 1.2rem;
+    color: var(--gr-ember);
+}
+
+.gr-why h3 {
+    margin: 0 0 4px;
+    font-family: var(--gr-head);
+    font-size: 1.05rem;
+    color: var(--gr-ink);
+}
+
+.gr-why p {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.6;
+}
+
+.gr-why li a {
+    font-weight: 700;
+    color: var(--gr-crimson);
+}
+
+.gr-motto {
+    margin: 22px 0 0;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--gr-sand);
+    font-family: var(--gr-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gr-crimson);
+}
+
+/* the shared form section sits on the sand page here */
+.gr-page .alp-appt {
+    padding-bottom: 0;
+}
+
+/* ------------------------------------------------------------------
+   8. location
+   ------------------------------------------------------------------ */
+.gr-loc {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 16px;
+}
+
+.gr-loc-card {
+    padding: clamp(28px, 4vw, 46px);
+}
+
+.gr-loc-card dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 18px;
+    margin: 22px 0 28px;
+    font-size: .95rem;
+}
+
+.gr-loc-card dt {
+    padding-top: 2px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gr-crimson);
+}
+
+.gr-loc-card dd {
+    margin: 0;
+    color: var(--gr-ink);
+}
+
+.gr-loc-card dd a {
+    font-weight: 700;
+    color: var(--gr-ink);
+}
+
+.gr-loc-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    border: 0;
+}
+
+/* ------------------------------------------------------------------
+   9. questions
+   ------------------------------------------------------------------ */
+.gr-faq {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+    gap: 28px 48px;
+    align-items: start;
+    padding-bottom: clamp(64px, 8vw, 110px);
+}
+
+.gr-faq-side {
+    position: sticky;
+    top: 200px;
+}
+
+.gr-help {
+    margin-top: 24px;
+    padding: 24px;
+    background: linear-gradient(150deg, var(--adv-crimson-700) 0%, #B5302F 100%);
+    color: rgba(255, 255, 255, .85);
+}
+
+.gr-help b {
+    display: block;
+    margin-bottom: 12px;
+    font-family: var(--gr-head);
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.gr-help a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .12);
+    font-weight: 700;
+    color: #fff;
+}
+
+.gr-help a:hover {
+    background: #fff;
+    color: var(--gr-crimson);
+}
+
+.gr-qs {
+    display: grid;
+    gap: 12px;
+    counter-reset: q;
+}
+
+.gr-q {
+    border-radius: 20px;
+    background: #fff;
+    counter-increment: q;
+}
+
+.gr-q summary {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.gr-q summary::-webkit-details-marker {
+    display: none;
+}
+
+.gr-q summary::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: var(--gr-head);
+    font-weight: 800;
+    color: var(--gr-ember);
+}
+
+.gr-q summary::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gr-sand);
+    font-weight: 700;
+    color: var(--gr-crimson);
+    transition: transform .3s var(--gr-ease);
+}
+
+.gr-q[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.gr-q h3 {
+    margin: 0;
+    font-family: var(--gr-head);
+    font-size: 1.02rem;
+    line-height: 1.4;
+    color: var(--gr-ink);
+}
+
+.gr-q p {
+    margin: 0;
+    padding: 0 22px 20px 72px;
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+.gr-q p a {
+    font-weight: 700;
+    color: var(--gr-crimson);
+}
+
+/* ------------------------------------------------------------------
+   responsive
+   ------------------------------------------------------------------ */
+@media (max-width: 1200px) {
+    .gr-hero { padding-top: 150px; }
+    .gr-conds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gr-surgeons { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .gr-surgeons > div:first-child { grid-column: 1 / -1; }
+    .gr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gr-steps li:nth-child(2)::after { display: none; }
+    .gr-docs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gr-doc--lead { grid-column: 1 / -1; }
+    .gr-dir-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gr-dir-col:nth-child(3) { border-left: 0; }
+    .gr-dir-col:nth-child(n+3) { border-top: 1px dashed var(--gr-line); }
+    .gr-why,
+    .gr-loc,
+    .gr-faq { grid-template-columns: minmax(0, 1fr); }
+    .gr-faq-side { position: static; }
+}
+
+@media (max-width: 768px) {
+    .gr-hero { padding-top: 96px; }
+    .gr-wrap { width: min(1240px, 100% - 32px); }
+
+    .gr-acts .gr-btn { flex: 1 1 100%; }
+    .gr-why ul { grid-template-columns: minmax(0, 1fr); }
+    .gr-q p { padding-left: 22px; }
+}
+
+@media (max-width: 560px) {
+    .gr-conds,
+    .gr-surgeons,
+    .gr-steps,
+    .gr-depts,
+    .gr-docs,
+    .gr-dir-cols { grid-template-columns: minmax(0, 1fr); }
+    .gr-dir-col + .gr-dir-col { border-left: 0; border-top: 1px dashed var(--gr-line); }
+    .gr-steps li::after { display: none; }
+    .gr-doc--lead { grid-column: auto; flex-direction: column; }
+    .gr-doc--lead .gr-doc-ph { width: 100%; height: 240px; min-height: 0; }
+    .gr-surgeon img { width: 64px; height: 76px; }
+}
+
+@media (max-width: 960px) {
+    .gr-hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .gr-copy { max-width: none; }
+    .gr-arch { width: min(540px, 100%); }
+}
+
+@media (max-width: 560px) {
+    .gr-arch { padding: 24px 12px 14px 22px; }
+    .gr-arch::after { display: none; }
+    .gr-arch::before { top: 40px; left: 50px; right: 0; }
+    .gr-arch-ph { box-shadow: -16px -16px 0 0 #F2D6CC, 0 30px 50px -30px rgba(74, 10, 20, .5); }
+}
+
+@media (max-width: 900px) and (min-width: 561px) {
+    .gr-depts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* the photo and, under it, the button to Dr. Deeksha Kapoor's profile
+   (.alp-hero-doc, in locality.css), as on the other locality pages */
+.gr-arch-col {
+    justify-self: center;
+    width: min(600px, 100%);
+}
+
+.gr-arch-col .gr-arch {
+    width: 100%;
+}
+
+@media (max-width: 960px) {
+    .gr-arch-col { width: min(540px, 100%); }
+}

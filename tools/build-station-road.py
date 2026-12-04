@@ -6,7 +6,8 @@
 A hand-designed page ("premium urban hospital", css/station-road.css). It
 borrows three things from locations/hospital-in-subuddhipur.html so they
 never drift: the <head> boilerplate with the single GTM include, the site
-header and footer, and the appointment form (js/appointment-form.js).
+header and footer, and the Appointment and Enquiry Form section, the same
+on every locality page (js/appointment-form.js).
 Everything in <main> is written here, for this page only. All facts are
 the ones the Subuddhipur page already states; no distances or travel times.
 """
@@ -123,6 +124,10 @@ def main_html(form, doctor_ids):
             <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
                 alt="Front of Advitya Hospital Baruipur on Kulpi Road, Puratan Bazar" fetchpriority="high">
         </figure>
+        <div class="sr-hero-doc">
+            <a class="alp-btn alp-btn--primary alp-hero-doc" href="../dr-deeksha-kapoor.html">Explore Dr. Deeksha Kapoor&rsquo;s
+                profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
         <div class="sr-wrap">
             <div class="sr-hero-in">
                 <div class="sr-hero-copy">
@@ -350,30 +355,9 @@ def main_html(form, doctor_ids):
         </div>
     </section>''')
 
-    # 8. booking
-    a(f'''
-    <section class="sr-sec" id="appointment" aria-labelledby="sr-book-title">
-        <div class="sr-wrap">
-            <div class="sr-book" data-aos="fade-up">
-                <div class="sr-book-side">
-                    <span class="sr-kicker">Appointments and emergencies</span>
-                    <h2 class="sr-h2" id="sr-book-title">Book a visit, or call now</h2>
-                    <p>Send the form and the hospital team will call you to confirm the date and time. If you
-                        have scans or pathology reports, send them on WhatsApp first so a consultant can read
-                        them.</p>
-                    <ul class="sr-lines">
-                        <li><small>Emergency, 24&times;7</small><a href="tel:+919211221553">+91 9211221553</a></li>
-                        <li><small>Appointments</small><a href="tel:+919211221552">+91 9211221552</a></li>
-                        <li><small>WhatsApp</small><a href="https://wa.me/919211221551" target="_blank"
-                                rel="noopener noreferrer">+91 9211221551</a></li>
-                    </ul>
-                </div>
-                <div class="sr-book-form">
-{form}
-                </div>
-            </div>
-        </div>
-    </section>''')
+    # 8. booking: the same Appointment and Enquiry Form section as every
+    # other locality page (the template's own, css/locality.css)
+    a("\n" + form.rstrip("\n"))
 
     # 9. directions
     a(f'''
@@ -427,14 +411,6 @@ def main():
     head = t[:t.index('    <main id="main">')]
     tail = t[t.index('    </main>'):]
 
-    # the shared form, pointed at this page
-    m = re.search(r'[ \t]*<form class="hosp-form.*?</form>', t, re.S)
-    if not m:
-        sys.exit("template changed: appointment form not found")
-    form = m.group(0).replace("hospital-in-subuddhipur.html", NAME)
-    form = rep1('<input type="hidden" name="locality" value="Subuddhipur">',
-                '<input type="hidden" name="locality" value="Baruipur Station Road">', form, "locality field")
-
     # head
     head = head.replace("Hospital in Subuddhipur, Baruipur | Advitya Hospital Baruipur", TITLE)
     for pat, val, what in (
@@ -453,9 +429,22 @@ def main():
                 '"name": "Hospital near Baruipur Station Road", "item"', head, "breadcrumb name")
     head = head.replace("hospital-in-subuddhipur.html", NAME)
     head = sub1(r'"mainEntity": \[.*?\n          \]', loc.faq_schema(FAQS), head, "FAQ schema")
-    head = sub1(r'<link rel="stylesheet" href="\.\./css/locality\.css\?v=\d+">',
-                '<link rel="stylesheet" href="../css/station-road.css?v=2">', head, "stylesheet link")
-    head = rep1('<body class="hv-light alp-page has-mbar">', '<body class="hv-light sr-page has-mbar">', head, "body")
+    # locality.css stays for the appointment section; this page's own style follows
+    link = re.search(r'<link rel="stylesheet" href="\.\./css/locality\.css\?v=\d+">', head)
+    if not link:
+        sys.exit("template changed: stylesheet link not found")
+    # the light skin the other "sr" pages use: a light hero and light bands
+    head = (head[:link.end()] + '\n    <link rel="stylesheet" href="../css/station-road.css?v=12">'
+            '\n    <link rel="stylesheet" href="../css/locality-skins.css?v=7">' + head[link.end():])
+    head = rep1('<body class="hv-light alp-page has-mbar">', '<body class="hv-light sr-page sr-gen sr-fc1 sr-wy1 has-mbar">', head, "body")
+
+    # the template's appointment section, pointed at this page
+    m = re.search(r'[ \t]*<section class="alp-sec alp-appt" id="appointment".*?</section>\n', t, re.S)
+    if not m:
+        sys.exit("template changed: appointment section not found")
+    form = m.group(0).replace("hospital-in-subuddhipur.html", NAME)
+    form = rep1('<input type="hidden" name="locality" value="Subuddhipur">',
+                '<input type="hidden" name="locality" value="Baruipur Station Road">', form, "locality field")
 
     page = head + main_html(form, None) + tail
     out = os.path.join(ROOT, "locations", NAME)

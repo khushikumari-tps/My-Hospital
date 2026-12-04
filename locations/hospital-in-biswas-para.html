@@ -48,7 +48,7 @@
     <link rel="stylesheet" href="../css/corporate.css?v=18">
     <!-- shared by every locality page; every selector is .alp- prefixed and
          built on the brand tokens above -->
-    <link rel="stylesheet" href="../css/locality.css?v=40">
+    <link rel="stylesheet" href="../css/locality.css?v=68">
     <!-- async, and ahead of the third-party bundles: the header must not
          wait on a CDN to get its language selector wired up -->
     <script src="../js/lang-select.js?v=5" async></script>
@@ -196,7 +196,7 @@
     </script>
 <!-- last stylesheet on purpose: mobile fixes must win over the
      CDN sheets above, never fight them for the cascade -->
-<link rel="stylesheet" href="../css/responsive.css?v=37">
+<link rel="stylesheet" href="../css/responsive.css?v=40">
 </head>
 
 <body class="hv-light alp-page has-mbar alp-hB alp-aA alp-fA alp-wB alp-qA alp-tB">
@@ -354,11 +354,13 @@
             </div>
 
             <div class="alp-hero-side">
-                <figure class="alp-hero-photo">
-                    <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
-                        alt="Advitya Hospital Baruipur building on Kulpi Road, Puratan Bazar, Subuddhipur"
-                        fetchpriority="high">
-                </figure>
+                <div class="alp-band">
+                    <figure class="alp-hero-photo">
+                        <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
+                            alt="Advitya Hospital Baruipur building on Kulpi Road, Puratan Bazar, Subuddhipur"
+                            fetchpriority="high">
+                    </figure>
+                </div>
 
                 <a class="alp-btn alp-btn--primary alp-hero-doc" href="../dr-deeksha-kapoor.html">Explore Dr. Deeksha Kapoor&rsquo;s
                     profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -721,8 +723,6 @@
                             <div class="alp-doc-acts">
                                 <a class="alp-doc-book" href="#appointment" data-doctor="Dr. Agniva Mukhopadhyay"
                                     data-dept="General and Laparoscopic Surgery"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book</a>
-                                <a class="alp-doc-link" href="../doctors.html#dr-agniva-mukhopadhyay" aria-label="Profile of Dr. Agniva Mukhopadhyay"><i
-                                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </li>
                         <li class="alp-doc">
@@ -736,8 +736,6 @@
                             <div class="alp-doc-acts">
                                 <a class="alp-doc-book" href="#appointment" data-doctor="Dr. Ratan Naskar"
                                     data-dept="General and Laparoscopic Surgery"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book</a>
-                                <a class="alp-doc-link" href="../doctors.html#dr-ratan-naskar" aria-label="Profile of Dr. Ratan Naskar"><i
-                                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </li>
                         <li class="alp-doc">
@@ -751,8 +749,6 @@
                             <div class="alp-doc-acts">
                                 <a class="alp-doc-book" href="#appointment" data-doctor="Dr. Prabir Basu"
                                     data-dept="Urology and Andrology"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book</a>
-                                <a class="alp-doc-link" href="../doctors.html#dr-prabir-basu" aria-label="Profile of Dr. Prabir Basu"><i
-                                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </li>
                         <li class="alp-doc">
@@ -766,8 +762,6 @@
                             <div class="alp-doc-acts">
                                 <a class="alp-doc-book" href="#appointment" data-doctor="Dr. Suman Meyur"
                                     data-dept="Medical Oncology"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book</a>
-                                <a class="alp-doc-link" href="../doctors.html#dr-soman-mayur" aria-label="Profile of Dr. Suman Meyur"><i
-                                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </li>
                         <li class="alp-doc">
@@ -781,8 +775,6 @@
                             <div class="alp-doc-acts">
                                 <a class="alp-doc-book" href="#appointment" data-doctor="Dr. Alapan Halder"
                                     data-dept="Gynaecology"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book</a>
-                                <a class="alp-doc-link" href="../doctors.html#dr-alapan-halder" aria-label="Profile of Dr. Alapan Halder"><i
-                                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             </div>
                         </li>
                     </ul>
@@ -947,12 +939,13 @@
          Handled by js/appointment-form.js, the same script as the hospital
          page: CRM lead first, Netlify post for the uploaded report, the
          visitor's mail app as the fallback. -->
-    <section class="alp-sec" id="appointment" aria-labelledby="alp-book-title">
+    <section class="alp-sec alp-appt" id="appointment" aria-labelledby="alp-book-title">
         <div class="container">
             <div class="alp-head alp-head--center" data-aos="fade-up">
                 <span class="alp-eyebrow">Book</span>
                 <h2 class="alp-h2" id="alp-book-title">Appointment and Enquiry Form</h2>
-                <p class="alp-sub">Booking from Biswas Para? Fill in the form and the hospital will call back to confirm your appointment.</p>
+                <p class="alp-sub">Outstation patients: send your scans and pathology before you travel, and a
+                    consultant will read them first.</p>
             </div>
 
             <form class="hosp-form alp-enquiry" id="appointmentFormBaruipur" name="locality-appointment" method="POST"
@@ -987,8 +980,8 @@
                     <div class="form-group">
                         <label class="form-label" for="bpCentre">Preferred centre</label>
                         <select id="bpCentre" name="centre" required>
-                            <option value="" disabled>Choose a centre</option>
-                            <option selected>Advitya Hospital Baruipur</option>
+                            <option value="" disabled selected>Choose a centre</option>
+                            <option>Advitya Hospital Baruipur</option>
                             <option>Advitya Kolkata OPD &mdash; Rajdanga Main Road</option>
                             <option>Rane Hospital &mdash; Khunti</option>
                         </select>
@@ -1149,7 +1142,7 @@
     <script src="../js/crm-config.js?v=1"></script>
     <script src="../js/crm-lead.js?v=1"></script>
     <script src="../js/appointment-form.js?v=3"></script>
-    <script src="../js/locality.js?v=3"></script>
+    <script src="../js/locality.js?v=4"></script>
 </body>
 
 </html>

@@ -47,14 +47,15 @@
     <link rel="stylesheet" href="../css/erp-nav.css?v=4">
     <link rel="stylesheet" href="../css/corporate.css?v=18">
     <!-- this page's own magazine layout; every selector is .kbm- prefixed -->
-    <link rel="stylesheet" href="../css/locality-khodar.css?v=2">
+    <link rel="stylesheet" href="../css/locality.css?v=67">
+    <link rel="stylesheet" href="../css/locality-khodar.css?v=6">
     <!-- async, and ahead of the third-party bundles: the header must not
          wait on a CDN to get its language selector wired up -->
     <script src="../js/lang-select.js?v=5" async></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -190,7 +191,7 @@
     </script>
 <!-- last stylesheet on purpose: mobile fixes must win over the
      CDN sheets above, never fight them for the cascade -->
-<link rel="stylesheet" href="../css/responsive.css?v=37">
+<link rel="stylesheet" href="../css/responsive.css?v=40">
 </head>
 
 <body class="hv-light kbm-page has-mbar">
@@ -330,8 +331,6 @@
     <!-- ===================== 1. cover ===================== -->
     <section class="kbm-cover" aria-labelledby="kbm-title">
         <div class="kbm-wrap">
-            <p class="kbm-mast"><span>Advitya Hospital Baruipur</span><span>The Khodar Bazar edition</span><span>Baruipur &middot; South 24 Parganas</span></p>
-
             <div class="kbm-cover-grid">
                 <div class="kbm-cover-copy">
                     <p class="kbm-kicker">For families in Khodar Bazar, Baruipur</p>
@@ -345,12 +344,16 @@
                     </div>
                 </div>
 
-                <figure class="kbm-plate">
-                    <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
-                        alt="Advitya Hospital Baruipur building on Kulpi Road, Puratan Bazar, Baruipur"
-                        fetchpriority="high">
-                    <figcaption><b>Advitya Hospital Baruipur</b><span>Kulpi Road, Puratan Bazar</span></figcaption>
-                </figure>
+                <div class="kbm-plate-col">
+                    <figure class="kbm-plate">
+                        <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
+                            alt="Advitya Hospital Baruipur building on Kulpi Road, Puratan Bazar, Baruipur"
+                            fetchpriority="high">
+                        <figcaption><b>Advitya Hospital Baruipur</b><span>Kulpi Road, Puratan Bazar</span></figcaption>
+                    </figure>
+                    <a class="alp-btn alp-btn--primary alp-hero-doc" href="../dr-deeksha-kapoor.html">Explore Dr. Deeksha Kapoor&rsquo;s
+                        profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
             </div>
 
             <ul class="kbm-lines">
@@ -827,30 +830,25 @@
          Handled by js/appointment-form.js, the same script as the hospital
          page: CRM lead first, Netlify post for the uploaded report, the
          visitor's mail app as the fallback. -->
-    <section class="kbm-sec kbm-book" id="appointment" aria-labelledby="kbm-book-title">
-        <div class="kbm-wrap kbm-book-grid">
-            <div>
-                <p class="kbm-label"><b>08</b> Book a visit</p>
-                <h2 class="kbm-h2" id="kbm-book-title">Request an <em>appointment.</em></h2>
-                <p class="kbm-deck">Choose a department and a preferred date. The hospital team will call you to
-                    confirm the date and time.</p>
-                <ul class="kbm-lines-tel">
-                    <li><small>Appointments</small><a href="tel:+919211221552">+91 9211221552</a></li>
-                    <li><small>Emergency, 24&times;7</small><a href="tel:+919211221553">+91 9211221553</a></li>
-                    <li><small>WhatsApp</small><a href="https://wa.me/919211221551" target="_blank" rel="noopener noreferrer">+91 9211221551</a></li>
-                </ul>
+    <section class="alp-sec alp-appt" id="appointment" aria-labelledby="alp-book-title">
+        <div class="container">
+            <div class="alp-head alp-head--center" data-aos="fade-up">
+                <span class="alp-eyebrow">Book</span>
+                <h2 class="alp-h2" id="alp-book-title">Appointment and Enquiry Form</h2>
+                <p class="alp-sub">Outstation patients: send your scans and pathology before you travel, and a
+                    consultant will read them first.</p>
             </div>
 
-            <form class="hosp-form kbm-form" id="appointmentFormBaruipur" name="locality-appointment" method="POST"
+            <form class="hosp-form alp-enquiry" id="appointmentFormBaruipur" name="locality-appointment" method="POST"
                 action="hospital-near-khodar-bazar.html?submitted=1#appointment" data-netlify="true"
-                netlify-honeypot="bot-field">
+                netlify-honeypot="bot-field" data-aos="fade-up" data-aos-delay="80">
                 <input type="hidden" name="form-name" value="locality-appointment">
                 <input type="hidden" name="locality" value="Khodar Bazar">
                 <input type="hidden" name="reference" value="">
                 <input type="hidden" name="doctor" value="">
                 <p class="form-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-                <p class="kbm-form-doc" id="bpDocNote" hidden><i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+                <p class="alp-form-doc" id="bpDocNote" hidden><i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
                     Preferred doctor: <b></b></p>
 
                 <div class="form-row">
@@ -873,8 +871,8 @@
                     <div class="form-group">
                         <label class="form-label" for="bpCentre">Preferred centre</label>
                         <select id="bpCentre" name="centre" required>
-                            <option value="" disabled>Choose a centre</option>
-                            <option selected>Advitya Hospital Baruipur</option>
+                            <option value="" disabled selected>Choose a centre</option>
+                            <option>Advitya Hospital Baruipur</option>
                             <option>Advitya Kolkata OPD &mdash; Rajdanga Main Road</option>
                             <option>Rane Hospital &mdash; Khunti</option>
                         </select>

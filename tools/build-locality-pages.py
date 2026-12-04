@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Build the locality landing pages from locations/hospital-in-subuddhipur.html.
+"""Build the locality landing pages from tools/locality-template.html.
 
     python3 tools/build-locality-pages.py        (run from the site root)
 
-The Subuddhipur page is the template and is never rewritten, apart from its
-footer list. Every other page keeps the template's verified facts (address,
+The template is the Subuddhipur page as it stood before that page got its
+own design (2026-12-04): it still names Subuddhipur, and every
+"hospital-in-subuddhipur.html" in it becomes the built page's own file name.
+When a shared stylesheet's ?v= changes, change it in the template too.
+locations/hospital-in-subuddhipur.html is hand-built and never rewritten,
+apart from its footer list. Every other page keeps the template's verified facts (address,
 phone numbers, departments, facilities, doctors, form) and gets its own
 title, description, hero, about, "why", location and FAQ copy.
 
@@ -24,7 +28,9 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = os.path.join(ROOT, "locations", "hospital-in-subuddhipur.html")
+TEMPLATE = os.path.join(ROOT, "tools", "locality-template.html")
+SUBUDDHIPUR = os.path.join(ROOT, "locations", "hospital-in-subuddhipur.html")   # hand-built
+PURATAN = os.path.join(ROOT, "locations", "hospital-in-puratan-bazar.html")     # hand-built
 SITE = "https://advityahealthcares.com"
 
 # ---------------------------------------------------------------- localities
@@ -49,9 +55,16 @@ def slug(name):
 
 
 # Hand-built pages: their own file, layout and stylesheet. The generator never
-# writes them; it only points the hub card at them. They do not start with
-# "hospital-in-", so the clean-up below leaves them alone.
+# writes them; it only points the hub card at them. They go into `seen`, so the
+# clean-up below leaves them alone.
 CUSTOM = {
+    "Puratan Bazar": dict(page="hospital-in-puratan-bazar.html", tag="Emergency & trauma",
+                          link="Hospital in Puratan Bazar",
+                          text="For patients from Puratan Bazar: 24&times;7 emergency line, trauma surgery "
+                               "and an ICU with ventilator support."),
+    "Garia": dict(page="hospital-in-garia.html", tag="Keyhole surgery", link="Hospital for Garia",
+                  text="For patients from Garia: keyhole surgery for hernia, gallbladder, appendix and piles, "
+                       "with ICU back-up."),
     "Baruipur Station Road": dict(page="hospital-near-baruipur-station-road.html", tag="Emergency & ICU",
                                   link="Hospital near Baruipur Station Road",
                                   text="For Baruipur Station Road: a 24&times;7 emergency line, ICU and NICU, "
@@ -607,50 +620,20 @@ def hub(template, cards):
     tail = re.sub(r'[ \t]*<script[^>]*src="\.\./js/(?:appointment-form|crm-config|crm-lead)\.js[^>]*></script>\n', "", tail)
     tail = tail.replace('href="#appointment"', 'href="hospital-in-subuddhipur.html#appointment"')
 
-    # hero: the light split hero, the hospital photo on the right
     head = rep1('<body class="hv-light alp-page has-mbar">',
                 '<body class="hv-light alp-page has-mbar alp-hub-page">', head, "body tag")
-    jumps = "".join(
-        f'\n                    <a href="#alp-hub-{gi}"><b>{len(names)}</b> {html.escape(label)}'
-        ' <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>'
-        for gi, (label, _, names) in enumerate(GROUPS))
+    # no hero: a short title bar, then the cards
     out = ['    <main id="main">', '',
-           '    <section class="alp-hero" aria-labelledby="alp-title">',
-           '        <div class="container alp-hero-grid">',
-           '            <div class="alp-hero-copy">',
-           '                <p class="alp-pill">Advitya Hospital Baruipur &middot; Kulpi Road</p>',
-           '                <h1 class="alp-h1" id="alp-title">Available in <span>your location</span></h1>',
-           '                <p class="alp-lede"><b>Advitya Hospital Baruipur</b> is on Kulpi Road at Puratan Bazar, in',
-           f'                    Subuddhipur, and welcomes patients from all {len(cards)} of these localities. Choose your',
-           '                    area to open its page.</p>',
-           '                <div class="alp-cta">',
-           '                    <a class="alp-btn alp-btn--primary" href="hospital-in-subuddhipur.html#appointment">',
-           '                        <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book Appointment</a>',
-           '                    <a class="alp-btn alp-btn--line" href="tel:+919211221552">',
-           '                        <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 9211221552</a>',
-           '                </div>',
-           '                <ul class="alp-proof">',
-           f'                    <li><b>{len(cards)}</b><span>Localities served</span></li>',
-           '                    <li><b>24&times;7</b><span>Emergency line</span></li>',
-           '                    <li><b>ICU + NICU</b><span>Ventilator support</span></li>',
-           '                </ul>',
-           '            </div>',
-           '            <div class="alp-hero-side">',
-           '                <figure class="alp-hero-photo">',
-           '                    <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"',
-           '                        alt="Advitya Hospital Baruipur building on Kulpi Road, Puratan Bazar, Subuddhipur"',
-           '                        fetchpriority="high">',
-           '                </figure>',
-           '                <p class="alp-hub-tag alp-hub-tag--top"><i class="fa-solid fa-truck-medical"',
-           '                        aria-hidden="true"></i><span><b>24&times;7</b> Emergency line</span></p>',
-           '                <p class="alp-hub-tag alp-hub-tag--foot"><i class="fa-solid fa-location-dot"',
-           '                        aria-hidden="true"></i><span><b>Kulpi Road, Puratan Bazar</b>',
-           '                        Subuddhipur, Baruipur &ndash; 700144</span></p>',
-           '            </div>',
-           '        </div>',
+           '    <section class="alp-hub-top" aria-labelledby="alp-title">',
            '        <div class="container">',
-           f'            <nav class="alp-hub-jump" aria-label="Jump to an area">{jumps}',
-           '            </nav>',
+           '            <h1 class="alp-h2" id="alp-title">Available in <span>your location</span></h1>',
+           '            <form class="alp-hub-search" role="search" onsubmit="return false">',
+           '                <label class="visually-hidden" for="alpHubQ">Search your area</label>',
+           '                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>',
+           '                <input type="search" id="alpHubQ" placeholder="Search your area, e.g. Puratan Bazar"',
+           '                    autocomplete="off">',
+           '            </form>',
+           '            <p class="alp-hub-count" id="alpHubCount" aria-live="polite"></p>',
            '        </div>',
            '    </section>', '']
     for gi, (label, _, names) in enumerate(GROUPS):
@@ -663,12 +646,13 @@ def hub(template, cards):
                 '            </div>',
                 '            <div class="alp-hub-grid">']
         for c in (c for c in cards if c["name"] in names):
-            out += ['                <article class="co-card is-owned" data-aos="fade-up">',
+            home = " is-home" if c.get("home") else ""
+            out += [f'                <article class="co-card is-owned{home}" data-aos="fade-up">',
                     f'                    <span class="co-tag co-tag-owned">{html.escape(c["tag"])}</span>',
+                    '                    <span class="alp-hub-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>',
                     f'                    <h3>{html.escape(c["name"])}</h3>',
                     f'                    <p>{c["text"]}</p>',
-                    f'                    <a href="{c["page"]}" class="hv-textlink">{html.escape(c["link"])}',
-                    '                        <i class="fa-solid fa-arrow-right"></i></a>',
+                    f'                    <a href="{c["page"]}" class="hv-textlink">{html.escape(c["link"])}</a>',
                     '                </article>']
         out += ['            </div>', '        </div>', '    </section>', '']
     return head + "\n".join(out) + tail
@@ -757,14 +741,18 @@ def sr_page(t, c):
     d = c["design"]
     head = t[:t.index('    <main id="main">')]
     tail = t[t.index('    </main>'):]
-    m = re.search(r'[ \t]*<form class="hosp-form.*?</form>', t, re.S)
+    # the appointment section is the template's own, on every page
+    m = re.search(r'[ \t]*<section class="alp-sec alp-appt" id="appointment".*?</section>\n', t, re.S)
     if not m:
-        sys.exit("template changed: appointment form not found")
-    form = m.group(0)
+        sys.exit("template changed: appointment section not found")
+    appt = m.group(0)
 
-    head = sub1(r'<link rel="stylesheet" href="\.\./css/locality\.css\?v=\d+">',
-                '<link rel="stylesheet" href="../css/station-road.css?v=2">\n'
-                '    <link rel="stylesheet" href="../css/locality-skins.css?v=1">', head, "stylesheet link")
+    # locality.css stays for the appointment section; the "sr" layout follows
+    link = re.search(r'<link rel="stylesheet" href="\.\./css/locality\.css\?v=\d+">', head)
+    if not link:
+        sys.exit("template changed: stylesheet link not found")
+    head = (head[:link.end()] + '\n    <link rel="stylesheet" href="../css/station-road.css?v=12">'
+            '\n    <link rel="stylesheet" href="../css/locality-skins.css?v=7">' + head[link.end():])
     classes = " ".join(v for k, v in d.items() if k not in ("engine", "order") and v)
     head = rep1('<body class="hv-light alp-page has-mbar">',
                 f'<body class="hv-light sr-page sr-gen{" " + classes if classes else ""} has-mbar">', head, "body tag")
@@ -940,28 +928,7 @@ def sr_page(t, c):
         </div>
     </section>
 """
-    sec["appointment"] = f"""
-    <section class="sr-sec sr-w" id="appointment" aria-labelledby="sr-book-title">
-        <div class="sr-wrap">
-            <div class="sr-book" data-aos="fade-up">
-                <div class="sr-book-side">
-                    <span class="sr-kicker">Appointments and emergencies</span>
-                    <h2 class="sr-h2" id="sr-book-title">Appointment and Enquiry Form</h2>
-                    <p>{c["book_sub"]}</p>
-                    <ul class="sr-lines">
-                        <li><small>Emergency, 24&times;7</small><a href="tel:+919211221553">+91 9211221553</a></li>
-                        <li><small>Appointments</small><a href="tel:+919211221552">+91 9211221552</a></li>
-                        <li><small>WhatsApp</small><a href="https://wa.me/919211221551" target="_blank"
-                                rel="noopener noreferrer">+91 9211221551</a></li>
-                    </ul>
-                </div>
-                <div class="sr-book-form">
-{form}
-                </div>
-            </div>
-        </div>
-    </section>
-"""
+    sec["appointment"] = "\n" + appt
     sec["location"] = f"""
     <section class="sr-sec sr-w" id="location" aria-labelledby="sr-map-title">
         <div class="sr-wrap sr-map">
@@ -1009,6 +976,10 @@ def sr_page(t, c):
             <img src="../images/locality/advitya-hospital-baruipur.webp" width="720" height="1280"
                 alt="Front of Advitya Hospital Baruipur on Kulpi Road, Puratan Bazar" fetchpriority="high">
         </figure>
+        <div class="sr-hero-doc">
+            <a class="alp-btn alp-btn--primary alp-hero-doc" href="../dr-deeksha-kapoor.html">Explore Dr. Deeksha Kapoor&rsquo;s
+                profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
         <div class="sr-wrap">
             <div class="sr-hero-in">
                 <div class="sr-hero-copy">
@@ -1049,20 +1020,70 @@ def sr_page(t, c):
 # Dr. Deeksha Kapoor's cut-out portrait on a tinted panel (.alp-hD)
 HERO_DOCTOR = {"Puratan Bazar"}
 
+# pages whose hero is the "showcase" design: the copy on the left with the
+# confirmed facilities as a 2x2 grid of cards; the whole hospital photo,
+# large, on the right in a frame on a tilted crimson panel (.alp-hE)
+HERO_SHOWCASE = {"Faridpur"}
+
+# side-by-side hero B pages whose photo runs larger (.alp-hB-lg)
+HERO_BIG_PHOTO = {"Rabindranagar"}
+
+# "sr" pages whose hero photo is set by hand: sr-hx3 frames it on the left,
+# sr-hx2 frames it on the right, both inside the page margins
+SR_HERO = {"Madarat": "sr-hx3", "Dey Para": "sr-hx2", "Sardar Para": "sr-hx3", "Pal Para": "sr-hx3", "Muchi Para": "sr-hx3", "Segun Bagan": "sr-hx2", "Basudev Pally": "sr-hx3", "Sahapara Colony": "sr-hx2", "Gaji Para": "sr-hx3", "Khudiram Pally": "sr-hx2", "Hariharpur": "sr-hx3", "Champahati": "sr-hx2", "Atghara": "sr-hx3", "Sasan": "sr-hx3", "Khasmallik": "sr-hx3", "Mirpur": "sr-hx2", "Alampur": "sr-hx3", "Shikharbali": "sr-hx2", "Betberia": "sr-hx2"}
+
+SHOWCASE_CARDS = (
+    [("fa-truck-medical", "Trauma care", "Trauma surgery &amp; critical care"),
+     ("fa-user-doctor", "At all hours", "Emergency doctor on site 24&times;7")],
+    [("fa-scissors", "Operation theatre", "Keyhole and open surgery"),
+     ("fa-microscope", "Diagnostics", "Labs, X-ray, ECG and endoscopy")],
+)
+
+
+def showcase_hero(t):
+    """the photo, larger, on the right in its tilted frame; the confirmed
+    facilities as a 2x2 grid of cards under the copy on the left"""
+    m = re.search(r'([ \t]*)<figure class="alp-hero-photo">.*?</figure>\n', t, re.S)
+    if not m:
+        sys.exit("template changed: hero photo not found (showcase hero)")
+    ind = m.group(1)
+    fig = "".join("    " + line if line.strip() else line for line in m.group(0).splitlines(True))
+    t = t[:m.start()] + f'{ind}<div class="alp-show-ph">\n' + fig + f'{ind}</div>\n' + t[m.end():]
+
+    p = re.search(r'([ \t]*)<ul class="alp-proof">.*?</ul>\n', t, re.S)
+    if not p:
+        sys.exit("template changed: hero proof row not found (showcase hero)")
+    ind = p.group(1)
+    items = "".join(f'\n{ind}    <li class="alp-show-card"><i class="fa-solid {ic}" aria-hidden="true"></i>'
+                    f'<span><small>{k}</small><b>{v}</b></span></li>'
+                    for ic, k, v in SHOWCASE_CARDS[0] + SHOWCASE_CARDS[1])
+    cards = f'{ind}<ul class="alp-show-cards" aria-label="Confirmed facilities">{items}\n{ind}</ul>\n'
+    return t[:p.end()] + cards + t[p.end():]
+
 
 def doctor_hero(t):
     t = sub1(r'[ \t]*<p class="alp-lede">.*?</p>\n', "", t, "hero lede (doctor hero)")
     t = sub1(r'[ \t]*<ul class="alp-proof">.*?</ul>\n', "", t, "hero proof (doctor hero)")
     t = sub1(r'<i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Book Appointment</a>',
              'Book an Appointment</a>', t, "hero primary button")
-    t = sub1(r'<a class="alp-btn alp-btn--line" href="#departments">Explore Services',
-             '<a class="alp-btn alp-btn--text" href="#departments">Our Services', t, "hero second button")
-    t = sub1(r'<img src="\.\./images/locality/advitya-hospital-baruipur\.webp" width="720" height="1280"\s+'
-             r'alt="[^"]*"',
-             '<img src="../images/dr-deeksha/portrait.webp" width="648" height="813"\n'
-             '                        alt="Dr. Deeksha Kapoor, CEO and Medical Head of Advitya Healthcares"', t,
-             "hero photo")
+    # second hero button removed at the user's request (2026-12-04)
+    t = sub1(r'[ \t]*<a class="alp-btn alp-btn--line" href="#departments">Explore Services.*?</a>\n',
+             "", t, "hero second button")
+    # the hero keeps the hospital building photo; the doctor's portrait that
+    # used to replace it was removed at the user's request (2026-12-04)
     return t
+
+
+def band_hero(t):
+    """centred hero (.alp-hB): the photo sits alone in a wide band, instead of
+    a wide crop of a tall photo. (The overlapping facilities card was removed
+    at the user's request, 2026-12-04.)"""
+    m = re.search(r'([ \t]*)<figure class="alp-hero-photo">.*?</figure>\n', t, re.S)
+    if not m:
+        sys.exit("template changed: hero photo not found (band hero)")
+    ind = m.group(1)
+    fig = "".join("    " + line if line.strip() else line for line in m.group(0).splitlines(True))
+    return t[:m.start()] + f'{ind}<div class="alp-band">\n' + fig + f'{ind}</div>\n' + t[m.end():]
 
 
 def build(template, X, R, i, design):
@@ -1144,10 +1165,10 @@ def build(template, X, R, i, design):
     for sid, pool in (("alp-dept-title", DEPT_H2), ("alp-fac-title", FAC_H2), ("alp-doc-title", DOC_H2),
                       ("alp-faq-title", FAQ_H2)):
         t = sub1(rf'<h2 class="alp-h2" id="{sid}">.*?</h2>', f'<h2 class="alp-h2" id="{sid}">{fx(pool[u])}</h2>', t, sid)
-    t = sub1(r'<p class="alp-sub">Outstation patients:.*?</p>',
-             f'<p class="alp-sub">{fx(BOOK_SUB[i % len(BOOK_SUB)])}</p>', t, "booking sub")
 
     if design.get("engine") == "sr":
+        if X in SR_HERO:
+            design = dict(design, hero=SR_HERO[X])
         k = v % len(REASONS)
         t = sr_page(t, dict(
             design=design, X=X, pill=pill, h1=focus["h1"], tail=tail, lede=fx(focus["lede"]),
@@ -1161,6 +1182,13 @@ def build(template, X, R, i, design):
         if X in HERO_DOCTOR:
             design = dict(design, hero="alp-hD")
             t = doctor_hero(t)
+        elif X in HERO_SHOWCASE:
+            design = dict(design, hero="alp-hE")
+            t = showcase_hero(t)
+        elif design.get("hero") == "alp-hB":
+            t = band_hero(t)
+            if X in HERO_BIG_PHOTO:
+                design = dict(design, big="alp-hB-lg")
         t = apply_design(t, design)
 
     tags = dict(emergency="Emergency & trauma", gi="GI & liver surgery", lap="Keyhole surgery", uro="Urology",
@@ -1181,6 +1209,16 @@ def main():
         open(TEMPLATE, "w", encoding="utf-8").write(own)
         template = own
 
+    # the hand-built Subuddhipur and Puratan Bazar pages: only their footer
+    # list is refreshed
+    for path in (SUBUDDHIPUR, PURATAN):
+        live = open(path, encoding="utf-8").read()
+        live_own = with_areas(live, "")
+        if live_own is None:
+            sys.exit(f"{os.path.basename(path)}: footer's Khunti item not found")
+        if live_own != live:
+            open(path, "w", encoding="utf-8").write(live_own)
+
     names = [(n, R) for _, R, ns in GROUPS for n in ns]
     assert len({slug(n) for n, _ in names}) == len(names)
     seen, i = set(), 0
@@ -1189,7 +1227,7 @@ def main():
     n = len(names) - 1
     alp, sr = designs(n), sr_designs(n)
     looks = [alp[k] if (k % 3 == 0 or names[k + 1][0] in HERO_DOCTOR) else sr[k] for k in range(n)]
-    cards = [dict(name="Subuddhipur", page="hospital-in-subuddhipur.html", tag="The hospital is here",
+    cards = [dict(name="Subuddhipur", page="hospital-in-subuddhipur.html", tag="The hospital is here", home=True,
                   link="Hospital in Subuddhipur",
                   text="On Kulpi Road at Puratan Bazar: 24&times;7 emergency, ICU with ventilator support, "
                        "GI and laparoscopic surgery.")]
@@ -1198,6 +1236,7 @@ def main():
             continue
         if X in CUSTOM:                 # i still advances: the other pages keep their design
             cards.append(dict(name=X, **CUSTOM[X]))
+            seen.add(CUSTOM[X]["page"])     # built by its own script: never removed here
             i += 1
             continue
         name, text, key, v, card = build(template, X, R, i, looks[i])

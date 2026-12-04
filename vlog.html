@@ -35,7 +35,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <!-- last stylesheet on purpose: mobile fixes must win over the
      CDN sheets above, never fight them for the cascade -->
-<link rel="stylesheet" href="css/responsive.css?v=37">
+<link rel="stylesheet" href="css/responsive.css?v=40">
     <style>
 
 /* =====================================================
@@ -1574,6 +1574,397 @@
 /* under the site's fixed header */
 #adv-endoscopy-blog .hero-content{ padding-top:210px; }
 @media(max-width:768px){ #adv-endoscopy-blog .hero-content{ padding-top:130px; } }
+
+
+/* =====================================================
+   GALLSTONES GUIDE (second vlog article)
+   Scoped to #adv-gallstones-blog so nothing leaks into
+   the site header, footer or the endoscopy article.
+   Brand palette only: crimson, rose, ember, warm.
+===================================================== */
+
+#adv-gallstones-blog{
+    --gs-wine:var(--adv-crimson-700,#8E1B2E);
+    --gs-deep:var(--adv-crimson-900,#5E1019);
+    --gs-ember:var(--adv-ember-500,#D9694F);
+    --gs-warm:var(--adv-warm-400,#F09060);
+    --gs-gold:#d9a336;
+    --gs-ink:var(--adv-ink,#241A1B);
+    --gs-body:var(--adv-ink-body,#55494A);
+    --gs-muted:var(--adv-ink-muted,#6F6260);
+    --gs-line:#ecdfdc;
+    --gs-blush:#fbf5f3;
+    position:relative;
+    background:#fcfaf9;
+    color:var(--gs-ink);
+    font-family:var(--adv-font-sans,'Inter',system-ui,sans-serif);
+    font-size:17px;
+    line-height:1.7;
+    border-top:4px solid transparent;
+    border-image:linear-gradient(90deg,var(--gs-deep),var(--gs-wine) 45%,var(--gs-ember) 80%,var(--gs-warm)) 1;
+}
+#adv-gallstones-blog *{ box-sizing:border-box; }
+#adv-gallstones-blog img{ max-width:100%; }
+#adv-gallstones-blog a{ color:var(--gs-wine); }
+#adv-gallstones-blog .gs-wrap{ width:min(1180px,92%); margin:0 auto; }
+
+#adv-gallstones-blog h1,
+#adv-gallstones-blog h2,
+#adv-gallstones-blog h3{
+    font-family:var(--adv-font-head,'Outfit',system-ui,sans-serif);
+    color:var(--gs-wine);
+}
+#adv-gallstones-blog h2{
+    font-size:clamp(28px,4vw,44px);
+    line-height:1.15;
+    letter-spacing:-.02em;
+    margin:0 0 16px;
+    font-weight:700;
+}
+#adv-gallstones-blog h3{
+    color:var(--gs-ink);
+    font-size:20px;
+    line-height:1.3;
+    margin:0 0 8px;
+    font-weight:700;
+}
+#adv-gallstones-blog p{ color:var(--gs-body); margin:0 0 14px; }
+#adv-gallstones-blog section p{ max-width:78ch; }
+
+#adv-gallstones-blog .gs-kicker{
+    display:block;
+    color:var(--gs-ember);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+#adv-gallstones-blog .gs-eyebrow{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:30px;
+    background:#fff;
+    border:1px solid #f0d3c6;
+    color:var(--gs-wine);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+}
+#adv-gallstones-blog .gs-btn{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:30px;
+    background:linear-gradient(120deg,var(--gs-deep),var(--gs-wine) 55%,var(--adv-rose-600,#B43C54));
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 10px 24px -8px rgba(142,27,46,.45);
+    transition:transform .2s ease,box-shadow .2s ease;
+}
+#adv-gallstones-blog .gs-btn:hover{ transform:translateY(-2px); box-shadow:0 16px 30px -10px rgba(142,27,46,.5); }
+
+/* hero */
+#adv-gallstones-blog .gs-hero{
+    padding:84px 0 70px;
+    background:
+        radial-gradient(ellipse at 85% 35%,rgba(240,144,96,.20),transparent 55%),
+        linear-gradient(120deg,#fff6ee,#f9f5f3);
+}
+#adv-gallstones-blog .gs-split{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+#adv-gallstones-blog .gs-hero h1{
+    font-size:clamp(38px,5.4vw,72px);
+    line-height:1.06;
+    letter-spacing:-.04em;
+    font-weight:800;
+    margin:20px 0 22px;
+}
+#adv-gallstones-blog .gs-hero h1 em{ font-style:normal; color:var(--gs-ember); }
+#adv-gallstones-blog .gs-hero p{ font-size:19px; max-width:550px; }
+#adv-gallstones-blog .gs-readnote{ font-size:13px !important; color:var(--gs-muted) !important; margin-top:14px; }
+#adv-gallstones-blog .gs-hero figure{
+    margin:0;
+    background:#fff;
+    border-radius:30px;
+    padding:12px;
+    box-shadow:0 25px 65px -20px rgba(94,16,25,.28);
+}
+
+#adv-gallstones-blog figure{ margin:0; }
+#adv-gallstones-blog figcaption{
+    font-size:13px;
+    color:var(--gs-muted);
+    margin-top:8px;
+    padding:5px 10px;
+    text-align:center;
+}
+#adv-gallstones-blog .gs-photo{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:22px;
+    object-fit:cover;
+}
+#adv-gallstones-blog .gs-hero .gs-photo{ animation:gsReveal .8s ease-out; }
+@keyframes gsReveal{ from{ opacity:.4; transform:scale(.98); } to{ opacity:1; transform:scale(1); } }
+
+/* in-article jump links (sit below the site's fixed header) */
+#adv-gallstones-blog .gs-jump{
+    position:sticky;
+    top:var(--gs-top,150px); /* set from the site header's height in JS */
+    z-index:5;
+    background:rgba(252,250,249,.96);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--gs-line);
+}
+#adv-gallstones-blog .gs-jump .gs-wrap{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:14px 0;
+    font-size:14px;
+}
+#adv-gallstones-blog .gs-jump a{
+    text-decoration:none;
+    border:1px solid #ead9d4;
+    padding:6px 14px;
+    border-radius:30px;
+    background:#fff;
+    font-weight:600;
+    transition:background .2s ease,color .2s ease;
+}
+#adv-gallstones-blog .gs-jump a:hover{ background:var(--gs-wine); color:#fff; }
+
+#adv-gallstones-blog .gs-statband{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:#ecdcd6;
+    border:1px solid #ecdcd6;
+    border-radius:20px;
+    overflow:hidden;
+    margin:34px 0 0;
+}
+#adv-gallstones-blog .gs-statband div{ background:#fff; padding:22px; color:var(--gs-body); }
+#adv-gallstones-blog .gs-statband b{
+    display:block;
+    font-family:var(--adv-font-head,'Outfit',sans-serif);
+    font-size:26px;
+    font-weight:700;
+    color:var(--gs-wine);
+}
+
+#adv-gallstones-blog .gs-section{
+    padding:56px 0;
+    border-bottom:1px solid #ece4e1;
+    scroll-margin-top:calc(var(--gs-top,150px) + 72px);
+}
+
+/* cards */
+#adv-gallstones-blog .gs-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin:22px 0 18px;
+}
+#adv-gallstones-blog .gs-tile{
+    background:#fff;
+    border-radius:20px;
+    padding:25px;
+    border-top:3px solid var(--gs-gold);
+    box-shadow:0 8px 24px rgba(60,23,32,.06);
+    color:var(--gs-body);
+    transition:transform .2s ease;
+}
+#adv-gallstones-blog .gs-tile:hover{ transform:translateY(-4px); }
+#adv-gallstones-blog .gs-tile strong{
+    display:block;
+    color:var(--gs-wine);
+    font-family:var(--adv-font-head,'Outfit',sans-serif);
+    font-size:20px;
+    margin-bottom:4px;
+}
+#adv-gallstones-blog .gs-step{
+    display:inline-grid;
+    place-items:center;
+    width:65px;
+    height:65px;
+    margin-bottom:14px;
+    border-radius:50%;
+    background:#f7e6dc;
+    color:var(--gs-wine);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-align:center;
+    line-height:1.2;
+}
+
+/* urgent box */
+#adv-gallstones-blog .gs-alert{
+    margin-top:28px;
+    background:#fff0eb;
+    border-left:5px solid var(--adv-crimson-600,#B92D3C);
+    border-radius:20px;
+    padding:28px;
+}
+#adv-gallstones-blog .gs-alert h2{ font-size:31px; color:#9a2929; }
+#adv-gallstones-blog .gs-alert a{ font-weight:700; }
+
+/* bile flow comparison */
+#adv-gallstones-blog .gs-visual{
+    margin:22px 0;
+    padding:20px;
+    background:#fff;
+    border-radius:24px;
+    box-shadow:0 12px 40px rgba(94,16,25,.08);
+}
+#adv-gallstones-blog .gs-chips{ display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+#adv-gallstones-blog button.gs-chip{
+    font:inherit;
+    font-size:15px;
+    border:1px solid var(--gs-wine);
+    background:#fff;
+    color:var(--gs-wine);
+    border-radius:8px;
+    padding:6px 12px;
+    cursor:pointer;
+}
+#adv-gallstones-blog button.gs-chip[aria-pressed="true"]{ background:var(--gs-wine); color:#fff; }
+#adv-gallstones-blog button.gs-chip:focus-visible,
+#adv-gallstones-blog a:focus-visible,
+#adv-gallstones-blog summary:focus-visible{ outline:3px solid var(--gs-gold); outline-offset:4px; }
+#adv-gallstones-blog .gs-stage{ position:relative; overflow:hidden; border-radius:22px; }
+#adv-gallstones-blog .gs-tag{
+    position:absolute;
+    bottom:14px;
+    left:14px;
+    background:#fff;
+    color:var(--gs-wine);
+    padding:6px 14px;
+    border-radius:24px;
+    font-weight:700;
+    font-size:14px;
+}
+#adv-gallstones-blog .gs-flow-pair{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+#adv-gallstones-blog .gs-flow-pair > div{ background:#fdf3ea; padding:16px; border-radius:14px; transition:opacity .35s; }
+#adv-gallstones-blog .gs-flow-pair .gs-blocked{ background:#fff0eb; }
+#adv-gallstones-blog .gs-flow-pair strong{ color:var(--gs-ink); }
+#adv-gallstones-blog .gs-flow-pair small{ color:var(--gs-muted); }
+#adv-gallstones-blog .gs-track{
+    position:relative;
+    height:16px;
+    margin:12px 0;
+    background:#f3dfb4;
+    border-radius:20px;
+    overflow:hidden;
+}
+#adv-gallstones-blog .gs-track i{
+    position:absolute;
+    top:4px;
+    left:0;
+    width:100%;
+    height:8px;
+    background:repeating-linear-gradient(90deg,#b8891f 0 14px,transparent 14px 24px);
+    animation:gsBile 1.2s linear infinite;
+}
+#adv-gallstones-blog .gs-track.is-blocked i{ width:53%; }
+#adv-gallstones-blog .gs-track.is-blocked b{
+    position:absolute;
+    left:53%;
+    top:0;
+    width:17px;
+    height:17px;
+    border-radius:50%;
+    background:#b77826;
+    border:2px solid #80501a;
+    animation:gsStone 2s ease-in-out infinite;
+}
+@keyframes gsBile{ to{ background-position:48px 0; } }
+@keyframes gsStone{ 50%{ box-shadow:0 0 0 5px rgba(185,45,60,.25); } }
+#adv-gallstones-blog .gs-focus-normal .gs-blocked,
+#adv-gallstones-blog .gs-focus-blocked .gs-normal{ opacity:.22; }
+#adv-gallstones-blog.gs-paused .gs-track i,
+#adv-gallstones-blog.gs-paused .gs-track b{ animation-play-state:paused; }
+#adv-gallstones-blog .gs-explain{
+    margin:12px 0 0;
+    padding:18px 20px;
+    min-height:70px;
+    background:#fdf1ea;
+    border-radius:14px;
+    max-width:none;
+}
+
+/* myth vs fact */
+#adv-gallstones-blog .gs-myth{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px; }
+#adv-gallstones-blog .gs-myth > div{ padding:24px; border-radius:18px; color:var(--gs-body); }
+#adv-gallstones-blog .gs-myth .is-myth{ background:#fbe9e9; border:1px solid #f0c9cf; }
+#adv-gallstones-blog .gs-myth .is-fact{ background:#fff5e3; border:1px solid #ecd6a3; }
+#adv-gallstones-blog .gs-myth b{
+    display:block;
+    font-family:var(--adv-font-head,'Outfit',sans-serif);
+    font-size:23px;
+    margin-bottom:6px;
+}
+#adv-gallstones-blog .gs-myth .is-myth b{ color:var(--gs-wine); }
+#adv-gallstones-blog .gs-myth .is-fact b{ color:#7a5200; }
+
+/* FAQ */
+#adv-gallstones-blog details{
+    background:#fff;
+    border:1px solid #e8dfe0;
+    border-radius:14px;
+    padding:18px;
+    margin:10px 0;
+}
+#adv-gallstones-blog summary{
+    cursor:pointer;
+    font-weight:700;
+    font-size:18px;
+    color:var(--gs-wine);
+}
+#adv-gallstones-blog details p{ margin:12px 0 0; }
+
+/* CTA */
+#adv-gallstones-blog .gs-cta{
+    margin:40px 0;
+    padding:40px;
+    border-radius:20px;
+    background:linear-gradient(130deg,#52102a,var(--gs-wine) 60%,#a8304a);
+}
+#adv-gallstones-blog .gs-cta h2,
+#adv-gallstones-blog .gs-cta p,
+#adv-gallstones-blog .gs-cta a{ color:#fff; }
+#adv-gallstones-blog .gs-cta .gs-btn{ background:#fff; color:var(--gs-wine); }
+#adv-gallstones-blog .gs-refs{ padding-bottom:70px; border-bottom:0; }
+#adv-gallstones-blog .gs-refs small{ color:var(--gs-muted); }
+
+@media(max-width:900px){
+    #adv-gallstones-blog .gs-split,
+    #adv-gallstones-blog .gs-cards{ grid-template-columns:1fr; }
+}
+@media(max-width:700px){
+    #adv-gallstones-blog .gs-hero{ padding:40px 0; }
+    #adv-gallstones-blog .gs-statband,
+    #adv-gallstones-blog .gs-myth{ grid-template-columns:1fr; }
+    #adv-gallstones-blog .gs-statband div{ padding:15px; }
+    #adv-gallstones-blog .gs-visual{ padding:10px; }
+    #adv-gallstones-blog .gs-jump{ position:static; }
+    #adv-gallstones-blog .gs-cta{ padding:24px; }
+    #adv-gallstones-blog .gs-section{ padding:34px 0; }
+}
+@media(max-width:550px){
+    #adv-gallstones-blog .gs-flow-pair{ grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce){
+    #adv-gallstones-blog *{ animation:none !important; transition:none !important; }
+}
 </style>
 </head>
 
@@ -3041,6 +3432,166 @@ your treating team and arrange transport when advised.
 </div>
 
 
+<!-- =====================================================
+GALLSTONES GUIDE
+===================================================== -->
+
+<article id="adv-gallstones-blog" aria-labelledby="gs-title">
+
+<div class="gs-hero" id="gallstones">
+<div class="gs-wrap gs-split">
+<div>
+<div class="gs-eyebrow">General surgery · Patient education</div>
+<h1 id="gs-title">Gallstones: A Small Stone That Can Cause <em>Big Problems.</em></h1>
+<p>Pain beneath your right ribs after a meal? A tiny stone in your gallbladder could be one possible explanation. Learn how gallstones form, how doctors identify them and when treatment may help.</p>
+<a class="gs-btn" href="#gs-symptoms">Understand the symptoms ↓</a>
+<p class="gs-readnote">Patient guide · General Surgery · Baruipur</p>
+</div>
+<figure>
+<img class="gs-photo" src="images/vlog/gallstones-gallbladder.webp" alt="Realistic medical illustration of gallstones inside the gallbladder below the liver" width="1280" height="960" decoding="async" loading="lazy">
+<figcaption>Image 1 · Gallstones inside the gallbladder. AI-generated medical illustration.</figcaption>
+</figure>
+</div>
+</div>
+
+<nav class="gs-jump" aria-label="Gallstones article sections">
+<div class="gs-wrap">
+<a href="#gs-what">What are gallstones?</a>
+<a href="#gs-symptoms">Symptoms</a>
+<a href="#gs-diagnosis">Diagnosis</a>
+<a href="#gs-treatment">Treatment</a>
+<a href="#gs-faq">FAQs</a>
+</div>
+</nav>
+
+<div class="gs-wrap">
+
+<div class="gs-statband">
+<div><b>Small stones</b>Hardened deposits in bile</div>
+<div><b>Often silent</b>Some people have no symptoms</div>
+<div><b>Treatable</b>Care depends on symptoms and tests</div>
+</div>
+
+<section class="gs-section" id="gs-what">
+<span class="gs-kicker">01 / Understand the anatomy</span>
+<h2>What are gallstones?</h2>
+<p>The gallbladder is a small pouch beneath the liver that stores bile, a fluid that helps digest fats. Gallstones are hardened deposits that develop from substances in bile, such as cholesterol or bilirubin. Some remain harmless; others obstruct the passage of bile.</p>
+<div class="gs-visual">
+<div class="gs-chips" aria-label="Bile flow comparison">
+<button class="gs-chip" type="button" data-gs-focus="both" aria-pressed="true">Compare both</button>
+<button class="gs-chip" type="button" data-gs-focus="normal" aria-pressed="false">Normal flow</button>
+<button class="gs-chip" type="button" data-gs-focus="blocked" aria-pressed="false">Blocked flow</button>
+</div>
+<figure>
+<div id="gsFlow">
+<div class="gs-stage">
+<img class="gs-photo" src="images/vlog/gallstones-obstruction.webp" alt="Realistic close-up illustration of a gallstone obstructing the gallbladder outlet" width="1280" height="960" decoding="async" loading="lazy">
+<span class="gs-tag">Gallstone obstruction</span>
+</div>
+<div class="gs-flow-pair">
+<div class="gs-normal"><strong>Normal bile flow</strong><div class="gs-track"><i></i></div><small>Bile can leave the gallbladder.</small></div>
+<div class="gs-blocked"><strong>Blocked bile flow</strong><div class="gs-track is-blocked"><i></i><b></b></div><small>A stone obstructs the outlet.</small></div>
+</div>
+</div>
+<figcaption>Image 2 · Gallstone obstruction with an animated conceptual flow comparison. AI-generated illustration.</figcaption>
+</figure>
+<button class="gs-chip" id="gsMotion" type="button" aria-pressed="false">Pause animation</button>
+<p class="gs-explain" id="gsExplain" aria-live="polite">Compare the normal flow and blocked flow indicators below the image.</p>
+</div>
+</section>
+
+<section class="gs-section" id="gs-symptoms">
+<span class="gs-kicker">02 / Recognise the signs</span>
+<h2>What symptoms should you look out for?</h2>
+<div class="gs-cards">
+<div class="gs-tile"><strong>01 · Upper abdominal pain</strong>Sudden pain on the upper right or centre of the abdomen.</div>
+<div class="gs-tile"><strong>02 · Pain after meals</strong>Discomfort may occur after a heavy meal and may spread to the back or right shoulder.</div>
+<div class="gs-tile"><strong>03 · Nausea</strong>Some attacks are accompanied by nausea or vomiting.</div>
+</div>
+<p>These symptoms can have other causes too. A medical assessment is needed to confirm the diagnosis.</p>
+<div class="gs-alert">
+<h2>When is it urgent?</h2>
+<p>Seek immediate medical care for sudden severe abdominal pain, pain lasting several hours, fever or chills, yellow skin or eyes, or persistent vomiting. A blockage can cause infection or inflammation, including pancreatitis.</p>
+<a href="tel:+919211221553">Advitya emergency contact: +91 9211221553</a>
+</div>
+</section>
+
+<section class="gs-section">
+<h2>Who is more likely to develop gallstones?</h2>
+<p>Risk can be higher with increasing age, a family history of gallstones, obesity, pregnancy or rapid weight loss. Gallstones can occur even without these factors.</p>
+</section>
+
+<section class="gs-section" id="gs-diagnosis">
+<span class="gs-kicker">03 / From symptoms to answers</span>
+<h2>How are gallstones diagnosed?</h2>
+<div class="gs-cards">
+<div class="gs-tile"><span class="gs-step">STEP 01</span><h3>Medical assessment</h3>Discuss the location, timing and duration of pain with your doctor.</div>
+<div class="gs-tile"><span class="gs-step">STEP 02</span><h3>Ultrasound</h3>Usually the first imaging test to detect gallbladder stones.</div>
+<div class="gs-tile"><span class="gs-step">STEP 03</span><h3>Additional tests</h3>Blood tests and sometimes MRCP or other imaging help assess complications.</div>
+</div>
+</section>
+
+<section class="gs-section" id="gs-treatment">
+<span class="gs-kicker">04 / Explore treatment</span>
+<div class="gs-split">
+<div>
+<h2>Do all gallstones need surgery?</h2>
+<p>No. Stones that cause no symptoms often need no treatment. For recurring symptoms or certain complications, your surgeon may recommend removing the gallbladder.</p>
+<h3>Laparoscopic gallbladder surgery</h3>
+<p>This operation uses a camera and instruments inserted through small abdominal cuts. Some patients require open surgery instead. Recovery and risks vary by individual.</p>
+<h3>What about ERCP?</h3>
+<p>ERCP may be used to remove stones lodged in the common bile duct. It is different from gallbladder removal.</p>
+</div>
+<figure>
+<img class="gs-photo" src="images/vlog/gallstones-laparoscopic-surgery.webp" alt="Illustrative operating-room scene showing laparoscopic gallbladder surgery" width="1280" height="960" decoding="async" loading="lazy">
+<figcaption>Image 3 · AI-generated illustrative surgery scene, not an actual Advitya hospital or patient photograph.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="gs-section">
+<h2>Can lifestyle changes help?</h2>
+<p>Maintain a healthy weight, avoid crash diets, eat balanced meals with fibre and stay physically active. If particular foods trigger symptoms, discuss dietary adjustments with your doctor. Diet is not a reliable way to dissolve existing gallstones.</p>
+</section>
+
+<section class="gs-section">
+<span class="gs-kicker">05 / Separate fact from fiction</span>
+<h2>Myth vs. fact</h2>
+<div class="gs-myth">
+<div class="is-myth"><b>Myth</b>Every gallstone must be removed immediately.</div>
+<div class="is-fact"><b>Fact</b>Silent gallstones often need no treatment. A doctor can assess symptoms and complications.</div>
+<div class="is-myth"><b>Myth</b>A special diet can reliably dissolve gallstones.</div>
+<div class="is-fact"><b>Fact</b>Diet may help manage triggers, but it is not a reliable way to dissolve existing stones.</div>
+</div>
+</section>
+
+<section class="gs-section" id="gs-faq">
+<span class="gs-kicker">06 / Your questions, answered</span>
+<h2>Frequently asked questions</h2>
+<details><summary>Can gallstones go away without surgery?</summary><p>Some cause no symptoms and need no intervention. Medicines to dissolve certain stones are used only in selected circumstances.</p></details>
+<details><summary>Can I live without my gallbladder?</summary><p>Yes. The liver continues to make bile after surgery. Some people experience changes in digestion, especially early in recovery.</p></details>
+<details><summary>Can gallstones feel like acidity?</summary><p>Some symptoms overlap with other digestive problems. Pain pattern and medical tests help distinguish the causes.</p></details>
+<details><summary>When should I consult a surgeon?</summary><p>If you have repeated abdominal pain or gallstones identified on imaging, arrange a medical consultation. Severe pain or fever or jaundice needs urgent evaluation.</p></details>
+<details><summary>Where can I seek gallstone consultation in Baruipur?</summary><p>Contact Advitya Healthcares at Advitya Hospital, Puratan Bazar, Baruipur, to discuss a general surgery appointment and available treatment options.</p></details>
+</section>
+
+<div class="gs-cta">
+<h2>Take the next step towards better digestive health</h2>
+<p>For a gallstone consultation in Baruipur, contact Advitya Healthcares.</p>
+<p><a class="gs-btn" href="tel:+919211221552">Call +91 9211221552</a></p>
+<a href="https://www.advityahealthcares.com">Visit our website</a>
+</div>
+
+<section class="gs-section gs-refs">
+<h2>Medical references</h2>
+<p><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/" target="_blank" rel="noopener noreferrer">NIDDK: Gallstones</a> · <a href="https://www.nhs.uk/conditions/gallstones/" target="_blank" rel="noopener noreferrer">NHS: Gallstones</a></p>
+<small>This article is for general education, not individual diagnosis or treatment.</small>
+</section>
+
+</div>
+</article>
+
+
     </main>
 
     <footer class="hv-footer">
@@ -3281,6 +3832,54 @@ item=>{
 
 });
 
+
+/* gallstones guide: bile-flow chips + pause button */
+
+(function () {
+    var root = document.getElementById("adv-gallstones-blog");
+    if (!root) return;
+
+    /* the jump links stick just under the fixed site header,
+       which shrinks once the utility bar folds away */
+    var head = document.getElementById("hvHead");
+    var setTop = function () {
+        if (head) root.style.setProperty("--gs-top", Math.round(head.getBoundingClientRect().bottom) + "px");
+    };
+    setTop();
+    window.addEventListener("scroll", setTop, { passive: true });
+    window.addEventListener("resize", setTop);
+    if (head) head.addEventListener("transitionend", setTop);
+
+    var motion = document.getElementById("gsMotion");
+    if (motion) {
+        motion.addEventListener("click", function () {
+            var paused = root.classList.toggle("gs-paused");
+            motion.setAttribute("aria-pressed", String(paused));
+            motion.textContent = paused ? "Play animation" : "Pause animation";
+        });
+    }
+
+    var flow = document.getElementById("gsFlow");
+    var explain = document.getElementById("gsExplain");
+    var text = {
+        both: "Compare the normal flow and blocked flow indicators below the image.",
+        normal: "Normal flow: stored bile can leave the gallbladder and enter the bile ducts.",
+        blocked: "Blocked flow: a stone can obstruct the outlet, causing pain and sometimes inflammation."
+    };
+    var chips = root.querySelectorAll("[data-gs-focus]");
+    chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+            var focus = chip.getAttribute("data-gs-focus");
+            chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+            if (flow) {
+                flow.classList.remove("gs-focus-normal", "gs-focus-blocked");
+                if (focus !== "both") flow.classList.add("gs-focus-" + focus);
+            }
+            if (explain) explain.textContent = text[focus];
+        });
+    });
+})();
+
 </script>
 
 
@@ -3337,6 +3936,30 @@ FAQ SCHEMA
      "acceptedAnswer":{
        "@type":"Answer",
        "text":"If sedation is used, patients generally should not drive afterward and should follow their medical team's discharge instructions."
+     }
+   },
+   {
+     "@type":"Question",
+     "name":"Can gallstones go away without surgery?",
+     "acceptedAnswer":{
+       "@type":"Answer",
+       "text":"Some cause no symptoms and need no intervention. Medicines to dissolve certain stones are used only in selected circumstances."
+     }
+   },
+   {
+     "@type":"Question",
+     "name":"Can I live without my gallbladder?",
+     "acceptedAnswer":{
+       "@type":"Answer",
+       "text":"Yes. The liver continues to make bile after surgery. Some people experience changes in digestion, especially early in recovery."
+     }
+   },
+   {
+     "@type":"Question",
+     "name":"When should I consult a surgeon about gallstones?",
+     "acceptedAnswer":{
+       "@type":"Answer",
+       "text":"If you have repeated abdominal pain or gallstones identified on imaging, arrange a medical consultation. Severe pain or fever or jaundice needs urgent evaluation."
      }
    }
  ]
