@@ -18,14 +18,18 @@
    same optical weight in the bar that the Advitya mark has.
    =================================================================== */
 
-.logo-pcare img {
+/* `.navbar .logo.logo-pcare`, not `.logo-pcare`: related-diseases.html links
+   this file before responsive.css, and the plain selector lost to
+   `.logo img` there — the wordmark was squeezed into the square Advitya box
+   and showed 58px wide on a phone. This form wins in either link order. */
+.navbar .logo.logo-pcare img {
     width: 250px;
     height: auto;
     max-width: 100%;
 }
 
 /* the bar tightens on scroll; the mark comes with it */
-.navbar.scrolled .logo-pcare img {
+.navbar.scrolled .logo.logo-pcare img {
     width: 215px;
     height: auto;
 }
@@ -35,8 +39,8 @@
    the header does in erp-nav.css. */
 @media (max-width: 1200px) {
 
-    .logo-pcare img,
-    .navbar.scrolled .logo-pcare img {
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
         width: 175px;
         height: auto;
     }
@@ -46,8 +50,8 @@
    earnest, so the mark steps down ahead of the phone breakpoints. */
 @media (max-width: 600px) {
 
-    .logo-pcare img,
-    .navbar.scrolled .logo-pcare img {
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
         width: 150px;
         height: auto;
     }
@@ -60,8 +64,8 @@
    it, with the hamburger pushed 15px past the right edge. */
 @media (max-width: 480px) {
 
-    .logo-pcare img,
-    .navbar.scrolled .logo-pcare img {
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
         width: 132px;
         height: auto;
     }
@@ -69,8 +73,8 @@
 
 @media (max-width: 404px) {
 
-    .logo-pcare img,
-    .navbar.scrolled .logo-pcare img {
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
         width: 112px;
         height: auto;
     }
@@ -82,8 +86,8 @@
    the hamburger 2px off the edge. */
 @media (max-width: 330px) {
 
-    .logo-pcare img,
-    .navbar.scrolled .logo-pcare img {
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
         width: 86px;
         height: auto;
     }
@@ -91,8 +95,8 @@
 
 @media (max-width: 260px) {
 
-    .logo-pcare img,
-    .navbar.scrolled .logo-pcare img {
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
         width: 84px;
         height: auto;
     }
@@ -100,36 +104,50 @@
 
 
 /* ===================================================================
-   Menu typography — these four pages only.
+   Desktop bar — the full site menu.
 
-   The PancreaCare header carries five top-level items (Home, About Us,
-   Related Disease, What We Do, Contact) where the main site header
-   carries eleven or twelve. Measured at 17px with a 28px gap: these
-   pages finish 24px clear of the container at 1366, 1440, 1621 and
-   1920, while faqs/blogs/about/clinical-services blow past the edge by
-   200-300px at the same settings. So the larger type lives here, and
-   the shared header in style.css stays at the size that fits everywhere.
+   These pages used to carry a five-item PancreaCare menu and set its
+   labels to 17px with a 28px gap. They now carry the same twelve-item
+   menu as every other page, and at 17px that row ran 700px past the bar
+   (and on related-diseases.html, where this file loads before
+   responsive.css, only the four dropdown labels took the 17px, so the row
+   sat on two baselines). The override is gone: label size, gap and
+   padding all come from the shared rules in responsive.css.
 
-   Scoped by direct child on purpose: `.nav-links a` would also catch the
-   links inside the Related Disease panel and widen it.
+   Those shared rules are fitted against the Advitya mark's box — 132px
+   wide up to 1500, 153px above — with nothing to spare until about 1600.
+   So the wordmark takes exactly that width, plus the room the bar really
+   has left on wider screens. Height stays `auto`: no stretch, no crop.
+
+   `.navbar .logo.logo-pcare` is deliberate: it has to win over
+   `.navbar.scrolled .logo img` in responsive.css whichever of the two
+   files a page happens to link last.
    =================================================================== */
+@media (min-width: 1201px) {
 
-.nav-links {
-    gap: 28px;
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
+        width: 132px;
+        height: auto;
+        max-width: none;
+        object-fit: contain;
+    }
 }
 
-.nav-links > a,
-.nav-links > .dropdown > .dropbtn {
-    font-size: 17px;
-    letter-spacing: 0.3px;
+@media (min-width: 1501px) {
+
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
+        width: 153px;
+    }
 }
 
-/* The drawer keeps its own size (1.1rem) and its own vertical rhythm from
-   style.css; it only picks up the tracking so the two states match. */
-@media (max-width: 1200px) {
+/* Measured: the shared bar has under 10px free at 1700 and 55px at 1900,
+   so the wordmark only grows once the screen is 1900 wide. */
+@media (min-width: 1900px) {
 
-    .nav-links.open > a,
-    .nav-links.open .dropbtn {
-        letter-spacing: 0.3px;
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
+        width: 200px;
     }
 }
