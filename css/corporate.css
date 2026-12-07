@@ -1817,9 +1817,12 @@ article.dept-card .dept-cta {
     color: var(--adv-white);
 }
 
+/* min(310px, 100%): on a 320px phone the column is only 272px wide, and a
+   fixed 310px minimum pushed every card 38px past it (the page scrolled
+   sideways). The card now takes the column when the column is narrower. */
 .doc-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
     gap: var(--adv-gap);
     align-items: stretch;
 }

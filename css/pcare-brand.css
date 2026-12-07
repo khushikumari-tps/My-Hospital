@@ -134,6 +134,17 @@
     }
 }
 
+/* 1201-1399: the bar also carries the Locations button here (a round icon,
+   then from 1280px the labelled pill), and gives it room partly by
+   narrowing the mark (see the end of responsive.css). */
+@media (min-width: 1201px) and (max-width: 1399px) {
+
+    .navbar .logo.logo-pcare img,
+    .navbar.scrolled .logo.logo-pcare img {
+        width: 116px;
+    }
+}
+
 @media (min-width: 1501px) {
 
     .navbar .logo.logo-pcare img,

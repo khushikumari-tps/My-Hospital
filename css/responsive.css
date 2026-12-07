@@ -2209,24 +2209,18 @@ body.hv-light .logo-link {
 }
 
 /* Locations button by width, answering the older bands above in one place:
-   hidden where the bar is fullest (1201 to 1299px), a round icon up to
-   1359px, then always the labelled "Our Locations" pill: a compact one on
-   laptops, the standard one from 1700px. The label stays in the markup at
-   zero size on the icon, so screen readers still announce it. */
-@media (min-width: 1201px) and (max-width: 1299px) {
-    .location-btn,
-    body.hv-light .location-btn {
-        display: none;
-    }
-}
-
-@media (min-width: 1300px) and (max-width: 1359px) {
+   a round icon from 1201 to 1279px, where the twelve labels leave no room
+   for more, then always the labelled "Our Locations" pill: a small one from
+   1280px (see the last block in this file), a compact one on laptops, the
+   standard one from 1700px. The label stays in the markup at zero size on
+   the icon, so screen readers still announce it. */
+@media (min-width: 1201px) and (max-width: 1279px) {
     .location-btn,
     body.hv-light .location-btn {
         display: inline-flex;
         justify-content: center;
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         padding: 0;
         gap: 0;
         font-size: 0;
@@ -2395,16 +2389,6 @@ body.hv-light .logo-link {
     }
 }
 
-@media (min-width: 1300px) and (max-width: 1359px) {
-    .nav-links a,
-    .nav-links .dropbtn,
-    body.hv-light .nav-links>a,
-    body.hv-light .nav-links .dropbtn,
-    body.hv-light .dropbtn {
-        font-size: clamp(11.52px, calc((100vw - 452px) / 76), 12.6px);
-    }
-}
-
 /* From 1360px the Locations button carries its label, which takes about
    70px more than the round icon, so the type starts growing later. The
    menu's own gap is only a floor here: the free width is shared between the
@@ -2421,5 +2405,79 @@ body.hv-light .logo-link {
     body.hv-light .nav-links .dropbtn,
     body.hv-light .dropbtn {
         font-size: clamp(11.52px, calc((100vw - 520px) / 76), 12.6px);
+    }
+}
+
+/* ---- Room for the Locations button, 1201 to 1399px ------------------------
+   The icon used to be hidden here because the twelve labels had only 6px
+   between them at 1201px. It costs 44px (36px button, 8px gap), so the bar
+   gives that back without touching the label size: the logo box is a little
+   narrower (its height, and so the bar's height, stays the same; the mark is
+   contained, never stretched), the bar's side padding and inner gaps come
+   down, and the language pill is a little tighter. From 1280px the same
+   savings pay for the labelled pill (next block), and they run on to
+   1399px so a 1366px laptop keeps 12px between its labels.
+   `:not(.logo-pcare)`: the PancreaCare wordmark sizes itself in
+   pcare-brand.css, whichever order the two files load in. */
+@media (min-width: 1201px) and (max-width: 1399px) {
+    .navbar .logo:not(.logo-pcare) img,
+    body.hv-light .navbar .logo:not(.logo-pcare) img,
+    body.hv-light .navbar.scrolled .logo:not(.logo-pcare) img {
+        width: 116px;
+    }
+
+    .nav-container,
+    body.hv-light .nav-container {
+        padding-left: 6px;
+        padding-right: 6px;
+        gap: 8px;
+    }
+
+    .nav-actions,
+    body.hv-light .nav-actions {
+        gap: 8px;
+        margin-left: 2px;
+    }
+
+    .als-btn {
+        padding: 0 8px;
+        gap: 4px;
+    }
+}
+
+/* ---- The labelled Locations pill on small laptops, 1280 to 1359px ---------
+   A 1280px laptop and a 1366px one with a side panel open both land here,
+   and showed only the round pin. The pill is set at 11px and padded tightly
+   (about 70px wider than the pin). The menu pays for it with its gaps and,
+   at the narrow end only, half a pixel of label size: 11px at 1280px,
+   back to the usual 11.52px by about 1330px. The labels then share the
+   free width, at least 8.5px apart. The menu's own gap is only a floor. */
+@media (min-width: 1280px) and (max-width: 1359px) {
+    .location-btn,
+    body.hv-light .location-btn {
+        display: inline-flex;
+        justify-content: center;
+        width: auto;
+        height: 36px;
+        padding: 0 8px;
+        gap: 5px;
+        font-size: 11px;
+    }
+
+    .location-btn i {
+        font-size: 11px;
+    }
+
+    .nav-links,
+    body.hv-light .nav-links {
+        gap: 6px;
+    }
+
+    .nav-links a,
+    .nav-links .dropbtn,
+    body.hv-light .nav-links>a,
+    body.hv-light .nav-links .dropbtn,
+    body.hv-light .dropbtn {
+        font-size: clamp(11px, calc((100vw - 449px) / 76), 11.52px);
     }
 }

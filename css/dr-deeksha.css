@@ -6081,3 +6081,112 @@ body.dk .dk-appt-card.is-lead .dk-tag {
     color: #F4DC9A;
     background: rgba(255, 255, 255, .16);
 }
+
+/* ===================================================================
+   Header bar, 981px and up.
+   The section menu is a flex item, and a flex item will not shrink below
+   its content unless told to, so on a 1024 to 1322px screen the menu kept
+   its full width and pushed "Contact Me" past the right edge of the page;
+   on wider screens the button sat about 40px outside the page column.
+   The menu may now shrink (its pill strip already scrolls sideways), and
+   the bar is sized so that all six sections and the button show in full:
+     981-1079   the menu takes its own row under the name, as it already
+                does below 981 (one row cannot hold it here)
+     1080-1500  one row, one step tighter
+     1501 up    one row, links a little closer together
+   =================================================================== */
+@media (min-width: 981px) {
+    .dk-nav {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    body.dk .dk-nav ul {
+        gap: 0;
+    }
+}
+
+@media (min-width: 981px) and (max-width: 1079px) {
+    .dk-head-in {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 10px;
+    }
+
+    .dk-nav {
+        order: 3;
+        width: 100%;
+    }
+
+    html {
+        scroll-padding-top: 150px;
+    }
+}
+
+@media (min-width: 1080px) and (max-width: 1500px) {
+    .dk-head-in {
+        gap: 12px;
+    }
+
+    body.dk .dk-brand span {
+        font-size: 1.12rem;
+    }
+
+    body.dk .dk-nav ul {
+        padding: 4px;
+    }
+
+    body.dk .dk-nav a {
+        padding: 8px 10px;
+        font-size: .84rem;
+    }
+
+    body.dk .dk-contact-btn {
+        padding: 10px 16px;
+        font-size: .84rem;
+    }
+}
+
+@media (min-width: 1501px) {
+    body.dk .dk-nav a {
+        padding: 9px 12px;
+    }
+}
+
+/* ===================================================================
+   Two cards that ran past the page edge (the page clips sideways
+   overflow, so their right side was simply cut off):
+   - Experience timeline on a 320px phone: the dates do not wrap, and
+     "September 2023 — February 2024" is wider than the card's text column
+     there, so the single grid track grew to fit it and every card ran 38px
+     past the column. The track now keeps to the column and the date may
+     break onto a second line on the narrowest phones.
+   - Reviewer card, 901 to 1040px: the description column is sized to its
+     text (708px), which left the journals list 80-170px and pushed each
+     chip out of it. The card stacks there, as it already does below 901.
+   =================================================================== */
+.dk-timeline {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 380px) {
+    .dk-tl-when {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 1040px) {
+    .dk-role-span {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Panel headings on the narrowest phones: "Paper & Poster Presentations"
+   plus its "21 presentations" count is wider than a 320px card, so the
+   count ran 4px past it. Below 400px the count may take its own line. */
+@media (max-width: 400px) {
+    .dk-panel > h3 {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+}
