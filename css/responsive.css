@@ -2209,9 +2209,10 @@ body.hv-light .logo-link {
 }
 
 /* Locations button by width, answering the older bands above in one place:
-   hidden where the bar is fullest, a round icon on laptops, the small
-   labelled pill from 1700px. The label stays in the markup at zero size on
-   the icon, so screen readers still announce it. */
+   hidden where the bar is fullest (1201 to 1299px), a round icon up to
+   1359px, then always the labelled "Our Locations" pill: a compact one on
+   laptops, the standard one from 1700px. The label stays in the markup at
+   zero size on the icon, so screen readers still announce it. */
 @media (min-width: 1201px) and (max-width: 1299px) {
     .location-btn,
     body.hv-light .location-btn {
@@ -2219,7 +2220,7 @@ body.hv-light .logo-link {
     }
 }
 
-@media (min-width: 1300px) and (max-width: 1699px) {
+@media (min-width: 1300px) and (max-width: 1359px) {
     .location-btn,
     body.hv-light .location-btn {
         display: inline-flex;
@@ -2233,6 +2234,31 @@ body.hv-light .logo-link {
 
     .location-btn i {
         font-size: .92rem;
+    }
+}
+
+/* Laptops: the pill with its label, set as tall as the language pill beside
+   it and a little closer to it, so the pair costs the menu as little width
+   as it can. */
+@media (min-width: 1360px) and (max-width: 1699px) {
+    .location-btn,
+    body.hv-light .location-btn {
+        display: inline-flex;
+        justify-content: center;
+        width: auto;
+        height: 36px;
+        padding: 0 .6rem;
+        gap: .35rem;
+        font-size: .74rem;
+    }
+
+    .location-btn i {
+        font-size: .74rem;
+    }
+
+    .nav-actions,
+    body.hv-light .nav-actions {
+        gap: 8px;
     }
 }
 
@@ -2305,5 +2331,95 @@ body.hv-light .logo-link {
     .nav-links,
     body.hv-light .nav-links {
         margin-right: 1.1rem;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   Desktop bar: every top-level item on one text line.
+   A plain link was a block box while a link with a dropdown was an inline
+   box inside its wrapper, so the wrapper's taller line box set the dropdown
+   labels about 1 to 2px lower than their neighbours. The dropdown label is
+   now the same block box as a plain link, and no label can wrap.
+   The wrapper itself is left alone on purpose: its panel is absolutely
+   positioned with no `top`, so it hangs from the wrapper's normal flow. A
+   flex wrapper would centre the panel over the bar instead.
+   The burger menu takes over at 1200px and below, so this stops there.
+   --------------------------------------------------------------------- */
+@media (min-width: 1201px) {
+    .nav-links,
+    body.hv-light .nav-links {
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .nav-links > a,
+    .nav-links > .dropdown > .dropbtn,
+    body.hv-light .nav-links > a,
+    body.hv-light .nav-links > .dropdown > .dropbtn {
+        display: block;
+        line-height: 1.6;
+        white-space: nowrap;
+    }
+}
+
+/* Laptops, 1201 to 1535px wide (a 1280px screen is about 1265px once the
+   scrollbar is taken out). The twelve labels were packed 3 to 5px apart at
+   the narrow end and set at 11.5px across the range, while 50 to 100px sat
+   empty before the language pill: three margins in a row (the menu's, the
+   bar's gap and the buttons').
+   Here the menu takes the free width and shares it between the labels, and
+   those margins come down to one 10px gap. The menu is a shrinkable flex
+   box, so it cannot run under the pill however narrow the bar gets.
+   From 1300px the spare width goes to the type instead of to wider gaps:
+   the labels grow with the window up to 12.6px, the size the bar already
+   uses from 1536px, so there is no jump at either end. Measured every 15px
+   across the range: one row, at least 6px between labels at 1201 and 9px
+   or more from 1250 up. */
+@media (min-width: 1201px) and (max-width: 1535px) {
+    .nav-container,
+    body.hv-light .nav-container {
+        gap: 10px;
+    }
+
+    .nav-links,
+    body.hv-light .nav-links {
+        flex: 1 1 auto;
+        justify-content: space-between;
+        min-width: 0;
+        margin-inline: 4px 0;
+    }
+
+    .nav-actions,
+    body.hv-light .nav-actions {
+        margin-left: 6px;
+    }
+}
+
+@media (min-width: 1300px) and (max-width: 1359px) {
+    .nav-links a,
+    .nav-links .dropbtn,
+    body.hv-light .nav-links>a,
+    body.hv-light .nav-links .dropbtn,
+    body.hv-light .dropbtn {
+        font-size: clamp(11.52px, calc((100vw - 452px) / 76), 12.6px);
+    }
+}
+
+/* From 1360px the Locations button carries its label, which takes about
+   70px more than the round icon, so the type starts growing later. The
+   menu's own gap is only a floor here: the free width is shared between the
+   labels, about 8px apart at 1360px and 11px from 1400px. */
+@media (min-width: 1360px) and (max-width: 1535px) {
+    .nav-links,
+    body.hv-light .nav-links {
+        gap: 6px;
+    }
+
+    .nav-links a,
+    .nav-links .dropbtn,
+    body.hv-light .nav-links>a,
+    body.hv-light .nav-links .dropbtn,
+    body.hv-light .dropbtn {
+        font-size: clamp(11.52px, calc((100vw - 520px) / 76), 12.6px);
     }
 }
