@@ -1,0 +1,401 @@
+/* ===================================================================
+   locality-doctors.css — the doctors section on every locality page
+   (locations/*.html), written by tools/locality_doctors.py.
+
+   Simple and quiet: a heading with a link to the doctors page,
+   Dr. Deeksha Kapoor's profile beside her portrait, a thin rule, then
+   ten consultants as photo, name and speciality. No panels, patterns or
+   heavy shadows: white space, hairlines and the photos carry it.
+   Everything is scoped to .ld-sec with the ld- prefix, so the page's own
+   skin cannot reach in. Site theme only: crimson accents on white and a
+   warm ivory, Outfit headings, Inter text.
+   =================================================================== */
+
+.ld-sec {
+    --ld-ink: var(--adv-ink);
+    --ld-body: var(--adv-ink-body);
+    --ld-muted: var(--adv-ink-muted);
+    --ld-brand: var(--adv-crimson-700);
+    --ld-line: rgba(36, 26, 27, .1);
+    --ld-ground: linear-gradient(180deg, #FCF6F2 0%, #F6E7DF 100%);
+    padding-block: clamp(64px, 8vw, 112px);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBF7F4 100%);
+    font-family: var(--adv-font-sans);
+    color: var(--ld-ink);
+}
+
+.ld-sec *,
+.ld-sec *::before,
+.ld-sec *::after {
+    box-sizing: border-box;
+}
+
+.ld-sec .ld-wrap {
+    width: min(100% - 48px, 1120px);
+    margin-inline: auto;
+}
+
+/* ---------- heading ---------- */
+.ld-sec .ld-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+}
+
+.ld-sec .ld-head > div {
+    max-width: 720px;
+}
+
+.ld-sec .ld-eyebrow,
+.ld-sec .ld-lead-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    font-size: .74rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ld-brand);
+}
+
+.ld-sec .ld-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ld-brand);
+}
+
+.ld-sec .ld-h2 {
+    margin: 0;
+    font-family: var(--adv-font-head);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    text-transform: none;
+    color: var(--ld-ink);
+}
+
+.ld-sec .ld-sub {
+    margin: 14px 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ld-body);
+}
+
+/* the way to every doctor: a quiet outlined button */
+.ld-sec .ld-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid var(--ld-brand);
+    border-radius: 10px;
+    font: 600 .92rem var(--adv-font-head);
+    color: var(--ld-brand);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .25s ease, color .25s ease;
+}
+
+.ld-sec .ld-all i,
+.ld-sec .ld-link i {
+    font-size: .78rem;
+    transition: transform .25s var(--adv-ease);
+}
+
+.ld-sec .ld-all:hover {
+    background: var(--ld-brand);
+    color: #fff;
+}
+
+.ld-sec .ld-all:hover i,
+.ld-sec .ld-link:hover i {
+    transform: translateX(3px);
+}
+
+/* ---------- Dr. Deeksha Kapoor ---------- */
+.ld-sec .ld-lead {
+    display: grid;
+    grid-template-columns: minmax(260px, 400px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+    margin-top: clamp(40px, 5vw, 64px);
+}
+
+.ld-sec .ld-lead-ph {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 8 / 9;
+    border-radius: 22px;
+    background: var(--ld-ground);
+}
+
+/* the cut-out stands on the foot of its frame */
+.ld-sec .ld-lead-ph img {
+    position: absolute;
+    left: 5%;
+    bottom: 0;
+    width: 90%;
+    max-width: none;
+    height: 93%;
+    object-fit: contain;
+    object-position: 50% 100%;
+}
+
+.ld-sec .ld-lead-tag {
+    margin-bottom: 12px;
+}
+
+.ld-sec .ld-lead h3 {
+    margin: 0;
+    font-family: var(--adv-font-head);
+    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--ld-ink);
+}
+
+.ld-sec .ld-lead-role {
+    margin: 10px 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ld-muted);
+}
+
+.ld-sec .ld-lead-text {
+    max-width: 520px;
+    margin: 20px 0 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ld-body);
+}
+
+.ld-sec .ld-lead-creds {
+    max-width: 560px;
+    margin: 24px 0 0;
+    padding: 0;
+    border-bottom: 1px solid var(--ld-line);
+    list-style: none;
+}
+
+.ld-sec .ld-lead-creds li {
+    margin: 0;
+    padding: 13px 0;
+    border-top: 1px solid var(--ld-line);
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ld-ink);
+}
+
+.ld-sec .ld-lead-creds li::before {
+    content: none;
+}
+
+.ld-sec .ld-lead-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 30px;
+}
+
+.ld-sec .ld-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 28px;
+    border-radius: 10px;
+    background: var(--ld-brand);
+    font: 600 .95rem var(--adv-font-head);
+    color: #fff;
+    text-decoration: none;
+    transition: background .25s ease;
+}
+
+.ld-sec .ld-btn:hover {
+    background: var(--adv-crimson-800);
+    color: #fff;
+}
+
+.ld-sec .ld-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 4px;
+    border-bottom: 1.5px solid rgba(142, 27, 46, .3);
+    font: 600 .95rem var(--adv-font-head);
+    color: var(--ld-brand);
+    text-decoration: none;
+    transition: border-color .25s ease;
+}
+
+.ld-sec .ld-link:hover {
+    border-color: var(--ld-brand);
+    color: var(--ld-brand);
+}
+
+/* ---------- a thin rule with a label, between her and the team ---------- */
+.ld-sec .ld-rule {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: clamp(56px, 7vw, 88px) 0 clamp(28px, 3.4vw, 40px);
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ld-muted);
+}
+
+.ld-sec .ld-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--ld-line);
+}
+
+/* ---------- the consultants: photo, name, speciality ---------- */
+.ld-sec .ld-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 40px) clamp(14px, 2vw, 26px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ld-sec .ld-grid li {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.ld-sec .ld-grid li::before {
+    content: none;
+}
+
+.ld-sec .ld-doc {
+    display: block;
+    color: var(--ld-ink);
+    text-decoration: none;
+}
+
+/* the photos are on white: a hairline keeps each frame's edge visible */
+.ld-sec .ld-doc-ph {
+    display: block;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid rgba(36, 26, 27, .07);
+    border-radius: 16px;
+    background: var(--ld-ground);
+}
+
+.ld-sec .ld-doc-ph img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 6 / 7;
+    object-fit: cover;
+    object-position: 50% 0;
+    transition: transform .6s var(--adv-ease);
+}
+
+.ld-sec .ld-doc b {
+    display: block;
+    font-family: var(--adv-font-head);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ld-ink);
+    transition: color .25s ease;
+}
+
+.ld-sec .ld-doc small {
+    display: block;
+    margin-top: 4px;
+    font-size: .84rem;
+    line-height: 1.4;
+    color: var(--ld-muted);
+}
+
+.ld-sec .ld-doc:hover .ld-doc-ph img,
+.ld-sec .ld-doc:focus-visible .ld-doc-ph img {
+    transform: scale(1.04);
+}
+
+.ld-sec .ld-doc:hover b,
+.ld-sec .ld-doc:focus-visible b {
+    color: var(--ld-brand);
+}
+
+.ld-sec a:focus-visible {
+    outline: 3px solid var(--adv-warm-400);
+    outline-offset: 3px;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1024px) {
+    .ld-sec .ld-lead {
+        grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 860px) {
+    .ld-sec .ld-wrap {
+        width: min(100% - 40px, 1120px);
+    }
+
+    /* her portrait above, the text below */
+    .ld-sec .ld-lead {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .ld-sec .ld-lead-ph {
+        width: min(100%, 420px);
+        aspect-ratio: 1 / 1;
+    }
+
+    /* the consultants: a row to swipe, the next card peeking in */
+    .ld-sec .ld-grid {
+        display: flex;
+        gap: 16px;
+        margin-inline: -20px;
+        padding: 0 20px 8px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 20px;
+        scrollbar-width: none;
+    }
+
+    .ld-sec .ld-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ld-sec .ld-grid li {
+        flex: 0 0 min(42%, 190px);
+        scroll-snap-align: start;
+    }
+}
+
+@media (max-width: 560px) {
+    .ld-sec .ld-head {
+        align-items: flex-start;
+    }
+
+    .ld-sec .ld-lead-acts .ld-btn {
+        flex: 1 1 100%;
+    }
+}

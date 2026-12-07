@@ -23,12 +23,13 @@ spec = importlib.util.spec_from_file_location("loc", os.path.join(ROOT, "tools",
 loc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(loc)
 sub1, rep1, plain = loc.sub1, loc.rep1, loc.plain
+ld = loc.ld
 
 NAME = "hospital-near-baruipur-station-road.html"
 URL = f"{loc.SITE}/locations/{NAME}"
-TITLE = "Hospital near Baruipur Station Road | Advitya Hospital Baruipur"
-DESC = ("Advitya Hospital Baruipur on Kulpi Road, Puratan Bazar, for patients from Baruipur Station Road: "
-        "24x7 emergency line, ICU and NICU, six surgical specialities. Call +91 9211221552.")
+TITLE = "Multispeciality Hospital near Baruipur Station Road | Advitya Hospital Baruipur"
+DESC = ("Multispeciality hospital for Baruipur Station Road: 24x7 emergency line, ICU and NICU, six surgical "
+        "specialities. Advitya Hospital Baruipur, Kulpi Road. Call +91 9211221552.")
 SOCIAL = ("A multispeciality hospital for the Baruipur Station Road side of town: 24x7 emergency line, ICU with "
           "ventilator support, keyhole and open surgery, endoscopy and diagnostics on Kulpi Road, Puratan Bazar.")
 
@@ -132,7 +133,7 @@ def main_html(form, doctor_ids):
             <div class="sr-hero-in">
                 <div class="sr-hero-copy">
                     <span class="sr-kicker">Advitya Hospital Baruipur</span>
-                    <h1 class="sr-h1" id="sr-title">Hospital care for <em>Baruipur Station Road</em></h1>
+                    <h1 class="sr-h1" id="sr-title">Multispeciality hospital <em>for Baruipur Station Road</em></h1>
                     <p class="sr-hero-lede">For the station side of Baruipur, Advitya Hospital is a
                         multispeciality hospital on Kulpi Road at Puratan Bazar: an emergency line answered day and night, an
                         ICU with ventilator support, and six surgical specialities under one roof.</p>
@@ -424,7 +425,7 @@ def main():
     head = rep1('"name": "Subuddhipur, Baruipur, South 24 Parganas, West Bengal"',
                 '"name": "Baruipur Station Road, Baruipur, West Bengal"', head, "areaServed")
     head = rep1('"name": "Hospital in Subuddhipur", "item"',
-                '"name": "Hospital near Baruipur Station Road", "item"', head, "breadcrumb name")
+                '"name": "Multispeciality Hospital near Baruipur Station Road", "item"', head, "breadcrumb name")
     head = head.replace("hospital-in-subuddhipur.html", NAME)
     head = sub1(r'"mainEntity": \[.*?\n          \]', loc.faq_schema(FAQS), head, "FAQ schema")
     # locality.css stays for the appointment section; this page's own style follows
@@ -445,6 +446,7 @@ def main():
                 '<input type="hidden" name="locality" value="Baruipur Station Road">', form, "locality field")
 
     page = head + main_html(form, None) + tail
+    page = ld.apply(page, "Baruipur Station Road")   # the doctors section every locality page shares
     out = os.path.join(ROOT, "locations", NAME)
     open(out, "w", encoding="utf-8").write(page)
     print("built", os.path.relpath(out, ROOT))

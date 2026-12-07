@@ -17,6 +17,10 @@ own design (a combination of section layouts no other page has). Nothing
 here states a distance or travel time, and nothing is claimed that the
 Subuddhipur page does not already state.
 
+The doctors section is not the template's: tools/locality_doctors.py
+writes the same section (and links its stylesheet and script) on every
+page, the hand-built ones included.
+
 Re-run after editing the template: the 49 pages are regenerated, and the
 "Available in location" footer list is refreshed on every page that has the
 shared footer.
@@ -26,6 +30,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import locality_doctors as ld   # noqa: E402  the doctors section every page shares
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "tools", "locality-template.html")
@@ -1092,10 +1099,13 @@ def build(template, X, R, i, design):
     name = page_name(X)
     t = template
 
-    title = (f"Hospital in {X} | Advitya Hospital Baruipur, Kulpi Road" if in_town
-             else f"Hospital for {X} Patients | Advitya Hospital Baruipur")
-    desc = (f"Advitya Hospital Baruipur welcomes patients from {X}: {focus['short']}. "
-            "Call +91 9211221552.")
+    # every page leads as a multispeciality hospital; its care focus follows
+    # in the description and the hero text
+    h1 = "Multispeciality hospital"
+    title = (f"Multispeciality Hospital in {X} | Advitya Hospital Baruipur, Kulpi Road" if in_town
+             else f"Multispeciality Hospital for {X} Patients | Advitya Hospital Baruipur")
+    desc = (f"Multispeciality hospital for {X} patients: {focus['short']}. "
+            "Advitya Hospital Baruipur, call +91 9211221552.")
     social = (f"For patients from {X}: {focus['short']}, at Advitya Hospital Baruipur on Kulpi Road, "
               "Puratan Bazar, Subuddhipur. Book an appointment or get directions.")
 
@@ -1108,7 +1118,8 @@ def build(template, X, R, i, design):
     t = rep1('"name": "Subuddhipur, Baruipur, South 24 Parganas, West Bengal"',
              '"name": ' + json.dumps(f"{X}, West Bengal", ensure_ascii=False), t, "areaServed")
     t = rep1('"name": "Hospital in Subuddhipur", "item"',
-             '"name": ' + json.dumps(f"Hospital for {X}" if not in_town else f"Hospital in {X}") + ', "item"', t, "breadcrumb name")
+             '"name": ' + json.dumps(f"Multispeciality Hospital for {X}" if not in_town
+                                     else f"Multispeciality Hospital in {X}") + ', "item"', t, "breadcrumb name")
     t = t.replace("hospital-in-subuddhipur.html", name)
 
     items = faq_items(X, focus, v)
@@ -1124,7 +1135,7 @@ def build(template, X, R, i, design):
     t = rep1('<p class="alp-pill">Welcome to Advitya Hospital, Subuddhipur</p>',
              f'<p class="alp-pill">{pill}</p>', t, "hero pill")
     t = sub1(r'<h1 class="alp-h1" id="alp-title">.*?</h1>',
-             f'<h1 class="alp-h1" id="alp-title">{focus["h1"]} <span>{tail}</span></h1>', t, "h1")
+             f'<h1 class="alp-h1" id="alp-title">{h1} <span>{tail}</span></h1>', t, "h1")
     t = sub1(r'<p class="alp-lede">.*?</p>', f'<p class="alp-lede">{fx(focus["lede"])}</p>', t, "hero lede")
 
     # about
@@ -1169,7 +1180,7 @@ def build(template, X, R, i, design):
             design = dict(design, hero=SR_HERO[X])
         k = v % len(REASONS)
         t = sr_page(t, dict(
-            design=design, X=X, pill=pill, h1=focus["h1"], tail=tail, lede=fx(focus["lede"]),
+            design=design, X=X, pill=pill, h1=h1, tail=tail, lede=fx(focus["lede"]),
             eyebrow=fx(EYEBROW[v]), about_h2=fx(focus["about_h2"]), about_lead=fx(focus["about_lead"]),
             about_p=fx(focus["about_p"]), dept_h2=fx(DEPT_H2[u]), fac_h2=fx(FAC_H2[u]), doc_h2=fx(DOC_H2[u]),
             why_h2=why_h2, why_sub=fx(WHY_SUB[v]),
@@ -1188,6 +1199,9 @@ def build(template, X, R, i, design):
             if X in HERO_BIG_PHOTO:
                 design = dict(design, big="alp-hB-lg")
         t = apply_design(t, design)
+
+    # the doctors section is the same design on every locality page
+    t = ld.apply(t, X)
 
     tags = dict(emergency="Emergency & trauma", gi="GI & liver surgery", lap="Keyhole surgery", uro="Urology",
                 icu="ICU & NICU", cancer="GI cancer surgery", diag="Tests & specialists")

@@ -28,12 +28,13 @@ spec = importlib.util.spec_from_file_location("loc", os.path.join(ROOT, "tools",
 loc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(loc)
 sub1, rep1 = loc.sub1, loc.rep1
+ld = loc.ld
 
 X = "Garia"
 NAME = "hospital-in-garia.html"
-TITLE = "Keyhole Surgery for Garia Patients | Advitya Hospital Baruipur"
-DESC = ("Advitya Hospital Baruipur welcomes patients from Garia: keyhole surgery for hernia, gallbladder, "
-        "appendix and piles, with ICU back-up. Call +91 9211221552.")
+TITLE = "Multispeciality Hospital for Garia Patients | Advitya Hospital Baruipur"
+DESC = ("Multispeciality hospital for Garia patients: keyhole surgery for hernia, gallbladder, appendix "
+        "and piles, with ICU back-up. Advitya Hospital Baruipur, call +91 9211221552.")
 SOCIAL = ("For families in Garia: keyhole (laparoscopic) surgery for hernia, gallbladder, appendix, and piles "
           "and fistula conditions, with an ICU in the same building, at Advitya Hospital Baruipur on Kulpi Road.")
 
@@ -132,7 +133,7 @@ def main_html(form):
         <div class="gr-wrap gr-hero-grid">
             <div class="gr-copy" data-aos="fade-up">
                 <span class="gr-kicker">Garia &middot; Advitya Hospital Baruipur</span>
-                <h1 class="gr-h1" id="gr-title">Keyhole surgery <em>for Garia families</em></h1>
+                <h1 class="gr-h1" id="gr-title">Multispeciality hospital <em>for Garia families</em></h1>
                 <p class="gr-lede">For patients from Garia, <b>Advitya Hospital Baruipur</b> on Kulpi Road treats
                     hernia, gallbladder, appendix, and piles and fistula conditions &mdash; by keyhole
                     (laparoscopic) surgery where it is suitable, with an ICU in the same building.</p>
@@ -467,7 +468,7 @@ def main():
     head = rep1('"name": "Subuddhipur, Baruipur, South 24 Parganas, West Bengal"',
                 '"name": "Garia, West Bengal"', head, "areaServed")
     head = rep1('"name": "Hospital in Subuddhipur", "item"',
-                '"name": "Hospital for Garia", "item"', head, "breadcrumb name")
+                '"name": "Multispeciality Hospital for Garia", "item"', head, "breadcrumb name")
     head = head.replace("hospital-in-subuddhipur.html", NAME)
     head = sub1(r'"mainEntity": \[.*?\n          \]', loc.faq_schema(FAQS), head, "FAQ schema")
     # locality.css stays for the appointment section; this page's own style follows
@@ -478,6 +479,7 @@ def main():
     head = rep1('<body class="hv-light alp-page has-mbar">', '<body class="hv-light gr-page has-mbar">', head, "body")
 
     page = head + main_html(form) + tail
+    page = ld.apply(page, "Garia")   # the doctors section every locality page shares
     out = os.path.join(ROOT, "locations", NAME)
     open(out, "w", encoding="utf-8").write(page)
     print("built", os.path.relpath(out, ROOT))
